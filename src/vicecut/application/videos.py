@@ -160,6 +160,13 @@ class FoundVideoService:
     def dismiss(self, video_id: str) -> None:
         self._store.save(self._store.get(video_id).dismissed())
 
+    def dismissed_videos(self) -> Sequence[FoundVideo]:
+        """What the user hid, so a dismiss made by mistake can be undone."""
+        return self._store.list(FoundStatus.DISMISSED)
+
+    def restore(self, video_id: str) -> None:
+        self._store.save(self._store.get(video_id).restored())
+
     def autopilot(self) -> list[str]:
         """Within the daily budget: the followed streamers' new videos first (``scan_followed``),
         then, when the user switched it on, the most watched of the other new videos."""

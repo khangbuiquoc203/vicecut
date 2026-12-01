@@ -50,7 +50,7 @@
       "moments": "Moments (24h)",
       "clips": "Rendered clips",
       "pending": "Awaiting review",
-      "scheduled": "Scheduled",
+      "scheduled": "Approved",
       "published": "Published",
       "failed": "Failed posts"
     },
@@ -78,7 +78,7 @@
       "rejected": "Rejected",
       "all": "All"
     },
-    "empty": "No clips here yet. Scan a past live stream to get your first clip.",
+    "empty": "No clips here yet. Scan a GTA VI video to get your first clip.",
     "loadMore": "Load more",
     "score": "AI score {{score}}/10",
     "noVideo": "No video file",
@@ -129,8 +129,8 @@
   },
   "scan": {
     "open": "Scan a video",
-    "title": "Scan a finished live stream",
-    "description": "Paste the YouTube link of a past live stream. ViceCut finds chat bursts and renders them as clips (not published).",
+    "title": "Scan a GTA VI video",
+    "description": "Paste the YouTube link of a GTA VI video or a finished live stream. ViceCut finds its best moments and renders them as clips; nothing is posted until you approve one.",
     "url": "YouTube link",
     "urlPlaceholder": "https://www.youtube.com/watch?v=…",
     "maxClips": "Clips",
@@ -165,6 +165,7 @@
   "jobs": {
     "title": "Jobs",
     "open": "Open job",
+    "more": "Show older jobs",
     "empty": "No jobs yet.",
     "cancel": "Cancel",
     "kind": {
@@ -1013,6 +1014,14 @@
       "ignore": "Not now",
       "block": "Block"
     },
+    "hidden": {
+      "title": "Hidden",
+      "show_one": "Show {{count}} hidden item",
+      "show_other": "Show {{count}} hidden items",
+      "fold": "Fold",
+      "restore": "Restore",
+      "channel": "{{handle}} · channel put aside"
+    },
     "videos": {
       "title": "GTA VI videos",
       "search": "Search now",
@@ -1151,7 +1160,7 @@
         "models": "Choose the speech and AI models that suit your hardware.",
         "publishing": "Decide whether clips are only saved (safe) or also posted.",
         "streamers": "Add the streamers to watch.",
-        "test": "Cut one clip from a finished live stream to see it all work."
+        "test": "Cut one clip from a GTA VI video to see it all work."
       },
       "disclaimer": "Clips are other people's content: you are responsible for permission and copyright. Nothing is posted anywhere unless you switch posting on."
     },
@@ -1188,14 +1197,14 @@
       "experimental": "Posting is experimental and not verified by the maintainers. Automating a browser may breach TikTok's terms and can get an account restricted. You can add accounts on the TikTok accounts page afterwards."
     },
     "streamers": {
-      "intro": "Add Vietnamese YouTube channels that play GTA 6. ViceCut also looks for Vietnamese GTA 6 livestreams on its own.",
+      "intro": "Add Vietnamese YouTube channels that play GTA 6: their new videos are scanned first. ViceCut also finds other new GTA VI videos on its own.",
       "count_one": "{{count}} streamer followed",
       "count_other": "{{count}} streamers followed",
       "discover": "Find live streams automatically",
       "discoverHint": "Suggested channels appear on the Discover page. Nothing is followed without your say-so."
     },
     "test": {
-      "intro": "Paste the link of a finished live stream. ViceCut will find the best moments and render them. Nothing is published.",
+      "intro": "Paste the link of a GTA VI video (an upload or a finished live stream). ViceCut will find the best moments and render them. Nothing is published.",
       "firstClip": "Your first clip"
     }
   }

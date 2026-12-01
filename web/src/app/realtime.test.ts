@@ -10,12 +10,12 @@ describe("routeEvent", () => {
     expect(client.getQueryData(["engine"])).toEqual({ state: "running", detail: "" });
   });
 
-  it("invalidates jobs, clips and the dashboard when a job finishes", () => {
+  it("invalidates jobs, clips, the dashboard, found videos and channels when a job finishes", () => {
     const client = new QueryClient();
     const invalidate = vi.spyOn(client, "invalidateQueries");
     routeEvent(client, { name: "job.finished", payload: { job_id: "1" } });
     const keys = invalidate.mock.calls.map(([filters]) => filters?.queryKey);
-    expect(keys).toEqual([["jobs"], ["clips"], ["dashboard"], ["found-videos"]]);
+    expect(keys).toEqual([["jobs"], ["clips"], ["dashboard"], ["found-videos"], ["channels"]]);
   });
 
   it("refreshes only that job's log on job.log", () => {

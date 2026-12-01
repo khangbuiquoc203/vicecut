@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRoute, createRouter, RouterProvider } from "@tanstack/react-router";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -122,5 +122,20 @@ describe("JobsPage", () => {
     state.jobs = [running, { ...base, id: "c", kind: "find_videos", result_ref: "4 new videos" }];
     show("/?job=c");
     expect(await screen.findByRole("region", { name: "Details of Find GTA VI videos" })).toBeInTheDocument();
+  });
+
+  it("shows older jobs on request", async () => {
+    const limits: string[] = [];
+    server.use(
+      http.get(/\/api\/v1\/jobs$/, ({ request }) => {
+        const limit = new URL(request.url).searchParams.get("limit") ?? "";
+        limits.push(limit);
+        return HttpResponse.json(Array.from({ length: Number(limit) }, (_, i) => ({ ...base, id: `a${i}` })));
+      }),
+      http.get(/\/api\/v1\/jobs\/a\d+\/events$/, () => HttpResponse.json([])),
+    );
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Show older jobs" }));
+    await waitFor(() => expect(limits).toEqual(["50", "100"]));
   });
 });

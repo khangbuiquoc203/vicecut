@@ -73,12 +73,12 @@ test("review a clip, edit its caption and approve it", async ({ page }) => {
   await expect(page.getByText("Approved. The clip has been added to the publishing queue.")).toBeVisible();
 });
 
-test("scan a past live stream and follow the job to the end", async ({ page }) => {
+test("scan a video and follow the job to the end", async ({ page }) => {
   await page.goto("/clips");
   await page.getByRole("button", { name: "Scan a video" }).click();
   await page.getByLabel("YouTube link").fill("https://www.youtube.com/watch?v=e2e12345678");
   await page.getByRole("button", { name: "Start scan" }).click();
-  await expect(page.getByText("Scan job created. Follow its progress on the Jobs page.")).toBeVisible();
+  await expect(page.getByText("Scan started.")).toBeVisible();
   await page.goto("/jobs");
   await expect(page.getByText("Done").first()).toBeVisible({ timeout: 45_000 });
 });
@@ -99,4 +99,28 @@ test("Settings: leaving with unsaved changes asks first", async ({ page }) => {
   await page.getByLabel("Streams recorded at once").fill("3");
   await page.getByRole("link", { name: "Clips" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("the clip library tab is kept: open a clip, go back, still on the same tab", async ({ page }) => {
+  await page.goto("/clips");
+  await page.getByRole("tab", { name: "All" }).click();
+  await expect(page).toHaveURL(/\/clips\?tab=all$/);
+  await page.getByRole("link", { name: /AI score/ }).first().click();
+  await expect(page.getByRole("link", { name: "Next clip" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to All" }).click();
+  await expect(page.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "true");
+  await page.goBack();
+  await page.goBack();
+  await expect(page.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("Ctrl+R on a clip reloads the page and does not reject the clip", async ({ page }) => {
+  await page.goto("/clips");
+  await page.getByRole("link", { name: /AI score/ }).first().click();
+  const url = page.url();
+  await expect(page.getByRole("button", { name: "Approve clip" })).toBeEnabled();
+  await page.keyboard.press("Control+r");
+  await page.waitForURL(url);
+  await expect(page.getByRole("button", { name: "Approve clip" })).toBeEnabled();
+  await expect(page.getByText("Clip rejected.")).toBeHidden();
 });

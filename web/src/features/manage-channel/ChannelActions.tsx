@@ -39,6 +39,7 @@ export function ChannelActions({ channel }: { channel: Channel }) {
         title={t("channels.remove.title", { name: channel.name })}
         description={t("channels.remove.description")}
       >
+        {remove.isError ? <InlineAlert>{remove.error.message}</InlineAlert> : null}
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setConfirming(false)}>
             {t("common.cancel")}

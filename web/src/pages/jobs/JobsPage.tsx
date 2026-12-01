@@ -1,7 +1,7 @@
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { useJobs, type Job } from "@/entities/job";
+import { JOBS_MAX, JOBS_PAGE, useJobs, type Job } from "@/entities/job";
 import { ScanVodDialog } from "@/features/scan-vod";
 import { useTranslation } from "@/shared/i18n";
 import { Button, EmptyState, InlineAlert, PageHeader, Skeleton, Tabs } from "@/shared/ui";
@@ -21,7 +21,8 @@ function isFilter(value: string): value is Filter {
 /** Jobs with live progress (SSE `job.*`); pick one to see its stages, moments and log. */
 export function JobsPage() {
   const { t } = useTranslation();
-  const jobs = useJobs();
+  const [limit, setLimit] = useState(JOBS_PAGE);
+  const jobs = useJobs(limit);
   const search: { job?: unknown } = useSearch({ strict: false });
   const wanted = typeof search.job === "string" ? search.job : null; // "Open job" links
   const [filter, setFilter] = useState<Filter>(wanted ? "all" : "clips");
@@ -50,6 +51,13 @@ export function JobsPage() {
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_32rem]">
           <JobList rows={rows} selectedId={selected?.id ?? null} onPick={setPicked} />
           {selected ? <JobPanel key={selected.id} job={selected} /> : null}
+        </div>
+      ) : null}
+      {all.length >= limit && limit < JOBS_MAX ? (
+        <div className="flex justify-center">
+          <Button loading={jobs.isFetching} onClick={() => setLimit(Math.min(limit + JOBS_PAGE, JOBS_MAX))}>
+            {t("jobs.more")}
+          </Button>
         </div>
       ) : null}
     </div>

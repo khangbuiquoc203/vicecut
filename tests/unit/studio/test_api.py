@@ -240,3 +240,13 @@ def test_the_post_preview_matches_the_queued_post(api: TestClient) -> None:
     post = next(p for p in api.get("/api/v1/publications").json() if p["clip_id"] == "demo-clip-3")
     assert preview == post["caption"] and preview.startswith("CAPTION\n#mytag")
     assert api.get("/api/v1/clips/nope/post-preview").status_code == 404
+
+
+def test_a_dismissed_video_is_listed_as_hidden_and_can_be_restored(api: TestClient) -> None:
+    video_id = api.get("/api/v1/videos/found").json()[0]["video_id"]
+    api.post(f"/api/v1/videos/found/{video_id}:dismiss")
+    hidden = api.get("/api/v1/videos/found", params={"status": "dismissed"}).json()
+    assert [v["video_id"] for v in hidden] == [video_id]
+    assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 204
+    assert video_id in [v["video_id"] for v in api.get("/api/v1/videos/found").json()]
+    assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 409

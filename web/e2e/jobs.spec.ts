@@ -27,7 +27,7 @@ async function startScan(page: Page) {
   await page.getByRole("button", { name: "Scan a video" }).first().click(); // the page action comes first
   await page.getByLabel("YouTube link").fill("https://www.youtube.com/watch?v=jobs1234567");
   await page.getByRole("button", { name: "Start scan" }).click();
-  await expect(page.getByText("Scan job created. Follow its progress on the Jobs page.")).toBeVisible();
+  await expect(page.getByText("Scan started.")).toBeVisible();
   await page.keyboard.press("Escape");
 }
 

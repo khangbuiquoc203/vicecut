@@ -23,10 +23,15 @@ export function useJob(jobId: string | null) {
   });
 }
 
-export function useJobs() {
+/** How many jobs a list shows first, and the most the API returns. */
+export const JOBS_PAGE = 50;
+export const JOBS_MAX = 200;
+
+export function useJobs(limit = JOBS_PAGE) {
   return useQuery({
-    queryKey: jobKeys.list(),
-    queryFn: () => call(api.GET("/api/v1/jobs", { params: { query: { limit: 50 } } })),
+    queryKey: [...jobKeys.list(), limit],
+    queryFn: () => call(api.GET("/api/v1/jobs", { params: { query: { limit } } })),
+    placeholderData: (previous) => previous, // "Show more" keeps the list on screen
   });
 }
 

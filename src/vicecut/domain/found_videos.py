@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from enum import StrEnum
 
-from vicecut.domain.errors import DomainError
+from vicecut.domain.errors import DomainError, InvalidTransitionError
 from vicecut.domain.language import looks_vietnamese
 from vicecut.domain.models import Channel
 from vicecut.domain.topics import mentions_gta6
@@ -66,6 +66,12 @@ class FoundVideo:
 
     def dismissed(self) -> FoundVideo:
         return replace(self, status=FoundStatus.DISMISSED)
+
+    def restored(self) -> FoundVideo:
+        """Undo a dismiss: the video waits for a decision again."""
+        if self.status is not FoundStatus.DISMISSED:
+            raise InvalidTransitionError(f"video {self.video_id} was not dismissed")
+        return replace(self, status=FoundStatus.NEW)
 
 
 @dataclass(frozen=True, slots=True)

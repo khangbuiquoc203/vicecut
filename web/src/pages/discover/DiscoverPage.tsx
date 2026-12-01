@@ -6,6 +6,7 @@ import { useTranslation } from "@/shared/i18n";
 import { Button, Card, EmptyState, InlineAlert, PageHeader, Skeleton } from "@/shared/ui";
 
 import { FoundVideosSection } from "./FoundVideosSection";
+import { HiddenSection } from "./HiddenSection";
 
 /** ADR 0008: new GTA VI videos to scan, then channels the AI found; the user decides. */
 export function DiscoverPage() {
@@ -46,6 +47,7 @@ export function DiscoverPage() {
           </li>
         ))}
       </ul>
+      <HiddenSection />
     </div>
   );
 }
