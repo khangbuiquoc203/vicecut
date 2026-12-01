@@ -1,0 +1,56 @@
+# --- personal data, runtime data and secrets: NEVER commit -------------------------------------
+.env
+.env.*
+!.env.example
+config.toml
+/data/
+/workspace/
+/clips/
+/out/
+*.db
+*.db-shm
+*.db-wal
+secret.key
+secrets.json
+auth.json
+/tokens/
+/browser-profiles/
+cookies.txt
+*cookies*.txt
+*.mp4
+*.mkv
+*.webm
+*.mov
+# MPEG-TS live recording segments only (this is a TypeScript project: *.ts is source)
+recordings/**/*.ts
+
+# --- python -------------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.import_linter_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+src/vicecut/_spa/
+
+# --- web ----------------------------------------------------------------------------------------
+web/node_modules/
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
+web/storybook-static/
+web/*.tsbuildinfo
+
+# --- editors / OS -------------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+# Disclaimer
+
+ViceCut is source code for learning how a local AI pipeline can watch a livestream, pick a moment, and render a vertical clip. The maintainer writes that software. The maintainer does not run it on other people's videos, does not publish clips, and does not offer a clipping service.
+
+Running the program is a separate act from reading or improving the code. The person who runs it chooses the videos, keeps the files, and, if they turn posting on, sends them to a platform. That person is responsible for copyright, for the streamer's permission, and for the rules of YouTube and TikTok.
+
+1. **The code grants no right to the footage.** The MIT licence covers ViceCut's source code only. It is not a licence to copy, cut, or repost anyone else's stream, game footage, or music. A credit line is not permission. Publishing the project for study and for the community does not make a use of someone else's video lawful.
+2. **Automated posting is experimental.** Posting to TikTok through an automated browser may breach TikTok's terms of service and can lead to a restricted or banned account. The browser and official-API posting modes are labelled *experimental*, are off by default (the default is a dry run that only writes files), and have not been verified by the maintainers against the live service. Use them at your own risk, at low volume.
+3. **No evasion.** ViceCut contains no mechanism to bypass captchas or bot checks, or to fake a browser fingerprint, and pull requests adding any will not be accepted. If YouTube asks you to sign in, you can give yt-dlp a cookies file from your own account (Settings > Live); that grants access to your YouTube session, so never share such a file.
+4. **No affiliation.** ViceCut is an independent project. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two, YouTube, Google, TikTok or ByteDance. Grand Theft Auto and GTA VI are their owners' trademarks. See [NOTICE.md](NOTICE.md).
+5. **No warranty and no legal advice.** The software is provided "as is" under the MIT licence (see [LICENSE](LICENSE)). These pages explain the maintainer's role. They are not legal advice. AI output (scores, hooks, captions, subtitles) can be wrong or inappropriate; a person who publishes a clip should review it first.

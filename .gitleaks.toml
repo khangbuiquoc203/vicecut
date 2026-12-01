@@ -1,0 +1,14 @@
+title = "ViceCut gitleaks config"
+
+[extend]
+useDefault = true
+
+# Test fixtures use obviously fake credentials (a made-up Telegram token, a sample password).
+# Real secrets never belong in the repository: see SECURITY.md.
+[[allowlists]]
+description = "fake credentials used by unit tests"
+paths = [
+  '''tests/.*''',
+  '''web/src/.*\.test\.tsx?$''',
+  '''web/e2e/.*''',
+]
