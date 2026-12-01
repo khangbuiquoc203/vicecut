@@ -1,0 +1,138 @@
+# ViceCut configuration. Secrets (API keys, tokens) do NOT go here: use environment variables
+# (.env) or the Settings > Secrets page in Studio.
+
+[app]
+data_dir = "data"
+log_level = "INFO"
+ffmpeg_dir = ""                    # thư mục chứa ffmpeg.exe + ffprobe.exe riêng (bản hợp driver NVIDIA để dùng NVENC/NVDEC); rỗng = ffmpeg trên PATH
+
+# GTA 6 channels to follow (optional: you can also add them in ViceCut > Streamers).
+# The handle comes from the channel URL, e.g. https://www.youtube.com/@some_channel.
+# channel_id (starts with UC...) is optional but makes the live check more precise.
+# [[watchlist]]
+# handle = "@some_channel"
+# name = "Display name"
+# channel_id = "UCxxxxxxxxxxxxxxxxxxxxxx"
+
+# Tự tìm livestream GTA 6 của streamer Việt (bộ lọc "Trực tiếp").
+[discovery]
+enabled = true
+queries = ["gta 6 live việt nam", "livestream gta 6 việt", "chơi gta 6 trực tiếp", "gta vi stream việt nam"]
+min_viewers = 300
+max_results_per_query = 15
+require_vietnamese = true          # chỉ giữ stream có tiêu đề/tên kênh tiếng Việt
+blocked_channel_ids = []           # kênh không bao giờ cắt
+
+[live]
+max_sessions = 4                   # số livestream theo dõi cùng lúc (mỗi cái 1 ffmpeg + 1 luồng chat)
+poll_interval_s = 120
+segment_s = 10
+retention_s = 900                  # giữ 15 phút video gần nhất cho mỗi stream
+latency_s = 0.0                    # chỉnh nếu clip bị lệch so với phản ứng chat
+
+# Phát hiện "chat bùng nổ"
+[spike]
+burst_window_s = 5.0
+baseline_window_s = 300.0
+warmup_s = 60.0
+ratio_small_channel = 3.0          # kênh nhỏ cần chat tăng gấp 3 lần mức nền
+ratio_large_channel = 1.8          # kênh lớn chỉ cần gấp 1.8 lần
+min_burst_rate = 0.8               # tối thiểu 0.8 tin nhắn/giây
+debounce_s = 45.0
+pre_roll_s = 30.0                  # clip bắt đầu 30s trước lúc chat bùng nổ
+post_roll_s = 15.0
+
+[scoring]
+min_chat_score = 0.45
+sample_size = 40
+# hype_terms = ["vãi", "đỉnh", "=))", "kkk", "clip"]   # bỏ comment để tự định nghĩa
+
+# AI chấm điểm + viết caption. Mặc định dùng Ollama chạy local (miễn phí).
+[judge]
+provider = "llm"                   # "llm" hoặc "heuristic" (chỉ dựa vào chat, không cần AI)
+base_url = "http://localhost:11434/v1"
+model = "qwen2.5:7b-instruct"
+api_key_env = "VICECUT_LLM_API_KEY"   # chỉ cần nếu dùng API trả phí tương thích OpenAI
+timeout_s = 120
+min_viral_score = 6                # chỉ đăng clip được chấm >= 6/10
+
+[transcribe]
+enabled = true
+model = "small"                    # tiny | base | small | medium | large-v3 (to hơn = chính xác hơn, chậm hơn)
+device = "auto"                    # "cuda" nếu có GPU NVIDIA
+compute_type = "int8"
+language = "vi"
+# Tên riêng / tiếng lóng hay gặp: giúp Whisper viết đúng chính tả (thêm vào prompt cùng tên kênh + tiêu đề stream)
+vocabulary = ["GTA 6", "GTA VI", "Vice City", "Jason", "Lucia", "Leonida", "anh em"]
+# Chất lượng cao (chậm hơn): model phụ cho AI so chéo + tách giọng khỏi nhạc/tiếng game (Demucs)
+secondary_models = []              # vd: ["large-v3-turbo"]
+vocal_isolation = "off"            # off | alternative (khuyên dùng: thêm bản chép từ giọng đã tách cho AI so chéo) | primary
+separator_model = "htdemucs_ft"
+
+[subtitles]
+ai_review = true                   # AI (model ở [judge]) soát lỗi chính tả + chia dòng phụ đề theo nghĩa
+censor = true                      # che từ thô tục bằng * (đ**, l**) trong phụ đề, hook và caption
+extra_profanity = []               # thêm từ/cụm muốn che, vd: ["mẹ kiếp", "thằng ngu"]
+model = ""                         # LLM riêng cho bước biên tập phụ đề; rỗng = dùng model ở [judge]
+
+[hook]
+# Dòng chữ to 2-4 giây đầu clip. AI sinh ứng viên QUOTE (trích nguyên văn câu hài nhất) và
+# CREATIVE (tự sáng tác), HookPolicy loại câu sai luật, rồi AI chấm độ hài và chọn.
+strategy = "auto"                  # auto | quote_first (ưu tiên trích dẫn nếu kém ≤ 1 điểm) | creative
+candidates = 6                     # nửa QUOTE, nửa CREATIVE
+max_chars = 55
+generate_temperature = 0.8         # bước A: sinh ứng viên
+select_temperature = 0.2           # bước B: chấm và chọn
+min_quote_similarity = 0.8         # câu trích phải khớp transcript (bỏ dấu, không phân biệt hoa thường)
+banned_terms = ["địt", "lồn", "cặc", "buồi", "đĩ", "đụ má", "con đĩ", "mọi rợ"]
+model = ""                         # rỗng = dùng model ở [judge]
+prompt_dir = ""                    # thư mục chứa hook_generate.txt / hook_select.txt để thay prompt mặc định
+
+[render]
+layout = "auto"                    # auto | facecam_stack | center_crop | blur_background
+font = "Noto Sans"                 # phải có dấu tiếng Việt
+font_size = 76
+hook_font_size = 84                # cỡ chữ tiêu đề 3 giây đầu
+uppercase = false
+word_grouping = true               # gộp âm tiết thành từ (pyvi): "hoảng hồn" không bị tách dòng
+max_line_chars = 22                # số ký tự tối đa mỗi dòng phụ đề
+fonts_dir = ""                     # thư mục font đi kèm, vd "assets/fonts" (Be Vietnam Pro)
+hook_s = 3.0
+hook_max_s = 4.0                   # hook hiện max(hook_s, số ký tự / hook_chars_per_s), tối đa hook_max_s
+hook_chars_per_s = 15.0
+primary_colour = "&H00FFFFFF"      # màu chữ (ASS &HAABBGGRR)
+highlight_colour = "&H0000FFFF"    # màu tô câu trích trong hook và chữ đang nói trong phụ đề
+max_duration_s = 60
+crf = 20
+preset = "veryfast"
+credit_template = "🎮 GTA 6 · {streamer}"
+
+[publish]
+mode = "dry_run"                   # dry_run | browser | official
+accounts = ["main"]                # tên tài khoản (tự đặt); mỗi cái cần tiktok-login hoặc tiktok-auth
+max_per_day = 6
+min_spacing_min = 90
+hold_auto_discovered = true        # clip từ kênh AI tự tìm cần `vicecut approve <id>` trước khi đăng
+publish_interval_s = 60
+caption_template = "{caption}\n{hashtags}\n🎥 Nguồn: {streamer}"
+base_hashtags = ["#gta6", "#gtavi", "#xuhuong", "#fyp"]
+
+[tiktok_browser]
+headless = false
+locale = "vi-VN"
+upload_timeout_s = 300
+post_timeout_s = 120
+# TikTok đổi giao diện thì sửa selector ở đây, không cần sửa code:
+# selectors = { post_button = 'button[data-e2e="post_video_button"]', caption_editor = 'div[contenteditable="true"]' }
+
+[tiktok_official]
+client_key_env = "TIKTOK_CLIENT_KEY"
+client_secret_env = "TIKTOK_CLIENT_SECRET"
+redirect_uri = "http://localhost:8765/callback"
+post_mode = "direct"               # direct | inbox (gửi bản nháp vào app TikTok)
+privacy_level = "PUBLIC_TO_EVERYONE"   # app chưa audit sẽ tự hạ về SELF_ONLY
+
+[telegram]
+enabled = false
+bot_token_env = "TELEGRAM_BOT_TOKEN"
+chat_id = ""

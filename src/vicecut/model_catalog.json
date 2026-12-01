@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "description": "Model names per hardware tier for ModelRecommendationPolicy . Edit names here, never in the policy.",
+  "tiers": {
+    "cpu_low": {
+      "whisper": { "model": "base", "device": "cpu", "compute_type": "int8" },
+      "llm": "qwen2.5:3b-instruct",
+      "max_sessions": 2
+    },
+    "cpu_mid": {
+      "whisper": { "model": "small", "device": "cpu", "compute_type": "int8" },
+      "llm": "qwen2.5:7b-instruct"
+    },
+    "cpu_high": {
+      "whisper": { "model": "small", "device": "cpu", "compute_type": "float32" },
+      "llm": "qwen2.5:7b-instruct"
+    },
+    "gpu_mid": {
+      "whisper": { "model": "medium", "device": "cuda", "compute_type": "float16" },
+      "llm": "qwen2.5:7b-instruct"
+    },
+    "gpu_high": {
+      "whisper": { "model": "large-v3", "device": "cuda", "compute_type": "float16" },
+      "llm": "qwen2.5:14b-instruct"
+    }
+  }
+}
