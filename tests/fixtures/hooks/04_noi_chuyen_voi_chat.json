@@ -1,0 +1,60 @@
+{
+  "id": "04_noi_chuyen_voi_chat",
+  "situation": "nói chuyện với chat",
+  "channel": "Anh Ba Gaming",
+  "title": "Đọc bình luận cuối buổi cùng anh em",
+  "spike_offset_s": 32.0,
+  "lines": [
+    [
+      6.0,
+      "để tôi đọc bình luận của anh em nào"
+    ],
+    [
+      12.0,
+      "bạn này hỏi anh Ba có người yêu chưa"
+    ],
+    [
+      17.2,
+      "câu này khó đấy để tôi suy nghĩ"
+    ],
+    [
+      24.0,
+      "người yêu tôi là cái bàn phím này này"
+    ],
+    [
+      28.5,
+      "nó chưa bao giờ bỏ tôi đi"
+    ],
+    [
+      35.0,
+      "thôi đọc câu khác đi"
+    ]
+  ],
+  "chat": [
+    [
+      29.0,
+      "ha_my",
+      "người yêu là bàn phím =))))"
+    ],
+    [
+      30.0,
+      "tunglam",
+      "nó chưa bao giờ bỏ tôi đi 😭"
+    ],
+    [
+      31.5,
+      "ha_my",
+      "fa lâu năm"
+    ],
+    [
+      32.4,
+      "khoa_pug",
+      "bàn phím cũng sắp bỏ anh rồi"
+    ],
+    [
+      33.0,
+      "tunglam",
+      "nó chưa bao giờ bỏ tôi đi"
+    ]
+  ]
+}

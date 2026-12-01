@@ -1,0 +1,55 @@
+{
+  "id": "09_donate_nham",
+  "situation": "đọc donate ngây ngô",
+  "channel": "Mèo Lười Gaming",
+  "title": "Stream cảm ơn anh em đã ủng hộ",
+  "spike_offset_s": 30.0,
+  "lines": [
+    [
+      5.0,
+      "cảm ơn bạn Tuấn đã donate cho kênh"
+    ],
+    [
+      11.0,
+      "để xem bao nhiêu nào"
+    ],
+    [
+      18.0,
+      "năm mươi nghìn à cảm ơn bạn nhiều nhé"
+    ],
+    [
+      24.5,
+      "ơ khoan năm mươi đồng thôi à"
+    ],
+    [
+      27.2,
+      "năm mươi đồng thì mua được gì bạn ơi"
+    ],
+    [
+      33.0,
+      "thôi cảm ơn tấm lòng"
+    ]
+  ],
+  "chat": [
+    [
+      28.0,
+      "tuan2k",
+      "50 đồng là cả gia tài của em đó =))"
+    ],
+    [
+      29.0,
+      "kiencon",
+      "năm mươi đồng thì mua được gì bạn ơi =)))"
+    ],
+    [
+      30.4,
+      "bap_rang",
+      "mua được nụ cười streamer"
+    ],
+    [
+      31.5,
+      "linhmeo",
+      "tình cảm vô giá"
+    ]
+  ]
+}

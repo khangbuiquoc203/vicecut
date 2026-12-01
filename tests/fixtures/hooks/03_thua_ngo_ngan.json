@@ -1,0 +1,55 @@
+{
+  "id": "03_thua_ngo_ngan",
+  "situation": "thua ngớ ngẩn",
+  "channel": "Bé Dâu Chơi Game",
+  "title": "Solo 1 vs 1 với fan, ai thua phải hát",
+  "spike_offset_s": 28.0,
+  "lines": [
+    [
+      3.0,
+      "hôm nay ai thắng được tôi tôi hát cho nghe"
+    ],
+    [
+      10.0,
+      "còn một máu thôi bạn ơi chạy đi đâu"
+    ],
+    [
+      17.5,
+      "để tôi ăn bình máu đã"
+    ],
+    [
+      22.0,
+      "ơ sao tôi lại tự nhảy xuống vực"
+    ],
+    [
+      25.3,
+      "tôi bấm nhầm nút nhảy anh em ạ"
+    ],
+    [
+      30.0,
+      "thôi được rồi hát thì hát"
+    ]
+  ],
+  "chat": [
+    [
+      26.0,
+      "dau_tay",
+      "TỰ SÁT =)))"
+    ],
+    [
+      27.0,
+      "kem_bo",
+      "bấm nhầm nút nhảy =))"
+    ],
+    [
+      28.5,
+      "bin_bin",
+      "hát đi hát đi"
+    ],
+    [
+      29.0,
+      "kem_bo",
+      "pha xử lý để đời"
+    ]
+  ]
+}

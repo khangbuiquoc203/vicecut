@@ -1,0 +1,55 @@
+{
+  "id": "08_jump_scare",
+  "situation": "phản ứng thật (giật mình)",
+  "channel": "Bé Dâu Chơi Game",
+  "title": "Thử thách 1 tiếng trong bệnh viện bỏ hoang",
+  "spike_offset_s": 27.0,
+  "lines": [
+    [
+      6.0,
+      "chỗ này yên tĩnh quá anh em nhỉ"
+    ],
+    [
+      14.0,
+      "chắc không có gì đâu mở cửa ra xem"
+    ],
+    [
+      21.5,
+      "á á á"
+    ],
+    [
+      23.0,
+      "con ma nó ở ngay sau lưng tôi"
+    ],
+    [
+      25.0,
+      "tôi rớt cả tai nghe ra rồi"
+    ],
+    [
+      31.0,
+      "thôi tôi đi về đây"
+    ]
+  ],
+  "chat": [
+    [
+      24.0,
+      "kem_bo",
+      "HÉT BAY NÓC =)))"
+    ],
+    [
+      25.5,
+      "dau_tay",
+      "rớt cả tai nghe"
+    ],
+    [
+      26.8,
+      "bin_bin",
+      "tai tôi 😭"
+    ],
+    [
+      28.0,
+      "kem_bo",
+      "á á á"
+    ]
+  ]
+}

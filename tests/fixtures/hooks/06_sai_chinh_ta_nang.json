@@ -1,0 +1,55 @@
+{
+  "id": "06_sai_chinh_ta_nang",
+  "situation": "transcript sai chính tả nặng (nghe nhầm)",
+  "channel": "Tí Tởn TV",
+  "title": "Chơi game kinh dị một mình lúc nửa đêm",
+  "spike_offset_s": 30.0,
+  "lines": [
+    [
+      5.0,
+      "ui zời bên trong căn nhà nài tối thui à"
+    ],
+    [
+      13.0,
+      "tui hông sợ đâu anh em iên tâm"
+    ],
+    [
+      20.0,
+      "cái gì đứng ở góc phòng dậy"
+    ],
+    [
+      25.5,
+      "á á cíu tui với má ơi"
+    ],
+    [
+      28.0,
+      "tui nói rồi tui hông sợ mà"
+    ],
+    [
+      33.0,
+      "tắt máy tắt máy"
+    ]
+  ],
+  "chat": [
+    [
+      27.0,
+      "na_na",
+      "không sợ đâu =)))"
+    ],
+    [
+      28.5,
+      "phuc_dz",
+      "má ơi cứu con"
+    ],
+    [
+      29.6,
+      "na_na",
+      "tui nói rồi tui hông sợ mà =))"
+    ],
+    [
+      31.0,
+      "ti_ti",
+      "ai vừa hét vậy"
+    ]
+  ]
+}

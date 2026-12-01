@@ -1,0 +1,25 @@
+{
+  "id": "05_transcript_rong",
+  "situation": "transcript rỗng (chỉ có tiếng game)",
+  "channel": "Mèo Lười Gaming",
+  "title": "Đua xe đêm khuya",
+  "spike_offset_s": 30.0,
+  "lines": [],
+  "chat": [
+    [
+      30.0,
+      "kiencon",
+      "ĐỈNH"
+    ],
+    [
+      31.0,
+      "tuan2k",
+      "pha drift này thì hết nước chấm"
+    ],
+    [
+      32.5,
+      "bap_rang",
+      "vãi"
+    ]
+  ]
+}

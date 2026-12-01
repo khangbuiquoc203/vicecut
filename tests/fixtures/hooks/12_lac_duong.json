@@ -1,0 +1,59 @@
+{
+  "id": "12_lac_duong",
+  "situation": "nói dài rồi mới có punchline",
+  "channel": "Bé Dâu Chơi Game",
+  "title": "Khám phá bản đồ mới cùng anh em",
+  "spike_offset_s": 35.0,
+  "lines": [
+    [
+      2.0,
+      "bản đồ mới rộng thật đấy anh em ạ"
+    ],
+    [
+      8.0,
+      "chỗ này có ngọn núi rất đẹp"
+    ],
+    [
+      14.0,
+      "bên kia là cái hồ mình đi qua đó xem"
+    ],
+    [
+      20.0,
+      "đi mãi chưa thấy gì nhỉ"
+    ],
+    [
+      26.0,
+      "khoan đây là chỗ lúc nãy mà"
+    ],
+    [
+      30.5,
+      "tôi đi lạc ba tiếng rồi anh em ạ"
+    ],
+    [
+      37.0,
+      "ai chỉ đường cho tôi với"
+    ]
+  ],
+  "chat": [
+    [
+      32.0,
+      "bin_bin",
+      "lạc 3 tiếng =))))"
+    ],
+    [
+      33.0,
+      "dau_tay",
+      "đi lạc ba tiếng rồi anh em ạ"
+    ],
+    [
+      34.5,
+      "kem_bo",
+      "mở bản đồ ra chị ơi"
+    ],
+    [
+      36.0,
+      "bin_bin",
+      "GPS: ???"
+    ]
+  ]
+}

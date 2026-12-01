@@ -1,0 +1,506 @@
+{
+ "note": "yt-dlp info['heatmap'] of a 4:18 music video (anonymised: no id/title); 100 buckets",
+ "duration": 258,
+ "heatmap": [
+  {
+   "start_time": 0.0,
+   "end_time": 2.59,
+   "value": 0.0
+  },
+  {
+   "start_time": 2.59,
+   "end_time": 5.18,
+   "value": 0.0461
+  },
+  {
+   "start_time": 5.18,
+   "end_time": 7.77,
+   "value": 0.1372
+  },
+  {
+   "start_time": 7.77,
+   "end_time": 10.36,
+   "value": 0.1874
+  },
+  {
+   "start_time": 10.36,
+   "end_time": 12.95,
+   "value": 0.2148
+  },
+  {
+   "start_time": 12.95,
+   "end_time": 15.54,
+   "value": 0.2289
+  },
+  {
+   "start_time": 15.54,
+   "end_time": 18.13,
+   "value": 0.2459
+  },
+  {
+   "start_time": 18.13,
+   "end_time": 20.72,
+   "value": 0.2569
+  },
+  {
+   "start_time": 20.72,
+   "end_time": 23.31,
+   "value": 0.2638
+  },
+  {
+   "start_time": 23.31,
+   "end_time": 25.9,
+   "value": 0.2668
+  },
+  {
+   "start_time": 25.9,
+   "end_time": 28.49,
+   "value": 0.2844
+  },
+  {
+   "start_time": 28.49,
+   "end_time": 31.08,
+   "value": 0.2989
+  },
+  {
+   "start_time": 31.08,
+   "end_time": 33.67,
+   "value": 0.3113
+  },
+  {
+   "start_time": 33.67,
+   "end_time": 36.26,
+   "value": 0.3238
+  },
+  {
+   "start_time": 36.26,
+   "end_time": 38.85,
+   "value": 0.3411
+  },
+  {
+   "start_time": 38.85,
+   "end_time": 41.44,
+   "value": 0.3541
+  },
+  {
+   "start_time": 41.44,
+   "end_time": 44.03,
+   "value": 0.358
+  },
+  {
+   "start_time": 44.03,
+   "end_time": 46.62,
+   "value": 0.3596
+  },
+  {
+   "start_time": 46.62,
+   "end_time": 49.21,
+   "value": 0.3723
+  },
+  {
+   "start_time": 49.21,
+   "end_time": 51.8,
+   "value": 0.3809
+  },
+  {
+   "start_time": 51.8,
+   "end_time": 54.39,
+   "value": 0.3884
+  },
+  {
+   "start_time": 54.39,
+   "end_time": 56.98,
+   "value": 0.3953
+  },
+  {
+   "start_time": 56.98,
+   "end_time": 59.57,
+   "value": 0.4106
+  },
+  {
+   "start_time": 59.57,
+   "end_time": 62.16,
+   "value": 0.4187
+  },
+  {
+   "start_time": 62.16,
+   "end_time": 64.75,
+   "value": 0.4246
+  },
+  {
+   "start_time": 64.75,
+   "end_time": 67.34,
+   "value": 0.4254
+  },
+  {
+   "start_time": 67.34,
+   "end_time": 69.93,
+   "value": 0.427
+  },
+  {
+   "start_time": 69.93,
+   "end_time": 72.52,
+   "value": 0.4339
+  },
+  {
+   "start_time": 72.52,
+   "end_time": 75.11,
+   "value": 0.4424
+  },
+  {
+   "start_time": 75.11,
+   "end_time": 77.7,
+   "value": 0.4593
+  },
+  {
+   "start_time": 77.7,
+   "end_time": 80.29,
+   "value": 0.4722
+  },
+  {
+   "start_time": 80.29,
+   "end_time": 82.88,
+   "value": 0.4912
+  },
+  {
+   "start_time": 82.88,
+   "end_time": 85.47,
+   "value": 0.5165
+  },
+  {
+   "start_time": 85.47,
+   "end_time": 88.06,
+   "value": 0.5207
+  },
+  {
+   "start_time": 88.06,
+   "end_time": 90.65,
+   "value": 0.5257
+  },
+  {
+   "start_time": 90.65,
+   "end_time": 93.24,
+   "value": 0.5281
+  },
+  {
+   "start_time": 93.24,
+   "end_time": 95.83,
+   "value": 0.5122
+  },
+  {
+   "start_time": 95.83,
+   "end_time": 98.42,
+   "value": 0.5094
+  },
+  {
+   "start_time": 98.42,
+   "end_time": 101.01,
+   "value": 0.5131
+  },
+  {
+   "start_time": 101.01,
+   "end_time": 103.6,
+   "value": 0.5132
+  },
+  {
+   "start_time": 103.6,
+   "end_time": 106.19,
+   "value": 0.5131
+  },
+  {
+   "start_time": 106.19,
+   "end_time": 108.78,
+   "value": 0.5142
+  },
+  {
+   "start_time": 108.78,
+   "end_time": 111.37,
+   "value": 0.5154
+  },
+  {
+   "start_time": 111.37,
+   "end_time": 113.96,
+   "value": 0.5331
+  },
+  {
+   "start_time": 113.96,
+   "end_time": 116.55,
+   "value": 0.5407
+  },
+  {
+   "start_time": 116.55,
+   "end_time": 119.14,
+   "value": 0.5594
+  },
+  {
+   "start_time": 119.14,
+   "end_time": 121.73,
+   "value": 0.5707
+  },
+  {
+   "start_time": 121.73,
+   "end_time": 124.32,
+   "value": 0.5789
+  },
+  {
+   "start_time": 124.32,
+   "end_time": 126.91,
+   "value": 0.5938
+  },
+  {
+   "start_time": 126.91,
+   "end_time": 129.5,
+   "value": 0.6063
+  },
+  {
+   "start_time": 129.5,
+   "end_time": 132.09,
+   "value": 0.6148
+  },
+  {
+   "start_time": 132.09,
+   "end_time": 134.68,
+   "value": 0.6179
+  },
+  {
+   "start_time": 134.68,
+   "end_time": 137.27,
+   "value": 0.6117
+  },
+  {
+   "start_time": 137.27,
+   "end_time": 139.86,
+   "value": 0.6165
+  },
+  {
+   "start_time": 139.86,
+   "end_time": 142.45,
+   "value": 0.6149
+  },
+  {
+   "start_time": 142.45,
+   "end_time": 145.04,
+   "value": 0.6201
+  },
+  {
+   "start_time": 145.04,
+   "end_time": 147.63,
+   "value": 0.6229
+  },
+  {
+   "start_time": 147.63,
+   "end_time": 150.22,
+   "value": 0.624
+  },
+  {
+   "start_time": 150.22,
+   "end_time": 152.81,
+   "value": 0.6246
+  },
+  {
+   "start_time": 152.81,
+   "end_time": 155.4,
+   "value": 0.6252
+  },
+  {
+   "start_time": 155.4,
+   "end_time": 157.99,
+   "value": 0.6331
+  },
+  {
+   "start_time": 157.99,
+   "end_time": 160.58,
+   "value": 0.6499
+  },
+  {
+   "start_time": 160.58,
+   "end_time": 163.17,
+   "value": 0.6698
+  },
+  {
+   "start_time": 163.17,
+   "end_time": 165.76,
+   "value": 0.6824
+  },
+  {
+   "start_time": 165.76,
+   "end_time": 168.35,
+   "value": 0.7152
+  },
+  {
+   "start_time": 168.35,
+   "end_time": 170.94,
+   "value": 0.7294
+  },
+  {
+   "start_time": 170.94,
+   "end_time": 173.53,
+   "value": 0.7498
+  },
+  {
+   "start_time": 173.53,
+   "end_time": 176.12,
+   "value": 0.7483
+  },
+  {
+   "start_time": 176.12,
+   "end_time": 178.71,
+   "value": 0.7456
+  },
+  {
+   "start_time": 178.71,
+   "end_time": 181.3,
+   "value": 0.7563
+  },
+  {
+   "start_time": 181.3,
+   "end_time": 183.89,
+   "value": 0.7617
+  },
+  {
+   "start_time": 183.89,
+   "end_time": 186.48,
+   "value": 0.7897
+  },
+  {
+   "start_time": 186.48,
+   "end_time": 189.07,
+   "value": 0.7946
+  },
+  {
+   "start_time": 189.07,
+   "end_time": 191.66,
+   "value": 0.7863
+  },
+  {
+   "start_time": 191.66,
+   "end_time": 194.25,
+   "value": 0.7663
+  },
+  {
+   "start_time": 194.25,
+   "end_time": 196.84,
+   "value": 0.7653
+  },
+  {
+   "start_time": 196.84,
+   "end_time": 199.43,
+   "value": 0.7407
+  },
+  {
+   "start_time": 199.43,
+   "end_time": 202.02,
+   "value": 0.717
+  },
+  {
+   "start_time": 202.02,
+   "end_time": 204.61,
+   "value": 0.7054
+  },
+  {
+   "start_time": 204.61,
+   "end_time": 207.2,
+   "value": 0.7134
+  },
+  {
+   "start_time": 207.2,
+   "end_time": 209.79,
+   "value": 0.7382
+  },
+  {
+   "start_time": 209.79,
+   "end_time": 212.38,
+   "value": 0.7489
+  },
+  {
+   "start_time": 212.38,
+   "end_time": 214.97,
+   "value": 0.7816
+  },
+  {
+   "start_time": 214.97,
+   "end_time": 217.56,
+   "value": 0.8234
+  },
+  {
+   "start_time": 217.56,
+   "end_time": 220.15,
+   "value": 0.8487
+  },
+  {
+   "start_time": 220.15,
+   "end_time": 222.74,
+   "value": 0.8532
+  },
+  {
+   "start_time": 222.74,
+   "end_time": 225.33,
+   "value": 0.8948
+  },
+  {
+   "start_time": 225.33,
+   "end_time": 227.92,
+   "value": 0.9226
+  },
+  {
+   "start_time": 227.92,
+   "end_time": 230.51,
+   "value": 0.9445
+  },
+  {
+   "start_time": 230.51,
+   "end_time": 233.1,
+   "value": 0.9843
+  },
+  {
+   "start_time": 233.1,
+   "end_time": 235.69,
+   "value": 0.9573
+  },
+  {
+   "start_time": 235.69,
+   "end_time": 238.28,
+   "value": 1.0
+  },
+  {
+   "start_time": 238.28,
+   "end_time": 240.87,
+   "value": 0.9931
+  },
+  {
+   "start_time": 240.87,
+   "end_time": 243.46,
+   "value": 0.9454
+  },
+  {
+   "start_time": 243.46,
+   "end_time": 246.05,
+   "value": 0.9196
+  },
+  {
+   "start_time": 246.05,
+   "end_time": 248.64,
+   "value": 0.885
+  },
+  {
+   "start_time": 248.64,
+   "end_time": 251.23,
+   "value": 0.8021
+  },
+  {
+   "start_time": 251.23,
+   "end_time": 253.82,
+   "value": 0.7279
+  },
+  {
+   "start_time": 253.82,
+   "end_time": 256.41,
+   "value": 0.723
+  },
+  {
+   "start_time": 256.41,
+   "end_time": 259.0,
+   "value": 0.7385
+  }
+ ]
+}

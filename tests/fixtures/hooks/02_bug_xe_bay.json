@@ -1,0 +1,60 @@
+{
+  "id": "02_bug_xe_bay",
+  "situation": "game bug",
+  "channel": "Tí Tởn TV",
+  "title": "Thử lái xe mới mua trong game thế giới mở",
+  "spike_offset_s": 30.0,
+  "lines": [
+    [
+      4.0,
+      "xe này đẹp phết anh em ạ mới mua đấy"
+    ],
+    [
+      12.5,
+      "để tôi chạy thử một vòng quanh thành phố"
+    ],
+    [
+      20.3,
+      "đâm nhẹ vào cái cột điện thôi"
+    ],
+    [
+      25.8,
+      "ủa xe tôi đâu rồi"
+    ],
+    [
+      27.4,
+      "nó bay lên trời thật à anh em"
+    ],
+    [
+      33.1,
+      "trời ơi bốn trăm triệu của tôi"
+    ]
+  ],
+  "chat": [
+    [
+      28.0,
+      "hoanghon",
+      "XE BAY KÌA =)))"
+    ],
+    [
+      29.1,
+      "minh_ga",
+      "ủa xe tôi đâu rồi =))"
+    ],
+    [
+      30.4,
+      "boboiboy",
+      "nasa tuyển"
+    ],
+    [
+      31.0,
+      "ngoc_nhi",
+      "bay thật kìa"
+    ],
+    [
+      34.0,
+      "minh_ga",
+      "400 củ bay màu"
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "10_tu_trao",
+  "situation": "tự trào",
+  "channel": "Anh Ba Gaming",
+  "title": "Leo rank đêm khuya, quyết không ngủ",
+  "spike_offset_s": 30.0,
+  "lines": [
+    [
+      3.0,
+      "trận thứ mười hai rồi vẫn chưa thắng trận nào"
+    ],
+    [
+      10.0,
+      "chắc do máy tính lag đấy"
+    ],
+    [
+      16.5,
+      "không phải do tôi đâu"
+    ],
+    [
+      23.0,
+      "lại thua rồi"
+    ],
+    [
+      26.3,
+      "trình độ tôi chỉ đến thế thôi anh em ạ"
+    ],
+    [
+      32.0,
+      "thôi đi ngủ"
+    ]
+  ],
+  "chat": [
+    [
+      27.0,
+      "khoa_pug",
+      "trình độ tôi chỉ đến thế thôi =))"
+    ],
+    [
+      28.0,
+      "ha_my",
+      "12 trận thua liền"
+    ],
+    [
+      29.0,
+      "tunglam",
+      "máy lag 12 lần =))"
+    ],
+    [
+      31.0,
+      "khoa_pug",
+      "tự biết mình là được"
+    ]
+  ]
+}

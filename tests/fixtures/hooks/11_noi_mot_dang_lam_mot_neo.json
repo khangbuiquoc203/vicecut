@@ -1,0 +1,59 @@
+{
+  "id": "11_noi_mot_dang_lam_mot_neo",
+  "situation": "lời nói ngược với hành động",
+  "channel": "Tí Tởn TV",
+  "title": "Làm tài xế taxi chở khách trong game",
+  "spike_offset_s": 30.0,
+  "lines": [
+    [
+      4.0,
+      "chào quý khách lên xe đi ạ"
+    ],
+    [
+      10.5,
+      "yên tâm tôi lái xe cẩn thận lắm"
+    ],
+    [
+      16.0,
+      "mười năm lái xe chưa đâm ai bao giờ"
+    ],
+    [
+      22.5,
+      "ơ ơ cái cây"
+    ],
+    [
+      25.0,
+      "quý khách văng ra ngoài rồi"
+    ],
+    [
+      27.0,
+      "thôi quý khách tự đi bộ nhé"
+    ],
+    [
+      33.0,
+      "một sao luôn à"
+    ]
+  ],
+  "chat": [
+    [
+      26.0,
+      "minh_ga",
+      "cẩn thận lắm =)))))"
+    ],
+    [
+      27.5,
+      "ngoc_nhi",
+      "10 năm chưa đâm ai"
+    ],
+    [
+      29.0,
+      "hoanghon",
+      "quý khách tự đi bộ nhé =))"
+    ],
+    [
+      31.0,
+      "boboiboy",
+      "1 sao còn nhiều"
+    ]
+  ]
+}
