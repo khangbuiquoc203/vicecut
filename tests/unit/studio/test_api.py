@@ -191,3 +191,26 @@ def test_channels_list_add_change_and_remove(api: TestClient) -> None:
     assert [c["id"] for c in blocked] == [channel_id]
     assert api.delete(f"/api/v1/channels/{channel_id}").status_code == 204
     assert api.delete(f"/api/v1/channels/{channel_id}").status_code == 404
+
+
+def test_an_approved_clip_is_posted_without_the_engine(studio: Studio, api: TestClient) -> None:
+    """The demo clips here have no video file: the post fails with a clear reason (it used to
+    crash the round and leave the post queued for good) and the clip follows its post."""
+    assert api.post("/api/v1/clips/demo-clip-1:approve").json()["status"] == "scheduled"
+    assert api.get("/api/v1/engine").json()["state"] == "stopped"
+    studio.publishing.tick()  # what the timer does every publish_interval_s
+    post = api.get("/api/v1/publications").json()[0]
+    assert post["status"] == "failed" and "clip file is missing" in post["error"]
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "failed"
+    assert api.get("/api/v1/dashboard/summary").json()["failed_publications"] == 1
+    retried = api.post(f"/api/v1/publications/{post['id']}:retry").json()
+    assert retried == {"id": post["id"], "status": "queued"}
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "scheduled"
+
+
+def test_retry_and_release_answer_with_problems(api: TestClient) -> None:
+    assert api.post("/api/v1/publications/nope:retry").status_code == 404
+    api.post("/api/v1/clips/demo-clip-1:approve")
+    post_id = api.get("/api/v1/publications").json()[0]["id"]
+    assert api.post(f"/api/v1/publications/{post_id}:retry").status_code == 409
+    assert api.post(f"/api/v1/publications/{post_id}:release").status_code == 409

@@ -18,6 +18,7 @@ from vicecut.application.ports import (
     IdFactory,
     JobLogRepository,
     JobRepository,
+    PublicationStore,
     SettingsRepository,
 )
 from vicecut.application.ports.auth import CredentialStore, SecureRandom
@@ -58,6 +59,9 @@ class StudioAdapters(Protocol):
 
     @property
     def publish_service(self) -> PublishService: ...
+
+    @property
+    def publication_store(self) -> PublicationStore: ...
 
     @property
     def channel_repository(self) -> ChannelRepository: ...

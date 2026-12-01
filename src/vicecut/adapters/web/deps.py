@@ -18,6 +18,7 @@ from vicecut.application.use_cases.clips import ClipReviewService
 from vicecut.application.use_cases.engine import EngineController
 from vicecut.application.use_cases.health import HealthService
 from vicecut.application.use_cases.jobs import JobRegistry, JobRunner
+from vicecut.application.use_cases.publications import PublicationActions
 from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings import SettingsService
 from vicecut.application.use_cases.settings_tools import SettingsTools
@@ -51,6 +52,7 @@ class WebDeps:
     demo: bool
     videos: FoundVideoService
     thumbnails: ClipThumbnails
+    publications: PublicationActions
 
 
 def web_deps(request: Request) -> WebDeps:

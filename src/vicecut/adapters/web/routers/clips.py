@@ -16,6 +16,7 @@ from vicecut.adapters.web.schemas import (
     ClipStatusOut,
     JobAccepted,
     PublicationOut,
+    PublicationStatusOut,
     ScanIn,
 )
 from vicecut.application.queries import ClipFilter
@@ -88,6 +89,18 @@ def scan_vod(body: ScanIn, deps: Deps) -> JobAccepted:
     clips = {"max_clips": str(body.max_clips)} if body.max_clips else {}
     params = {"url": body.url} | clips
     return JobAccepted(job_id=deps.jobs.submit(SCAN_VOD, params).job.id)
+
+
+@router.post("/publications/{publication_id}:retry", tags=["publications"])
+def retry_publication(publication_id: str, deps: Deps) -> PublicationStatusOut:
+    post = deps.publications.retry(publication_id)
+    return PublicationStatusOut(id=post.id, status=post.status.value)
+
+
+@router.post("/publications/{publication_id}:release", tags=["publications"])
+def release_publication(publication_id: str, deps: Deps) -> PublicationStatusOut:
+    post = deps.publications.release(publication_id)
+    return PublicationStatusOut(id=post.id, status=post.status.value)
 
 
 @router.get("/publications", tags=["publications"])

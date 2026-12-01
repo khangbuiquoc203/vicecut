@@ -59,6 +59,11 @@ class ClipStatusOut(BaseModel):
     status: str
 
 
+class PublicationStatusOut(BaseModel):
+    id: str
+    status: str
+
+
 class PublicationOut(BaseModel):
     id: str
     clip_id: str

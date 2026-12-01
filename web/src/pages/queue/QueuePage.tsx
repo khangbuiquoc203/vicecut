@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { publicationStatusTone, usePublications } from "@/entities/publication";
+import { PublicationActions } from "@/features/manage-publication";
 import { formatDateTime } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { Badge, Button, EmptyState, InlineAlert, PageHeader, Skeleton } from "@/shared/ui";
@@ -10,7 +11,7 @@ export function QueuePage() {
   const { t } = useTranslation();
   const publications = usePublications();
   const rows = publications.data ?? [];
-  const columns = ["clip", "account", "status", "created", "result"] as const;
+  const columns = ["clip", "account", "status", "created", "result", "actions"] as const;
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,6 +47,9 @@ export function QueuePage() {
                   </td>
                   <td className="px-4 py-3 text-text-secondary">{formatDateTime(row.created_at)}</td>
                   <td className="px-4 py-3 text-meta text-text-tertiary">{row.error ?? row.remote_ref ?? "—"}</td>
+                  <td className="px-4 py-3">
+                    <PublicationActions publication={row} />
+                  </td>
                 </tr>
               ))}
             </tbody>

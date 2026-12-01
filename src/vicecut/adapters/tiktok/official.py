@@ -21,6 +21,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from vicecut.adapters.http import HttpClient, HttpRequest
+from vicecut.adapters.tiktok.clip_file import require_clip_file
 from vicecut.application.ports import Clock
 from vicecut.domain.errors import PublishError
 
@@ -174,6 +175,7 @@ class TikTokOfficialPublisher:
         self._clock = clock
 
     def publish(self, account: str, video: Path, caption: str) -> str:
+        require_clip_file(video)
         token = self._valid_token(account)
         chunks = plan_chunks(video.stat().st_size)
         publish_id, upload_url = self._init(token, video.stat().st_size, chunks, caption)

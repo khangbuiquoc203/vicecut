@@ -135,6 +135,10 @@ class DemoStudioAdapters:
     def job_log(self) -> SqliteJobLog:
         return SqliteJobLog(self.database)
 
+    @property
+    def publication_store(self) -> SqliteStore:
+        return self.store
+
     @cached_property
     def publish_service(self) -> PublishService:
         settings = publish_settings(self._holder, self.account_repository.names)

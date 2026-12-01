@@ -20,6 +20,7 @@ from vicecut.application.use_cases.jobs import JobHandler, JobRegistry, JobRunne
 from vicecut.application.use_cases.settings import SettingsService, SettingsServiceDeps
 from vicecut.bootstrap.factories import StudioAdapters
 from vicecut.bootstrap.spa import spa_directory
+from vicecut.bootstrap.studio_publishing import PublishTimer, build_publishing_parts
 from vicecut.bootstrap.studio_setup import build_setup_services
 from vicecut.bootstrap.studio_videos import SearchTimer, build_video_parts
 from vicecut.domain.engine import EngineState
@@ -38,9 +39,11 @@ class Studio:
     jobs: JobRunner
     auth: AuthService
     timer: SearchTimer
+    publishing: PublishTimer
 
     def shutdown(self) -> None:
         self.timer.stop()
+        self.publishing.stop()
         if self.engine.status() is EngineState.RUNNING:
             self.engine.stop()
         self.jobs.shutdown()
@@ -55,6 +58,8 @@ def build_studio(
     videos.jobs.bind(jobs)
     if not demo:
         videos.timer.start()
+    publishing = build_publishing_parts(adapters)
+    publishing.timer.start()  # demo too: it posts to a dry-run folder
     setup = build_setup_services(adapters, registry)
     engine = EngineController(adapters.engine_runtime(), adapters.events)
     review = ClipReviewService(
@@ -87,8 +92,10 @@ def build_studio(
         demo=demo,
         videos=videos.service,
         thumbnails=adapters.clip_thumbnails(),
+        publications=publishing.actions,
     )
-    return Studio(create_app(deps, spa_dir), engine, jobs, auth, videos.timer)
+    app = create_app(deps, spa_dir)
+    return Studio(app, engine, jobs, auth, videos.timer, publishing.timer)
 
 
 def _settings(adapters: StudioAdapters) -> SettingsService:

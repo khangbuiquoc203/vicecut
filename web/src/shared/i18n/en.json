@@ -133,14 +133,19 @@
   },
   "queue": {
     "title": "Publishing",
-    "subtitle": "Upcoming and past posts. In dry-run mode files are written locally and nothing is posted.",
+    "subtitle": "Upcoming and past posts. Approved clips are posted while Studio runs, engine or not. In dry-run mode files are written locally and nothing is posted.",
     "empty": "The queue is empty. Approve a clip to add it here.",
     "columns": {
       "clip": "Clip",
       "account": "Account",
       "status": "Status",
       "created": "Created",
-      "result": "Result"
+      "result": "Result",
+      "actions": "Actions"
+    },
+    "actions": {
+      "retry": "Retry",
+      "release": "Post it"
     },
     "status": {
       "held": "On hold",
