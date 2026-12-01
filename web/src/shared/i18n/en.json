@@ -1,0 +1,1186 @@
+{
+  "app": {
+    "name": "ViceCut",
+    "demoBadge": "Demo data",
+    "skipToContent": "Skip to content",
+    "version": "ViceCut {{version}}"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "dashboard": "Dashboard",
+    "clips": "Clips",
+    "queue": "Publishing",
+    "channels": "Streamers",
+    "jobs": "Jobs",
+    "settings": "Settings",
+    "live": "Live",
+    "discover": "Discover",
+    "accounts": "TikTok accounts"
+  },
+  "engine": {
+    "label": "Engine",
+    "state": {
+      "stopped": "Stopped",
+      "starting": "Starting",
+      "running": "Running",
+      "stopping": "Stopping",
+      "error": "Error"
+    },
+    "start": "Start engine",
+    "stop": "Stop engine",
+    "errorDetail": "Engine error: {{detail}}"
+  },
+  "connection": {
+    "lost": "Lost connection to the server — retrying…"
+  },
+  "common": {
+    "retry": "Retry",
+    "loadError": "Could not load data. {{detail}}",
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "edit": "Edit",
+    "save": "Save"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle_one": "Engine {{state}} · {{count}} clip awaiting review",
+    "subtitle_other": "Engine {{state}} · {{count}} clips awaiting review",
+    "stats": {
+      "moments": "Moments (24h)",
+      "clips": "Rendered clips",
+      "pending": "Awaiting review",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "failed": "Failed posts"
+    },
+    "todo": "To do",
+    "todoPending_one": "{{count}} clip is waiting for your review",
+    "todoPending_other": "{{count}} clips are waiting for your review",
+    "todoFailed_one": "{{count}} post failed to publish",
+    "todoFailed_other": "{{count}} posts failed to publish",
+    "todoNone": "You're all caught up. ViceCut keeps looking for new GTA VI videos.",
+    "review": "Review clips",
+    "openQueue": "Open publishing queue",
+    "recent": "Latest clips",
+    "running": "Running now",
+    "runningDetails": "All jobs",
+    "todoVideos_one": "{{count}} new GTA VI video to look at",
+    "todoVideos_other": "{{count}} new GTA VI videos to look at",
+    "openDiscover": "Open Discover"
+  },
+  "clips": {
+    "title": "Clips",
+    "tabs": {
+      "pending": "Awaiting review",
+      "scheduled": "Approved",
+      "published": "Published",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "empty": "No clips here yet. Scan a past live stream to get your first clip.",
+    "loadMore": "Load more",
+    "score": "AI score {{score}}/10",
+    "noVideo": "No video file",
+    "status": {
+      "detected": "Detected",
+      "rejected_auto": "Auto-rejected",
+      "rendered": "Awaiting review",
+      "pending_review": "Awaiting review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "scheduled": "Scheduled",
+      "publishing": "Publishing",
+      "published": "Published",
+      "failed": "Failed"
+    }
+  },
+  "clip": {
+    "backToList": "All clips",
+    "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
+    "aiScore": "AI score",
+    "chatScore": "Chat {{score}}",
+    "reason": "Reason",
+    "hook": "Hook",
+    "caption": "Caption",
+    "hashtags": "Hashtags",
+    "hashtagsPlaceholder": "#gaming #streamer",
+    "copyTitle": "Post copy",
+    "copySaved": "Caption updated.",
+    "approve": "Approve clip",
+    "reject": "Reject",
+    "rehook": "Rewrite hook",
+    "rehookQueued": "Hook rewrite job created.",
+    "approved": "Approved. The clip has been added to the publishing queue.",
+    "rejectedDone": "Clip rejected.",
+    "videoLabel": "Video of clip {{hook}}",
+    "layout": {
+      "facecam_stack": "Facecam + gameplay",
+      "center_crop": "Center crop",
+      "blur_background": "Blurred background"
+    }
+  },
+  "scan": {
+    "open": "Scan a video",
+    "title": "Scan a finished live stream",
+    "description": "Paste the YouTube link of a past live stream. ViceCut finds chat bursts and renders them as clips (not published).",
+    "url": "YouTube link",
+    "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+    "maxClips": "Clips",
+    "maxClipsAuto": "Auto: clips per hour of video",
+    "submit": "Start scan",
+    "queued": "Scan job created. Follow its progress on the Jobs page."
+  },
+  "queue": {
+    "title": "Publishing",
+    "subtitle": "Upcoming and past posts. In dry-run mode files are written locally and nothing is posted.",
+    "empty": "The queue is empty. Approve a clip to add it here.",
+    "columns": {
+      "clip": "Clip",
+      "account": "Account",
+      "status": "Status",
+      "created": "Created",
+      "result": "Result"
+    },
+    "status": {
+      "held": "On hold",
+      "queued": "Waiting",
+      "published": "Published",
+      "failed": "Failed"
+    }
+  },
+  "jobs": {
+    "title": "Jobs",
+    "empty": "No jobs yet.",
+    "cancel": "Cancel",
+    "kind": {
+      "scan_vod": "Scan video",
+      "rehook_clip": "Rewrite hook",
+      "health_check": "System check",
+      "pull_model": "Download AI model",
+      "download_whisper": "Download speech model",
+      "find_videos": "Find GTA VI videos"
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "columns": {
+      "kind": "Kind",
+      "status": "Status",
+      "progress": "Progress",
+      "created": "Created",
+      "result": "Result"
+    },
+    "cancelJob": "Cancel job",
+    "cancelling": "Cancelling…",
+    "panel": "Details of {{name}}",
+    "progress": {
+      "overall": "Overall progress",
+      "elapsed": "Elapsed {{time}}",
+      "estimating": "Estimating…",
+      "left": "~{{time}} left",
+      "clipOf": "Clip {{done}} of {{total}}",
+      "stages": "Stages",
+      "items": "Moments",
+      "openClip": "Open clip",
+      "openClips": "Open clips",
+      "waiting": "Waiting to start…",
+      "clipsDone": "{{done}} of {{total}} clips done"
+    },
+    "stage": {
+      "metadata": "Video details",
+      "chat_replay": "Chat replay",
+      "detecting": "Detecting moments",
+      "downloading": "Downloading regions",
+      "transcribing": "Transcribing",
+      "rating": "AI rating",
+      "rendering": "Rendering",
+      "hook": "Writing the hook",
+      "checks": "Running checks",
+      "download": "Downloading",
+      "run": "Working",
+      "comments": "Comments",
+      "audio": "Audio loudness",
+      "speech": "Reading the speech",
+      "selecting": "Choosing regions",
+      "trimming": "AI picks the clip",
+      "searching": "Searching YouTube",
+      "checking": "Checking the videos"
+    },
+    "stageStatus": {
+      "pending": "Waiting",
+      "running": "Running",
+      "done": "Done",
+      "skipped": "Skipped",
+      "failed": "Failed"
+    },
+    "itemStatus": {
+      "pending": "Waiting",
+      "running": "In progress",
+      "done": "Clip ready",
+      "rejected": "Rejected",
+      "failed": "Failed",
+      "skipped": "Skipped"
+    },
+    "metric": {
+      "bytes": "{{done}} / {{total}}",
+      "bytesOnly": "{{done}} MB",
+      "messages": "{{count}} chat messages",
+      "video": "{{done}} / {{total}} of video",
+      "videoOnly": "{{done}} of video",
+      "realtime": "{{times}}× real time"
+    },
+    "log": {
+      "title": "Log",
+      "empty": "Nothing logged yet.",
+      "follow": "Follow",
+      "copy": "Copy log",
+      "copied": "Copied"
+    },
+    "failure": {
+      "during": "Failed during “{{stage}}”: {{error}}",
+      "interrupted": "The app was restarted while this job was running.",
+      "unknown": "The job failed.",
+      "cancelled": "You cancelled this job.",
+      "interruptedShort": "Stopped by a restart"
+    },
+    "toast": {
+      "label": "Running jobs",
+      "details": "Details",
+      "more_one": "+{{count}} more",
+      "more_other": "+{{count}} more"
+    },
+    "filter": {
+      "label": "Which jobs",
+      "clips": "Clip jobs",
+      "all": "All jobs"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist.",
+    "home": "Back to Dashboard"
+  },
+  "channels": {
+    "title": "Streamers",
+    "subtitle": "Channels whose finished GTA VI videos are scanned (and, with live recording on, whose streams are recorded). Changes apply on the next search.",
+    "empty": "You are not following any streamer yet. Add a YouTube channel to start catching moments.",
+    "status": {
+      "following": "Following",
+      "paused": "Paused",
+      "suggested": "Suggested",
+      "ignored": "Ignored",
+      "blocked": "Blocked"
+    },
+    "columns": {
+      "streamer": "Streamer",
+      "status": "Status",
+      "priority": "Priority",
+      "clips": "Clips (7d)",
+      "score": "Avg. AI score",
+      "actions": "Actions"
+    },
+    "priority": {
+      "5": "Highest",
+      "4": "High",
+      "3": "Normal",
+      "2": "Low",
+      "1": "Lowest"
+    },
+    "priorityLabel": "Priority of {{name}}",
+    "actions": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "block": "Block",
+      "unblock": "Unblock",
+      "remove": "Remove"
+    },
+    "remove": {
+      "title": "Remove {{name}}?",
+      "description": "The engine stops watching this channel. Clips already made are kept."
+    },
+    "add": {
+      "open": "Add streamer",
+      "title": "Add a streamer",
+      "description": "Paste the YouTube channel link or @handle. ViceCut checks it for live streams and clips the best moments.",
+      "ref": "Channel link or @handle",
+      "refPlaceholder": "https://www.youtube.com/@channel",
+      "name": "Display name (optional)",
+      "namePlaceholder": "Shown in the credit line",
+      "submit": "Follow"
+    }
+  },
+  "settings": {
+    "navLabel": "Settings sections",
+    "sections": {
+      "detection": "Chat detection",
+      "ai": "AI",
+      "render": "Rendering",
+      "publishing": "Publishing",
+      "discovery": "Live discovery",
+      "live": "Live recording",
+      "notifications": "Notifications",
+      "system": "System",
+      "moments": "Finding moments",
+      "videos": "GTA VI videos"
+    },
+    "subtitles": {
+      "detection": "When a burst of chat counts as a moment worth clipping.",
+      "ai": "Speech to subtitles, the AI judge and the hook title.",
+      "render": "How the 9:16 video looks.",
+      "publishing": "How and when clips go to TikTok.",
+      "discovery": "Finding Vietnamese streamers and YouTubers playing GTA 6.",
+      "live": "Recording limits for live streams.",
+      "notifications": "Messages about clips and failed posts.",
+      "system": "Values that stay in config.toml.",
+      "moments": "How past videos are searched for moments, and how regions become clips.",
+      "videos": "Which finished live streams and uploads are suggested, and whether ViceCut scans them on its own."
+    },
+    "groups": {
+      "transcription": "Transcription",
+      "model": "Model and scoring",
+      "hook": "Hook title",
+      "subtitles": "Subtitles"
+    },
+    "fields": {
+      "detection": {
+        "ratio_small_channel": {
+          "label": "Burst ratio (small channels)",
+          "help": "How many times faster than usual chat must get before a moment counts, on small channels. Lower = more clips, more noise."
+        },
+        "ratio_large_channel": {
+          "label": "Burst ratio (large channels)",
+          "help": "The same for big channels, where chat is always busy. Must not be higher than the small-channel ratio."
+        },
+        "min_burst_rate": {
+          "label": "Minimum chat speed",
+          "help": "Ignore bursts slower than this, so a quiet chat going from 1 to 3 messages is not a moment."
+        },
+        "debounce_s": {
+          "label": "Gap between moments",
+          "help": "After a moment, wait this long before catching the next one from the same stream."
+        },
+        "burst_window_s": {
+          "label": "Burst window",
+          "help": "How many seconds of chat are compared against the usual pace."
+        },
+        "baseline_window_s": {
+          "label": "Usual pace window",
+          "help": "How far back the usual chat pace is measured."
+        },
+        "warmup_s": {
+          "label": "Warm-up",
+          "help": "Nothing is caught during the first seconds of a session while the usual pace is learned."
+        },
+        "pre_roll_s": {
+          "label": "Seconds before the reaction",
+          "help": "How much of what happened before chat exploded goes into the clip."
+        },
+        "post_roll_s": {
+          "label": "Seconds after the reaction",
+          "help": "How much of the reaction itself goes into the clip. Before + after must be 180 s or less."
+        },
+        "min_chat_score": {
+          "label": "Minimum chat score",
+          "help": "Moments whose chat reaction scores lower are dropped before any AI or rendering work. Lower = more clips, more noise."
+        },
+        "sample_size": {
+          "label": "Chat sample for the AI",
+          "help": "How many chat messages are shown to the AI judge with each moment."
+        },
+        "hype_terms": {
+          "label": "Hype words",
+          "help": "Words that signal excitement in chat (vãi, đỉnh, =))…). Each one raises the chat score."
+        }
+      },
+      "ai": {
+        "transcribe_enabled": {
+          "label": "Transcribe speech",
+          "help": "Write subtitles from what the streamer says. Off = no subtitles and a weaker AI judgement."
+        },
+        "whisper_model": {
+          "label": "Whisper model",
+          "help": "The speech model. Bigger models are more accurate and slower. The first clip after a change is slower while it loads."
+        },
+        "whisper_device": {
+          "label": "Device",
+          "help": "Where Whisper runs. Auto picks the GPU when there is one."
+        },
+        "whisper_compute_type": {
+          "label": "Precision",
+          "help": "float16 is best on an NVIDIA GPU; int8 is fastest on a CPU."
+        },
+        "language": {
+          "label": "Spoken language",
+          "help": "Language code of the streams (vi)."
+        },
+        "vocabulary": {
+          "label": "Names and slang",
+          "help": "Words Whisper should spell correctly: streamer names, games, local slang."
+        },
+        "secondary_models": {
+          "label": "Extra models to cross-check",
+          "help": "More transcripts the AI editor compares to fix mistakes. Each one adds time per clip."
+        },
+        "vocal_isolation": {
+          "label": "Voice isolation",
+          "help": "Separate the voice from game sound and music first (Demucs). Slower, more accurate."
+        },
+        "judge_provider": {
+          "label": "Judge",
+          "help": "LLM = an AI model scores and writes the copy. Heuristic = chat score only, no AI."
+        },
+        "llm_base_url": {
+          "label": "Model server",
+          "help": "OpenAI-compatible address, e.g. Ollama at http://localhost:11434/v1."
+        },
+        "llm_model": {
+          "label": "Model",
+          "help": "The model that scores clips and writes the hook, caption and hashtags."
+        },
+        "llm_timeout_s": {
+          "label": "Model timeout",
+          "help": "Give up on one model call after this long and fall back to the heuristic."
+        },
+        "min_viral_score": {
+          "label": "AI score a clip should reach",
+          "help": "Scans of past videos use clips at this score first; clips under it only fill up to the number asked for (a 0 is never used). Live clips under it are not rendered."
+        },
+        "hook_strategy": {
+          "label": "Hook style",
+          "help": "Auto picks the funniest; quote first prefers a line the streamer said; creative writes a title."
+        },
+        "hook_candidates": {
+          "label": "Hook candidates",
+          "help": "How many hooks the AI writes before picking one."
+        },
+        "hook_max_chars": {
+          "label": "Hook length",
+          "help": "The longest on-screen title allowed."
+        },
+        "hook_generate_temperature": {
+          "label": "Hook creativity",
+          "help": "Higher = more surprising hooks, also more misses."
+        },
+        "hook_select_temperature": {
+          "label": "Hook choice randomness",
+          "help": "Keep low so the best hook wins."
+        },
+        "hook_banned_terms": {
+          "label": "Words never used in the hook",
+          "help": "The big on-screen title never contains these."
+        },
+        "hook_min_quote_similarity": {
+          "label": "Quote accuracy",
+          "help": "How closely a quoted hook must match what was really said."
+        },
+        "hook_model": {
+          "label": "Hook model",
+          "help": "Leave empty to use the judge model."
+        },
+        "subtitle_ai_review": {
+          "label": "AI subtitle review",
+          "help": "The AI fixes recognition mistakes and splits lines by meaning."
+        },
+        "subtitle_censor": {
+          "label": "Mask profanity",
+          "help": "Swear words are shown as đ** in subtitles, hook and caption."
+        },
+        "subtitle_extra_profanity": {
+          "label": "More words to mask",
+          "help": "Added to the built-in list."
+        },
+        "subtitle_model": {
+          "label": "Subtitle model",
+          "help": "Leave empty to use the judge model."
+        },
+        "vision_model": {
+          "label": "Picture check model",
+          "help": "An AI model that sees images (e.g. gemma3:12b). It drops clips of another game and tells the hook writer what is on screen. Leave empty to skip the check."
+        },
+        "llm_parallel": {
+          "label": "AI requests at once",
+          "help": "How many requests are sent to the AI server together. Ollama answers several at once much faster than one after another (4: about 2.3 times as fast). Set OLLAMA_NUM_PARALLEL on the server to at least this."
+        }
+      },
+      "render": {
+        "layout": {
+          "label": "Layout",
+          "help": "Auto finds the webcam and stacks it over the gameplay, crops on a big face, or blurs the background."
+        },
+        "font": {
+          "label": "Font",
+          "help": "Must support Vietnamese accents (Noto Sans, Be Vietnam Pro…)."
+        },
+        "font_size": {
+          "label": "Subtitle size",
+          "help": "Size of the subtitle text on a 1080×1920 video."
+        },
+        "hook_font_size": {
+          "label": "Hook size",
+          "help": "Size of the title shown at the start."
+        },
+        "uppercase": {
+          "label": "Uppercase subtitles",
+          "help": "Show subtitles in capital letters."
+        },
+        "word_grouping": {
+          "label": "Keep compound words together",
+          "help": "Vietnamese words of two syllables never split across lines."
+        },
+        "max_line_chars": {
+          "label": "Line length",
+          "help": "Characters per subtitle line before it wraps."
+        },
+        "hook_s": {
+          "label": "Hook time",
+          "help": "The hook stays on screen at least this long."
+        },
+        "hook_max_s": {
+          "label": "Maximum hook time",
+          "help": "Long hooks stay longer, up to this."
+        },
+        "hook_chars_per_s": {
+          "label": "Hook reading speed",
+          "help": "Characters a viewer reads per second; sets how long a long hook stays."
+        },
+        "primary_colour": {
+          "label": "Subtitle colour",
+          "help": "ASS colour &HAABBGGRR (white = &H00FFFFFF)."
+        },
+        "highlight_colour": {
+          "label": "Highlight colour",
+          "help": "Colour of the word being spoken and of quotes in the hook (yellow = &H0000FFFF)."
+        },
+        "max_duration_s": {
+          "label": "Maximum clip length",
+          "help": "Longer moments are trimmed to this."
+        },
+        "crf": {
+          "label": "Video quality",
+          "help": "Lower = better quality, bigger files. 18–23 is a good range."
+        },
+        "preset": {
+          "label": "Encoding speed",
+          "help": "Slower presets make smaller files at the same quality."
+        },
+        "credit_template": {
+          "label": "Credit line",
+          "help": "Shown on the video; {streamer} becomes the channel name."
+        }
+      },
+      "publishing": {
+        "mode": {
+          "label": "Publishing mode",
+          "help": "Dry run writes files only and is the safe default. Browser posts through your own logged-in TikTok and may breach TikTok's terms. Official uses TikTok's API. Both posting modes are experimental and not verified by the maintainers."
+        },
+        "max_per_day": {
+          "label": "Posts per day",
+          "help": "The most posts per account in 24 hours."
+        },
+        "min_spacing_min": {
+          "label": "Time between posts",
+          "help": "Wait at least this long between two posts on the same account."
+        },
+        "hold_auto_discovered": {
+          "label": "Review clips from discovered channels",
+          "help": "Clips from channels ViceCut found by itself wait for your approval."
+        },
+        "publish_interval_s": {
+          "label": "Queue check interval",
+          "help": "How often the queue is checked for posts that are due."
+        },
+        "caption_template": {
+          "label": "Caption template",
+          "help": "{caption}, {hashtags}, {streamer} and {hook} are filled in for each clip."
+        },
+        "base_hashtags": {
+          "label": "Hashtags on every post",
+          "help": "Added to the hashtags the AI writes."
+        }
+      },
+      "discovery": {
+        "enabled": {
+          "label": "Find live streams automatically",
+          "help": "Search YouTube for Vietnamese streamers and YouTubers playing GTA 6. A stream that is not in Vietnamese, or whose title is not about GTA 6, is skipped."
+        },
+        "queries": {
+          "label": "Search terms",
+          "help": "What is typed into YouTube's live search."
+        },
+        "min_viewers": {
+          "label": "Minimum viewers",
+          "help": "Ignore live streams with fewer viewers."
+        },
+        "max_results_per_query": {
+          "label": "Results per search",
+          "help": "How many results of each search are checked."
+        },
+        "require_vietnamese": {
+          "label": "Vietnamese streams only",
+          "help": "Skip streams whose title is not Vietnamese."
+        }
+      },
+      "live": {
+        "enabled": {
+          "label": "Record live streams",
+          "help": "Off: ViceCut only scans finished videos (the followed streamers' and the ones found). On: it also records your streamers while they are live."
+        },
+        "max_sessions": {
+          "label": "Streams recorded at once",
+          "help": "More streams need more CPU, network and disk."
+        },
+        "poll_interval_s": {
+          "label": "Check for lives every",
+          "help": "How often followed channels are checked for a live stream."
+        },
+        "segment_s": {
+          "label": "Recording segment length",
+          "help": "Length of each recorded piece of the live buffer."
+        },
+        "retention_s": {
+          "label": "Live buffer",
+          "help": "How much of each live stream is kept on disk; must hold a whole clip."
+        },
+        "latency_s": {
+          "label": "Extra delay",
+          "help": "Add this when chat runs ahead of the video."
+        }
+      },
+      "notifications": {
+        "telegram_enabled": {
+          "label": "Telegram notifications",
+          "help": "Get a message when a clip is ready for review or a post fails."
+        },
+        "telegram_chat_id": {
+          "label": "Telegram chat id",
+          "help": "The chat or channel to send to, e.g. -1001234567890."
+        }
+      },
+      "moments": {
+        "use_chat": {
+          "label": "Use chat replay",
+          "help": "Look for bursts of chat in a finished live stream. Only live replays have chat."
+        },
+        "use_comments": {
+          "label": "Use timestamps in comments",
+          "help": "Viewers write times like 12:34 in comments. Clusters of them point at moments. Skipped when comments are off or too few have a time."
+        },
+        "use_heatmap": {
+          "label": "Use YouTube 'Most replayed'",
+          "help": "The replay curve YouTube shows over the progress bar. Only some videos have it (mostly very popular ones), never finished live streams so far."
+        },
+        "use_loudness": {
+          "label": "Use audio loudness",
+          "help": "Shouting, laughing and big moments from the sound. Downloads only the audio track (about 0.45 MB per minute), never the video."
+        },
+        "use_speech": {
+          "label": "Read the streamer's speech",
+          "help": "For videos without a chat replay (uploads): the whole video is transcribed with a fast model and the AI picks the lines worth a clip. Takes a few minutes per hour of video."
+        },
+        "weight_chat": {
+          "label": "Chat weight",
+          "help": "How much chat counts when sources are combined. 0 = ignore it."
+        },
+        "weight_comments": {
+          "label": "Comments weight",
+          "help": "How much comment timestamps count. Scaled down automatically when few comments have a time."
+        },
+        "weight_heatmap": {
+          "label": "Most replayed weight",
+          "help": "How much YouTube's replay curve counts."
+        },
+        "weight_loudness": {
+          "label": "Loudness weight",
+          "help": "How much loudness counts. Lower than the others by default: loud is not always good."
+        },
+        "weight_speech": {
+          "label": "Speech weight",
+          "help": "How much the lines the AI picked in the speech count."
+        },
+        "speech_model": {
+          "label": "Speech reading model",
+          "help": "The Whisper model the whole video is transcribed with. A fast one: only the moments are chosen from it."
+        },
+        "comments_limit": {
+          "label": "Comments to read",
+          "help": "The top comments fetched per video (no replies)."
+        },
+        "loudness_min_db": {
+          "label": "Loudness above background",
+          "help": "A second counts as loud when it is this much louder than the surrounding minutes. Higher = fewer, clearer peaks."
+        },
+        "loudness_min_s": {
+          "label": "Loud for at least",
+          "help": "A loud peak must last this long, so a single bang is ignored."
+        },
+        "heatmap_min_value": {
+          "label": "Most replayed minimum",
+          "help": "Only parts of the replay curve at or above this level (0-1) can be peaks."
+        },
+        "heatmap_prominence": {
+          "label": "Most replayed prominence",
+          "help": "A peak must stand this far above the typical level of the curve."
+        },
+        "region_padding_s": {
+          "label": "Region padding",
+          "help": "Seconds downloaded before and after each peak. The AI then picks the exact clip inside."
+        },
+        "max_region_s": {
+          "label": "Longest region",
+          "help": "A region is never longer than this."
+        },
+        "min_gap_s": {
+          "label": "Minimum gap between regions",
+          "help": "Peaks closer than this become one region."
+        },
+        "merge_gap_s": {
+          "label": "Join regions closer than",
+          "help": "Two regions with less than this between them are downloaded as one (when together they are not longer than the longest region). 0 = never."
+        },
+        "skip_edges_pct": {
+          "label": "Ignore start and end",
+          "help": "Percent of the video ignored at each end (intros and outros are loud and replayed but rarely good clips)."
+        },
+        "max_regions": {
+          "label": "Regions for the AI",
+          "help": "How many regions are downloaded and rated per scan. 0 = one and a half times the number of clips asked for. Regions found by several sources go first."
+        },
+        "loudness_only_max": {
+          "label": "Regions from loudness alone",
+          "help": "Limit for regions that only loudness found. 0 = as many as the clips asked for."
+        },
+        "ai_trim": {
+          "label": "AI picks the exact clip",
+          "help": "The AI chooses where the clip starts and ends inside the region, at sentence boundaries. Off = a window around the peak."
+        },
+        "clip_min_s": {
+          "label": "Shortest clip",
+          "help": "The AI's choice must be at least this long, otherwise the default window is used."
+        },
+        "clip_max_s": {
+          "label": "Longest clip",
+          "help": "The AI's choice must be at most this long, otherwise the default window is used."
+        },
+        "analysis_height": {
+          "label": "Analysis video height",
+          "help": "Regions are downloaded at this height to be transcribed and rated; only the clips that are kept are downloaded again in full quality. Lower is faster."
+        },
+        "download_workers": {
+          "label": "Regions downloaded at once",
+          "help": "Several regions are downloaded in parallel. YouTube may slow a single connection down; 1 turns this off."
+        }
+      },
+      "videos": {
+        "enabled": {
+          "label": "Search for GTA VI videos",
+          "help": "Look for new GTA VI videos on YouTube every few hours and list them on the Discover page."
+        },
+        "queries": {
+          "label": "Search terms",
+          "help": "What ViceCut types into YouTube's search (newest videos of this week first). Vietnamese terms find Vietnamese creators."
+        },
+        "max_results_per_query": {
+          "label": "Results per search term",
+          "help": "How many results of each search are looked at."
+        },
+        "max_age_days": {
+          "label": "Newer than",
+          "help": "Older videos are not suggested: trends move fast."
+        },
+        "min_duration_min": {
+          "label": "Longer than",
+          "help": "Shorter videos (Shorts, trailers) are skipped: there is not enough to cut."
+        },
+        "require_vietnamese": {
+          "label": "Vietnamese videos only",
+          "help": "The title or the channel name must be Vietnamese, since the subtitles are Vietnamese."
+        },
+        "interval_min": {
+          "label": "Search every",
+          "help": "How often the search runs while ViceCut is open."
+        },
+        "scan_followed": {
+          "label": "Scan the followed streamers' videos",
+          "help": "After each search, the followed streamers' new GTA VI videos (finished live streams and uploads) are scanned without asking. A video is scanned only once."
+        },
+        "auto_scan": {
+          "label": "Scan the best other videos automatically",
+          "help": "After each search, also scan the most watched new videos of other channels without asking. Uses the GPU; off by default."
+        },
+        "auto_scan_per_day": {
+          "label": "Automatic scans per day",
+          "help": "At most this many videos are scanned automatically each day, the followed streamers' first."
+        },
+        "clips_per_hour": {
+          "label": "Clips per hour of video",
+          "help": "A scan aims for this many clips per hour of the video's length: a 3-hour stream at 5 an hour gives 15 clips (at most 40)."
+        }
+      }
+    },
+    "choices": {
+      "ai": {
+        "whisper_device": {
+          "auto": "Auto",
+          "cuda": "GPU (CUDA)",
+          "cpu": "CPU"
+        },
+        "vocal_isolation": {
+          "off": "Off",
+          "primary": "Use the isolated voice",
+          "alternative": "Cross-check with the isolated voice"
+        },
+        "judge_provider": {
+          "llm": "AI model (LLM)",
+          "heuristic": "Chat score only"
+        },
+        "hook_strategy": {
+          "auto": "Auto",
+          "quote_first": "Quote first",
+          "creative": "Creative title"
+        }
+      },
+      "render": {
+        "layout": {
+          "auto": "Auto",
+          "facecam_stack": "Facecam + gameplay",
+          "center_crop": "Center crop",
+          "blur_background": "Blurred background"
+        }
+      },
+      "publishing": {
+        "mode": {
+          "dry_run": "Dry run (no posting)",
+          "browser": "Browser (experimental)",
+          "official": "Official API (experimental)"
+        }
+      }
+    },
+    "apply": {
+      "immediate": "Applies immediately",
+      "new_sessions": "New live sessions",
+      "engine_restart": "Requires engine restart"
+    },
+    "presets": {
+      "label": "Sensitivity",
+      "cautious": "Cautious",
+      "balanced": "Balanced",
+      "aggressive": "Aggressive",
+      "custom": "Custom",
+      "help": {
+        "cautious": "Fewer clips: only strong chat reactions count.",
+        "balanced": "The default balance between clip count and quality.",
+        "aggressive": "More clips: smaller reactions count too, expect more noise.",
+        "custom": "You changed the detailed values by hand. Pick a preset to reset them."
+      }
+    },
+    "advanced_one": "Advanced ({{count}} setting)",
+    "advanced_other": "Advanced ({{count}} settings)",
+    "edited": "Edited",
+    "audienceContent": "Audience content — keep in Vietnamese",
+    "tagPlaceholder": "Type and press Enter",
+    "removeTag": "Remove {{tag}}",
+    "unsaved_one": "{{count}} unsaved change",
+    "unsaved_other": "{{count}} unsaved changes",
+    "discard": "Discard",
+    "fixErrors": "Some values need fixing. See the messages under the fields.",
+    "ignoredConfig_one": "These options are now managed here; {{count}} value in config.toml is ignored.",
+    "ignoredConfig_other": "These options are now managed here; {{count}} values in config.toml are ignored.",
+    "restartConfirm": {
+      "title": "Save changes that need an engine restart?",
+      "description": "These changes take effect after the engine restarts:",
+      "save": "Save"
+    },
+    "restart": {
+      "message_one": "Restart the engine to apply {{count}} change.",
+      "message_other": "Restart the engine to apply {{count}} changes.",
+      "button": "Restart engine"
+    },
+    "conflict": {
+      "title": "Settings were changed elsewhere",
+      "description": "Someone saved settings in another tab while you were editing. Reload to get their version, or review the differences first.",
+      "review": "Review",
+      "reload": "Reload (discard mine)",
+      "field": "Setting",
+      "mine": "Your value",
+      "server": "Saved value"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "description_one": "You have {{count}} unsaved change.",
+      "description_other": "You have {{count}} unsaved changes.",
+      "stay": "Stay",
+      "discard": "Leave and discard"
+    },
+    "reset": {
+      "button": "Reset to defaults",
+      "title": "Reset {{section}} to defaults?",
+      "description": "Every value in this section goes back to its default. You can restore the current values from History.",
+      "confirm": "Reset"
+    },
+    "history": {
+      "button": "History",
+      "title": "Settings history",
+      "description": "The last 50 saves. Restoring one saves it as a new version.",
+      "version": "Version {{version}} · {{date}}",
+      "current": "Current",
+      "restore": "Restore"
+    },
+    "tools": {
+      "testAi": "Test connection",
+      "aiOk": "{{model}} answered in {{ms}} ms: “{{reply}}”",
+      "aiNotPulled": "{{model}} answered, but Ollama does not list it as installed. Installed: {{models}}. Run: ollama pull {{model}}",
+      "aiFailed": "Could not reach the model. {{detail}}",
+      "sendTest": "Send test message",
+      "sent": "Test message sent.",
+      "captionPreview": "Caption preview (sample clip)",
+      "previewFrame": "Preview frame",
+      "previewAlt": "Preview of the subtitle and hook style",
+      "previewFailed": "Could not render the preview. {{detail}}"
+    },
+    "secrets": {
+      "names": {
+        "telegram_bot_token": "Telegram bot token",
+        "tiktok_client_key": "TikTok client key",
+        "tiktok_client_secret": "TikTok client secret",
+        "llm_api_key": "Model API key (optional)",
+        "youtube_cookies_file": "YouTube cookies file (path to cookies.txt)",
+        "youtube_cookies_browser": "YouTube cookies from a browser (chrome, firefox or edge)"
+      },
+      "fromEnv": "Set via environment variable {{env}}. Change it there.",
+      "set": "Set (stored encrypted, updated {{date}}).",
+      "notSet": "Not set.",
+      "save": "Save",
+      "replace": "Replace",
+      "remove": "Remove",
+      "cookiesWarning": "Optional. Use cookies only from your own account. They grant access to your YouTube session, so never share the file or commit it. Use them only if YouTube asks yt-dlp to sign in (\"Sign in to confirm you're not a bot\")."
+    },
+    "system": {
+      "readOnly": "Edit config.toml and restart the app to change these.",
+      "facts": {
+        "bind": "Listening on",
+        "data_dir": "Data folder",
+        "log_level": "Log level",
+        "tiktok_accounts": "TikTok accounts",
+        "blocked_channel_ids": "Blocked channel ids (config)",
+        "fonts_dir": "Fonts folder",
+        "hook_prompt_dir": "Hook prompt folder",
+        "separator_model": "Voice separation model",
+        "tiktok_browser_headless": "Browser posting headless"
+      }
+    }
+  },
+  "live": {
+    "title": "Live",
+    "subtitle": "Streams the engine is recording right now. Moments appear here the second they are detected.",
+    "emptyRunning": "Nothing is live right now. The engine checks your streamers every couple of minutes.",
+    "emptyStopped": "The engine is stopped, so nothing is being recorded. Start it from the top bar.",
+    "followed": "Followed",
+    "discovered": "Discovered",
+    "viewers": "Viewers",
+    "recording": "Recording for",
+    "moments": "Moments",
+    "open": "Open on YouTube",
+    "chatRate": "Chat / min",
+    "buffer": "Buffer",
+    "off": "Live recording is off: ViceCut scans finished videos instead.",
+    "turnOn": "Turn it on in Settings"
+  },
+  "discover": {
+    "title": "Discover",
+    "subtitle": "New GTA VI videos to scan, and channels found while searching.",
+    "empty": "No suggestions yet. When discovery finds a live channel you do not follow, it shows up here.",
+    "actions": {
+      "follow": "Follow",
+      "ignore": "Not now",
+      "block": "Block"
+    },
+    "videos": {
+      "title": "GTA VI videos",
+      "search": "Search now",
+      "searching": "Searching…",
+      "searchStarted": "Search started: follow it on the Jobs page.",
+      "empty": "No new GTA VI videos. Search now, or wait for the next automatic search.",
+      "scan": "Scan",
+      "dismiss": "Dismiss",
+      "scanStarted": "Scan started: the clips will appear on the Clips page.",
+      "liveReplay": "Live replay",
+      "upload": "Upload",
+      "views": "{{n}} views",
+      "perHour": "{{n}}/h",
+      "age": "{{hours}} h ago",
+      "ageDays": "{{days}} d ago",
+      "open": "Open on YouTube",
+      "subtitle_one": "{{count}} finished live stream or upload of this week. Scan the ones worth clips.",
+      "subtitle_other": "{{count}} finished live streams and uploads of this week. Scan the ones worth clips.",
+      "followed": "Followed",
+      "kindLabel": "Which videos",
+      "kind": {
+        "all": "All",
+        "followed": "Followed channels",
+        "live": "Live replays",
+        "upload": "Uploads"
+      },
+      "sortLabel": "Sort by",
+      "sort": {
+        "trending": "Most watched per hour",
+        "newest": "Newest",
+        "longest": "Longest"
+      },
+      "more": "Show more ({{count}} left)"
+    },
+    "channelsTitle": "Suggested channels"
+  },
+  "accounts": {
+    "title": "TikTok accounts",
+    "subtitle": "Accounts your approved clips are posted to. Clips are spread across them evenly.",
+    "empty": "No account yet. Add one so approved clips have somewhere to go.",
+    "added": "added {{date}}",
+    "status": {
+      "connected": "Signed in",
+      "needs_login": "Needs sign-in"
+    },
+    "method": {
+      "browser": "Browser (experimental)",
+      "official": "Official API (experimental)"
+    },
+    "login": {
+      "browser": "Sign in once in a real browser window. Run this in a terminal on the machine that runs ViceCut, then press Verify:",
+      "official": "Authorise ViceCut with TikTok. Run this in a terminal on the machine that runs ViceCut, then press Verify:"
+    },
+    "actions": {
+      "verify": "Verify",
+      "remove": "Remove"
+    },
+    "remove": {
+      "title": "Remove {{name}}?",
+      "description": "ViceCut stops posting to this account. Its saved sign-in stays on disk until you delete it."
+    },
+    "add": {
+      "open": "Add account",
+      "title": "Add a TikTok account",
+      "description": "Pick any short name. You sign in afterwards, outside this page, so no password is ever typed here.",
+      "name": "Account name",
+      "namePlaceholder": "main",
+      "method": "Sign-in method",
+      "submit": "Add account"
+    },
+    "dryRunNote": "Nothing is posted while Settings > Publishing > Mode is Dry run (the safe default).",
+    "experimental": "Posting to TikTok is experimental and not verified by the maintainers. Automating a browser may breach TikTok's terms and can get an account restricted. Start with dry run."
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "This ViceCut Studio is password protected.",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "current": "Current password",
+    "new": "New password (8+ characters)",
+    "repeat": "Repeat the new password",
+    "mismatch": "The two passwords do not match.",
+    "set": {
+      "hint": "Studio is open to anyone who can reach this address. Set a password to protect it; you need one before listening beyond this machine.",
+      "submit": "Set password"
+    },
+    "change": {
+      "hint": "Changing the password signs everyone out, including you.",
+      "submit": "Change password"
+    }
+  },
+  "health": {
+    "title": "System health",
+    "state": {
+      "ok": "OK",
+      "info": "Note",
+      "warning": "Needs attention",
+      "blocker": "Blocking"
+    },
+    "howToFix": "How to fix:",
+    "checkedAt": "Last checked {{date}}",
+    "notChecked": "Not checked yet.",
+    "checkAgain": "Check again",
+    "running": "Checking your system",
+    "blocked": "Something blocks ViceCut from working. Fix the items marked Blocking, then press Check again.",
+    "openSetup": "Run the setup wizard again"
+  },
+  "setup": {
+    "title": "Setup",
+    "subtitle": "A few steps to get your first clip. You can leave and come back; your progress is saved.",
+    "completedSubtitle": "Setup is finished. You can run it again at any time.",
+    "reopen": "Run setup again",
+    "toDashboard": "Go to the dashboard",
+    "stepsLabel": "Setup steps",
+    "steps": {
+      "welcome": "Welcome",
+      "system": "System check",
+      "models": "AI models",
+      "publishing": "Publishing",
+      "streamers": "Streamers",
+      "test_run": "Test run"
+    },
+    "blocked": "Fix the blocking items above before you continue.",
+    "skip": "Skip setup",
+    "back": "Back",
+    "start": "Get started",
+    "next": "Continue",
+    "finish": "Finish setup",
+    "welcome": {
+      "intro": "ViceCut finds the funniest moments of GTA 6 (GTA VI) livestreams, cuts them into vertical clips with Vietnamese subtitles, and can post them for you. This wizard gets it ready in a few minutes:",
+      "list": {
+        "system": "Check that your computer has what ViceCut needs.",
+        "models": "Choose the speech and AI models that suit your hardware.",
+        "publishing": "Decide whether clips are only saved (safe) or also posted.",
+        "streamers": "Add the streamers to watch.",
+        "test": "Cut one clip from a finished live stream to see it all work."
+      },
+      "disclaimer": "Clips are other people's content: you are responsible for permission and copyright. Nothing is posted anywhere unless you switch posting on."
+    },
+    "system": {
+      "intro": "These checks look at the programs and folders ViceCut uses. Items marked Blocking must be fixed; the others are advice."
+    },
+    "models": {
+      "ready": "Ready",
+      "download": "Download",
+      "machine": "This computer: {{cores}} CPU cores, {{ram}} GB memory, {{gpu}}.",
+      "noGpu": "no NVIDIA GPU (the CPU will be used)",
+      "noOllama": "Ollama was not found, so there is no AI model to download. You can install Ollama and come back, or continue without AI: clips are then ranked by chat activity only.",
+      "whisperTitle": "Speech-to-text model",
+      "whisperHint": "Turns the streamer's voice into subtitles. Runs on: {{device}}. It is downloaded once; large models are a few gigabytes.",
+      "llmTitle": "AI model (Ollama)",
+      "llmHint": "Rates each moment and writes the hook title and caption in Vietnamese.",
+      "apply": "Use the recommended settings",
+      "withoutAi": "Continue without AI (chat-based scoring)",
+      "applied": "Saved. You can fine-tune everything later in Settings."
+    },
+    "publishing": {
+      "intro": "Choose what happens to a clip you approve.",
+      "mode": "Publishing mode",
+      "modes": {
+        "dry_run": "Save only (safe)",
+        "browser": "TikTok in a browser (experimental)",
+        "official": "TikTok official API (experimental)"
+      },
+      "explain": {
+        "dry_run": "Clips and captions are written to a folder on this computer. Nothing is posted. This is the recommended way to start.",
+        "browser": "ViceCut drives a real browser window where you are signed in to TikTok.",
+        "official": "ViceCut posts through TikTok's Content Posting API with your own developer app."
+      },
+      "experimental": "Posting is experimental and not verified by the maintainers. Automating a browser may breach TikTok's terms and can get an account restricted. You can add accounts on the TikTok accounts page afterwards."
+    },
+    "streamers": {
+      "intro": "Add Vietnamese YouTube channels that play GTA 6. ViceCut also looks for Vietnamese GTA 6 livestreams on its own.",
+      "count_one": "{{count}} streamer followed",
+      "count_other": "{{count}} streamers followed",
+      "discover": "Find live streams automatically",
+      "discoverHint": "Suggested channels appear on the Discover page. Nothing is followed without your say-so."
+    },
+    "test": {
+      "intro": "Paste the link of a finished live stream. ViceCut will find the best moments and render them. Nothing is published.",
+      "firstClip": "Your first clip"
+    }
+  }
+}

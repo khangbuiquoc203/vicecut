@@ -1,0 +1,217 @@
+{
+  "app": {
+    "name": "ViceCut",
+    "demoBadge": "Dữ liệu demo",
+    "skipToContent": "Bỏ qua tới nội dung"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "dashboard": "Tổng quan",
+    "clips": "Clip",
+    "queue": "Lịch đăng",
+    "channels": "Streamer",
+    "jobs": "Tác vụ",
+    "settings": "Cài đặt"
+  },
+  "engine": {
+    "label": "Engine",
+    "state": {
+      "stopped": "Đã dừng",
+      "starting": "Đang khởi động",
+      "running": "Đang chạy",
+      "stopping": "Đang dừng",
+      "error": "Lỗi"
+    },
+    "start": "Bật engine",
+    "stop": "Dừng engine",
+    "errorDetail": "Engine gặp lỗi: {{detail}}"
+  },
+  "connection": {
+    "lost": "Mất kết nối tới máy chủ — đang thử lại…"
+  },
+  "common": {
+    "retry": "Thử lại",
+    "loadError": "Không tải được dữ liệu. {{detail}}",
+    "close": "Đóng",
+    "cancel": "Huỷ",
+    "back": "Quay lại",
+    "edit": "Sửa",
+    "save": "Lưu"
+  },
+  "dashboard": {
+    "title": "Tổng quan",
+    "subtitle": "Engine {{state}} · {{count}} clip chờ duyệt",
+    "stats": {
+      "moments": "Khoảnh khắc (24h)",
+      "clips": "Clip đã render",
+      "pending": "Chờ duyệt",
+      "scheduled": "Đã xếp lịch",
+      "published": "Đã đăng",
+      "failed": "Lỗi đăng"
+    },
+    "todo": "Việc cần làm",
+    "todoPending": "{{count}} clip đang chờ bạn duyệt",
+    "todoFailed": "{{count}} bài đăng bị lỗi",
+    "todoNone": "Không có việc gì cần làm. Engine sẽ tự tìm khoảnh khắc mới.",
+    "review": "Duyệt clip",
+    "openQueue": "Xem lịch đăng",
+    "recent": "Clip mới nhất"
+  },
+  "clips": {
+    "title": "Clip",
+    "tabs": {
+      "pending": "Chờ duyệt",
+      "scheduled": "Đã duyệt",
+      "published": "Đã đăng",
+      "rejected": "Bị loại",
+      "all": "Tất cả"
+    },
+    "empty": "Chưa có clip nào ở đây. Quét một buổi live cũ để có clip đầu tiên.",
+    "loadMore": "Tải thêm",
+    "score": "Điểm AI {{score}}/10",
+    "noVideo": "Không có file video",
+    "status": {
+      "detected": "Mới phát hiện",
+      "rejected_auto": "Tự loại",
+      "rendered": "Chờ duyệt",
+      "pending_review": "Chờ duyệt",
+      "approved": "Đã duyệt",
+      "rejected": "Bị loại",
+      "scheduled": "Đã xếp lịch",
+      "publishing": "Đang đăng",
+      "published": "Đã đăng",
+      "failed": "Lỗi đăng"
+    }
+  },
+  "clip": {
+    "backToList": "Danh sách clip",
+    "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
+    "aiScore": "Điểm AI",
+    "chatScore": "Chat {{score}}",
+    "reason": "Lý do",
+    "hook": "Hook",
+    "caption": "Caption",
+    "hashtags": "Hashtag",
+    "hashtagsPlaceholder": "#gaming #streamer",
+    "copyTitle": "Nội dung đăng",
+    "copySaved": "Đã cập nhật caption.",
+    "approve": "Duyệt clip",
+    "reject": "Loại",
+    "rehook": "Viết lại hook",
+    "rehookQueued": "Đã tạo tác vụ viết lại hook.",
+    "approved": "Đã duyệt. Clip được đưa vào lịch đăng.",
+    "rejectedDone": "Đã loại clip.",
+    "videoLabel": "Video clip {{hook}}",
+    "layout": {
+      "facecam_stack": "Webcam + gameplay",
+      "center_crop": "Cắt giữa",
+      "blur_background": "Nền mờ"
+    }
+  },
+  "scan": {
+    "open": "Quét VOD",
+    "title": "Quét buổi live đã kết thúc",
+    "description": "Dán link YouTube của một buổi live GTA 6 đã kết thúc. ViceCut tìm các đoạn chat bùng nổ và render thành clip (chưa đăng).",
+    "url": "Link YouTube",
+    "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+    "maxClips": "Số clip",
+    "maxClipsAuto": "Tự động: số clip mỗi giờ video",
+    "submit": "Bắt đầu quét",
+    "queued": "Đã tạo tác vụ quét. Theo dõi tiến độ ở trang Tác vụ."
+  },
+  "queue": {
+    "title": "Lịch đăng",
+    "subtitle": "Bài đăng theo thứ tự. Chế độ dry-run chỉ ghi file, không đăng thật.",
+    "empty": "Hàng đợi trống. Duyệt một clip để đưa vào lịch đăng.",
+    "columns": {
+      "clip": "Clip",
+      "account": "Tài khoản",
+      "status": "Trạng thái",
+      "created": "Tạo lúc",
+      "result": "Kết quả"
+    },
+    "status": {
+      "held": "Chờ duyệt",
+      "queued": "Đang chờ",
+      "published": "Đã đăng",
+      "failed": "Lỗi"
+    }
+  },
+  "jobs": {
+    "title": "Tác vụ",
+    "empty": "Chưa có tác vụ nào.",
+    "cancel": "Huỷ",
+    "kind": {
+      "scan_vod": "Quét VOD",
+      "rehook_clip": "Viết lại hook"
+    },
+    "status": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "succeeded": "Xong",
+      "failed": "Lỗi",
+      "cancelled": "Đã huỷ"
+    },
+    "columns": {
+      "kind": "Loại",
+      "status": "Trạng thái",
+      "progress": "Tiến độ",
+      "created": "Tạo lúc",
+      "result": "Kết quả"
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Đường dẫn này không tồn tại.",
+    "home": "Về Tổng quan"
+  },
+  "channels": {
+    "title": "Streamer",
+    "subtitle": "Các kênh engine kiểm tra livestream. Thay đổi áp dụng ở lượt kiểm tra kế tiếp, không cần khởi động lại.",
+    "empty": "Bạn chưa theo dõi streamer nào. Thêm một kênh YouTube để bắt đầu.",
+    "status": {
+      "following": "Đang theo dõi",
+      "paused": "Tạm dừng",
+      "suggested": "Gợi ý",
+      "ignored": "Bỏ qua",
+      "blocked": "Đã chặn"
+    },
+    "columns": {
+      "streamer": "Streamer",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "clips": "Clip (7 ngày)",
+      "score": "Điểm AI TB",
+      "actions": "Thao tác"
+    },
+    "priority": {
+      "5": "Cao nhất",
+      "4": "Cao",
+      "3": "Bình thường",
+      "2": "Thấp",
+      "1": "Thấp nhất"
+    },
+    "priorityLabel": "Ưu tiên của {{name}}",
+    "actions": {
+      "pause": "Tạm dừng",
+      "resume": "Tiếp tục",
+      "block": "Chặn",
+      "unblock": "Bỏ chặn",
+      "remove": "Xoá"
+    },
+    "remove": {
+      "title": "Xoá {{name}}?",
+      "description": "Engine ngừng theo dõi kênh này. Clip đã làm vẫn được giữ."
+    },
+    "add": {
+      "open": "Thêm streamer",
+      "title": "Thêm streamer",
+      "description": "Dán link kênh YouTube hoặc @handle. ViceCut kiểm tra livestream và cắt khoảnh khắc hay nhất.",
+      "ref": "Link kênh hoặc @handle",
+      "refPlaceholder": "https://www.youtube.com/@kenh",
+      "name": "Tên hiển thị (tuỳ chọn)",
+      "namePlaceholder": "Dùng trong dòng ghi nguồn",
+      "submit": "Theo dõi"
+    }
+  }
+}
