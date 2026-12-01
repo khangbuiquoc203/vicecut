@@ -40,7 +40,7 @@ export function Sidebar() {
       className="flex shrink-0 flex-col gap-1 border-border bg-surface-muted p-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-10 max-md:flex-row max-md:overflow-x-auto max-md:border-t md:w-sidebar-collapsed md:border-r xl:w-sidebar"
     >
       <p className="mb-6 hidden items-center gap-2 px-2 font-serif text-h3 font-medium md:flex">
-        <span aria-hidden className="text-accent">◆</span>
+        <img src="/brand-mark.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
         <span className="hidden xl:inline">{t("app.name")}</span>
       </p>
       {ITEMS.map(({ to, key, icon: Icon }) => (
