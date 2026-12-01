@@ -17,8 +17,8 @@ from tests.unit.test_found_videos_app import (
 )
 from tests.unit.test_vod_regions import Notes
 from vicecut.adapters.youtube.video_search import YtDlpVideoSearch, channel_url
+from vicecut.application.job_requests import SCAN_VOD
 from vicecut.application.progress import use_progress
-from vicecut.application.videos import SCAN_VOD
 from vicecut.domain.found_videos import FoundStatus, FoundVideo, followed_picks
 from vicecut.domain.models import Channel
 

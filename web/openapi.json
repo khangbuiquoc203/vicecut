@@ -647,6 +647,48 @@
         }
       }
     },
+    "/api/v1/clips/{clip_id}:reopen": {
+      "post": {
+        "tags": [
+          "clips"
+        ],
+        "summary": "Reopen Clip",
+        "operationId": "reopen_clip_api_v1_clips__clip_id__reopen_post",
+        "parameters": [
+          {
+            "name": "clip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClipStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/clips/{clip_id}:rehook": {
       "post": {
         "tags": [
@@ -3740,6 +3782,12 @@
           "job_id": {
             "type": "string",
             "title": "Job Id"
+          },
+          "existing": {
+            "type": "boolean",
+            "title": "Existing",
+            "description": "The same work was already queued or running: this is that job",
+            "default": false
           }
         },
         "type": "object",

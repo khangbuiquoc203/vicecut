@@ -91,3 +91,12 @@ def test_published_or_invalid_copy_is_rejected(world: World) -> None:
     with pytest.raises(NotFoundError):
         world.service.edit_copy("nope", ClipCopyEdit("x", ()))
     assert world.store.copies == []
+
+
+def test_a_rejection_can_be_undone(world: World) -> None:
+    world.store.add(ClipStatus.RENDERED)
+    assert world.service.reject("m1") is ClipStatus.REJECTED
+    assert world.service.reopen("m1") is ClipStatus.PENDING_REVIEW
+    assert world.service.approve("m1") is ClipStatus.SCHEDULED
+    with pytest.raises(ClipTransitionError):
+        world.service.reopen("m1")  # only a rejected clip goes back to review

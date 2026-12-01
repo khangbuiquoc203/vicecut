@@ -67,12 +67,12 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-function show() {
+function show(at = "/") {
   const rootRoute = createRootRoute();
   const route = createRoute({ getParentRoute: () => rootRoute, path: "/", component: JobsPage });
   const router = createRouter({
     routeTree: rootRoute.addChildren([route]),
-    history: createMemoryHistory({ initialEntries: ["/"] }),
+    history: createMemoryHistory({ initialEntries: [at] }),
   });
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -116,5 +116,11 @@ describe("JobsPage", () => {
     expect(within(list).queryByText("4 new videos")).not.toBeInTheDocument();
     fireEvent.mouseDown(screen.getByRole("tab", { name: "All jobs" }));
     expect(await within(screen.getByRole("list", { name: "Jobs" })).findByText("4 new videos")).toBeInTheDocument();
+  });
+
+  it("opens the job an Open job link names, even a search", async () => {
+    state.jobs = [running, { ...base, id: "c", kind: "find_videos", result_ref: "4 new videos" }];
+    show("/?job=c");
+    expect(await screen.findByRole("region", { name: "Details of Find GTA VI videos" })).toBeInTheDocument();
   });
 });

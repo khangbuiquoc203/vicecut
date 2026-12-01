@@ -13,9 +13,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
+from vicecut.application.job_requests import (
+    FIND_VIDEOS,
+    JobRequests,
+    JobStarted,
+    ScanRequest,
+)
 from vicecut.application.ports import Clock, JobParams, SettingsProvider
 from vicecut.application.ports.studio import WatchlistSource
-from vicecut.application.ports.videos import FoundVideoStore, JobSubmitter, VideoSearch
+from vicecut.application.ports.videos import FoundVideoStore, VideoSearch
 from vicecut.application.progress import CHECKING, SEARCHING, ProgressSink, current_progress
 from vicecut.application.use_cases.jobs import CancelToken, ProgressReporter
 from vicecut.domain.errors import ExternalServiceError
@@ -31,9 +37,7 @@ from vicecut.domain.found_videos import (
 from vicecut.domain.progress import StagePlan
 
 log = logging.getLogger(__name__)
-FIND_VIDEOS = "find_videos"
 FIND_VIDEOS_STAGES = (StagePlan(SEARCHING, 3), StagePlan(CHECKING, 7))
-SCAN_VOD = "scan_vod"  # the job kind of ``use_cases.job_handlers.ScanVodJob``
 FOLLOWED_LIMIT = 10  # newest videos looked at per tab of a followed channel
 # A followed video's scan that has not finished by then failed or was cut short: start it again (a
 # scan waits for the one before it, and a long video takes about an hour).
@@ -134,27 +138,24 @@ class FoundVideoService:
     def __init__(
         self,
         store: FoundVideoStore,
-        jobs: JobSubmitter,
+        requests: JobRequests,
         settings: SettingsProvider,
         clock: Clock,
     ) -> None:
         self._store = store
-        self._jobs = jobs
+        self._requests = requests
         self._settings = settings
         self._clock = clock
 
     def new_videos(self) -> Sequence[FoundVideo]:
         return self._store.list(FoundStatus.NEW)
 
-    def scan(self, video_id: str, max_clips: int | None = None) -> str:
-        """Starts the usual scan job; the video is not suggested again. Returns the job id.
-        Without ``max_clips`` the scan aims for ``videos.clips_per_hour`` of the video's length."""
+    def scan(self, video_id: str, max_clips: int | None = None) -> JobStarted:
+        """Starts the usual scan job (or returns the one already scanning it); the video is not
+        suggested again. Without ``max_clips`` the scan aims for ``videos.clips_per_hour`` of
+        the video's length."""
         video = self._store.get(video_id)
-        params = {"url": video.url, "title": video.title}  # the title names the job in Studio
-        params |= {"max_clips": str(max_clips)} if max_clips else {}
-        job_id = self._jobs.submit(SCAN_VOD, params)
-        self._store.save(video.scanned(self._clock.now()))
-        return job_id
+        return self._requests.scan(ScanRequest(video.url, max_clips, video.title, video.video_id))
 
     def dismiss(self, video_id: str) -> None:
         self._store.save(self._store.get(video_id).dismissed())
@@ -169,7 +170,7 @@ class FoundVideoService:
         picks = followed_picks([*new, *retry]) if videos.scan_followed else []
         if videos.auto_scan:
             picks += autopilot_picks([v for v in new if not v.from_followed], now, budget)
-        return [self.scan(video.video_id) for video in picks[:budget]]
+        return [self.scan(video.video_id).job_id for video in picks[:budget]]
 
 
 class FindVideosJob:

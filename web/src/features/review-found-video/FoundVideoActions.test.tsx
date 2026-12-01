@@ -6,6 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 
 import type { FoundVideo } from "@/entities/found-video";
 import "@/shared/i18n";
+import { InRouter } from "@/test/routing";
 
 import { FoundVideoActions } from "./FoundVideoActions";
 import { SearchVideosButton } from "./SearchVideosButton";
@@ -71,8 +72,13 @@ describe("FoundVideoActions", () => {
 
 describe("SearchVideosButton", () => {
   it("starts a search and says where to follow it", async () => {
-    wrap(<SearchVideosButton />);
-    fireEvent.click(screen.getByRole("button", { name: "Search now" }));
-    expect(await screen.findByText(/follow it on the Jobs page/)).toBeInTheDocument();
+    wrap(
+      <InRouter>
+        <SearchVideosButton />
+      </InRouter>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Search now" }));
+    expect(await screen.findByText("Search started.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open job" })).toHaveAttribute("href", "/jobs?job=j2");
   });
 });

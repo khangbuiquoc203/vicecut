@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from fastapi import Request
 
 from vicecut.adapters.events.in_memory_bus import InMemoryEventBus
+from vicecut.application.job_requests import JobRequests
 from vicecut.application.live_board import LiveBoard
 from vicecut.application.ports import Clock, JobLogRepository, JobRepository
 from vicecut.application.ports.studio import ClipThumbnails
@@ -51,6 +52,7 @@ class WebDeps:
     version: str
     demo: bool
     videos: FoundVideoService
+    job_requests: JobRequests
     thumbnails: ClipThumbnails
     publications: PublicationActions
 

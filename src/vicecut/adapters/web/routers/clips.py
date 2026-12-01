@@ -19,9 +19,10 @@ from vicecut.adapters.web.schemas import (
     PublicationStatusOut,
     ScanIn,
 )
+from vicecut.application.job_requests import ScanRequest
 from vicecut.application.queries import ClipFilter
 from vicecut.application.use_cases.clips import ClipCopyEdit
-from vicecut.application.use_cases.job_handlers import REHOOK_CLIP, SCAN_VOD
+from vicecut.application.use_cases.job_handlers import REHOOK_CLIP
 from vicecut.domain.errors import NotFoundError
 
 router = APIRouter()
@@ -78,6 +79,11 @@ def reject_clip(clip_id: str, deps: Deps) -> ClipStatusOut:
     return ClipStatusOut(id=clip_id, status=deps.review.reject(clip_id).value)
 
 
+@router.post("/clips/{clip_id}:reopen", tags=["clips"])
+def reopen_clip(clip_id: str, deps: Deps) -> ClipStatusOut:
+    return ClipStatusOut(id=clip_id, status=deps.review.reopen(clip_id).value)
+
+
 @router.post("/clips/{clip_id}:rehook", tags=["clips"], status_code=202)
 def rehook_clip(clip_id: str, deps: Deps) -> JobAccepted:
     deps.queries.clip(clip_id)  # 404 before queueing a job for a clip that does not exist
@@ -86,9 +92,7 @@ def rehook_clip(clip_id: str, deps: Deps) -> JobAccepted:
 
 @router.post("/scans", tags=["clips"], status_code=202)
 def scan_vod(body: ScanIn, deps: Deps) -> JobAccepted:
-    clips = {"max_clips": str(body.max_clips)} if body.max_clips else {}
-    params = {"url": body.url} | clips
-    return JobAccepted(job_id=deps.jobs.submit(SCAN_VOD, params).job.id)
+    return JobAccepted.of(deps.job_requests.scan(ScanRequest(body.url, body.max_clips)))
 
 
 @router.post("/publications/{publication_id}:retry", tags=["publications"])

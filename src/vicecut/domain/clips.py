@@ -39,6 +39,7 @@ class ClipCommand(StrEnum):
     AUTO_APPROVE = "auto_approve"
     APPROVE = "approve"
     REJECT = "reject"
+    REOPEN = "reopen"  # undo a rejection: back to review
     REQUEST_RERENDER = "request_rerender"
     SCHEDULE = "schedule"
     CANCEL_SCHEDULE = "cancel_schedule"
@@ -69,6 +70,7 @@ CLIP_TRANSITIONS: Mapping[tuple[ClipStatus, ClipCommand], ClipStatus] = MappingP
         (_S.RENDERED, _C.AUTO_APPROVE): _S.APPROVED,
         (_S.PENDING_REVIEW, _C.APPROVE): _S.APPROVED,
         (_S.PENDING_REVIEW, _C.REJECT): _S.REJECTED,
+        (_S.REJECTED, _C.REOPEN): _S.PENDING_REVIEW,
         (_S.PENDING_REVIEW, _C.REQUEST_RERENDER): _S.RENDERED,
         (_S.APPROVED, _C.SCHEDULE): _S.SCHEDULED,
         (_S.SCHEDULED, _C.CANCEL_SCHEDULE): _S.APPROVED,
@@ -194,6 +196,10 @@ class Clip:
 
     def reject(self, reason: str) -> Clip:
         return self._move(ClipCommand.REJECT, reason)
+
+    def reopen(self) -> Clip:
+        """Undo a rejection: back to review (the rejection reason is dropped)."""
+        return self._move(ClipCommand.REOPEN)
 
     def request_rerender(self) -> Clip:
         return self._move(ClipCommand.REQUEST_RERENDER)

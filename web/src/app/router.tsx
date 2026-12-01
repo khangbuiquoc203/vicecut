@@ -50,7 +50,13 @@ const settingsRoute = createRoute({
     return isSettingsSection(section) ? <SettingsPage section={section} /> : null;
   },
 });
-const jobsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/jobs", component: JobsPage });
+const jobsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/jobs",
+  validateSearch: (search: Record<string, unknown>): { job?: string } =>
+    typeof search.job === "string" ? { job: search.job } : {},
+  component: JobsPage,
+});
 
 const routeTree = rootRoute.addChildren([
   dashboardRoute,

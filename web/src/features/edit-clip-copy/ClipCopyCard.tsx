@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import type { ClipDetail } from "@/entities/clip";
 import { useTranslation } from "@/shared/i18n";
+import { isPlainShortcut } from "@/shared/lib";
 import { Button, Card, InlineAlert } from "@/shared/ui";
 
 import { ClipCopyForm } from "./ClipCopyForm";
@@ -19,8 +20,7 @@ export function ClipCopyCard({ clip }: { clip: ClipDetail }) {
   useEffect(() => {
     if (!editable || editing) return undefined;
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      if (!isPlainShortcut(event)) return;
       if (event.key === "e") {
         event.preventDefault();
         setEditing(true);

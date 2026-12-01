@@ -30,5 +30,9 @@ export function useReviewClip(clipId: string) {
     mutationFn: () => call(api.POST("/api/v1/clips/{clip_id}:rehook", { params: { path: { clip_id: clipId } } })),
     onSuccess: () => client.invalidateQueries({ queryKey: jobKeys.all }),
   });
-  return { decide, rehook };
+  const reopen = useMutation({
+    mutationFn: () => call(api.POST("/api/v1/clips/{clip_id}:reopen", { params: { path: { clip_id: clipId } } })),
+    onSuccess: refresh,
+  });
+  return { decide, rehook, reopen };
 }

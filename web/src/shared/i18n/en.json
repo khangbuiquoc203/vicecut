@@ -111,6 +111,9 @@
     "reject": "Reject",
     "rehook": "Rewrite hook",
     "rehookQueued": "Hook rewrite job created.",
+    "undo": "Undo",
+    "reopen": "Move back to review",
+    "reopened": "The clip is back in review.",
     "approved": "Approved. The clip has been added to the publishing queue.",
     "rejectedDone": "Clip rejected.",
     "videoLabel": "Video of clip {{hook}}",
@@ -129,7 +132,8 @@
     "maxClips": "Clips",
     "maxClipsAuto": "Auto: clips per hour of video",
     "submit": "Start scan",
-    "queued": "Scan job created. Follow its progress on the Jobs page."
+    "queued": "Scan started.",
+    "already": "This video is already being scanned."
   },
   "queue": {
     "title": "Publishing",
@@ -156,6 +160,7 @@
   },
   "jobs": {
     "title": "Jobs",
+    "open": "Open job",
     "empty": "No jobs yet.",
     "cancel": "Cancel",
     "kind": {
@@ -1008,7 +1013,8 @@
       "title": "GTA VI videos",
       "search": "Search now",
       "searching": "Searching…",
-      "searchStarted": "Search started: follow it on the Jobs page.",
+      "searchStarted": "Search started.",
+      "searchAlready": "A search is already running.",
       "empty": "No new GTA VI videos. Search now, or wait for the next automatic search.",
       "scan": "Scan",
       "dismiss": "Dismiss",

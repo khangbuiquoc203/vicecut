@@ -91,6 +91,7 @@ def build_studio(
         version=_version(),
         demo=demo,
         videos=videos.service,
+        job_requests=videos.requests,
         thumbnails=adapters.clip_thumbnails(),
         publications=publishing.actions,
     )

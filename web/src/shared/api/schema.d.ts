@@ -334,6 +334,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/clips/{clip_id}:reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reopen Clip */
+        post: operations["reopen_clip_api_v1_clips__clip_id__reopen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/clips/{clip_id}:rehook": {
         parameters: {
             query?: never;
@@ -1546,6 +1563,12 @@ export interface components {
         JobAccepted: {
             /** Job Id */
             job_id: string;
+            /**
+             * Existing
+             * @description The same work was already queued or running: this is that job
+             * @default false
+             */
+            existing: boolean;
         };
         /** JobLogLineOut */
         JobLogLineOut: {
@@ -2436,6 +2459,37 @@ export interface operations {
         };
     };
     reject_clip_api_v1_clips__clip_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clip_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClipStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reopen_clip_api_v1_clips__clip_id__reopen_post: {
         parameters: {
             query?: never;
             header?: never;

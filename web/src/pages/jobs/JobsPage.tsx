@@ -1,3 +1,4 @@
+import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { useJobs, type Job } from "@/entities/job";
@@ -21,8 +22,10 @@ function isFilter(value: string): value is Filter {
 export function JobsPage() {
   const { t } = useTranslation();
   const jobs = useJobs();
-  const [filter, setFilter] = useState<Filter>("clips");
-  const [picked, setPicked] = useState<string | null>(null);
+  const search: { job?: unknown } = useSearch({ strict: false });
+  const wanted = typeof search.job === "string" ? search.job : null; // "Open job" links
+  const [filter, setFilter] = useState<Filter>(wanted ? "all" : "clips");
+  const [picked, setPicked] = useState<string | null>(wanted);
   const all = jobs.data ?? [];
   const rows = filter === "all" ? all : all.filter((job) => CLIP_KINDS.has(job.kind));
   const selected = pick(rows, picked);

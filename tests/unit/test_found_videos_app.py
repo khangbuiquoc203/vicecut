@@ -16,12 +16,17 @@ from tests.unit.test_vod_regions import Notes
 from vicecut.adapters.storage.sqlite.connection import Database
 from vicecut.adapters.storage.sqlite.found_video_store import SqliteFoundVideoStore
 from vicecut.adapters.youtube.video_search import THIS_WEEK_NEWEST, YtDlpVideoSearch, published
+from vicecut.application.job_requests import (
+    FIND_VIDEOS,
+    SCAN_VOD,
+    JobRequests,
+    JobStarted,
+)
+from vicecut.application.ports import JobRecord
 from vicecut.application.ports.videos import VideoDetails
 from vicecut.application.progress import use_progress
 from vicecut.application.use_cases.jobs import CancelToken
 from vicecut.application.videos import (
-    FIND_VIDEOS,
-    SCAN_VOD,
     FindVideosJob,
     FoundVideoService,
     VideoFinder,
@@ -118,6 +123,18 @@ class Submitted:
         return f"job{len(self.jobs)}"
 
 
+@dataclass
+class NoActiveJobs:
+    records: list[JobRecord] = field(default_factory=list)
+
+    def unfinished(self) -> Sequence[JobRecord]:
+        return self.records
+
+
+def requests(jobs: Submitted, store: MemoryStore, clock: FakeClock) -> JobRequests:
+    return JobRequests(jobs, NoActiveJobs(), store, clock)
+
+
 def hit(video_id: str, title: str = "GTA 6 tập 1 cùng anh em", minutes: float = 60) -> VideoHit:
     return VideoHit(video_id, title, VN, minutes * 60, 1000)
 
@@ -157,7 +174,7 @@ def world(search: FakeSearch, following: Following | None = None, **videos: obje
     return World(
         search, store, jobs, settings,
         VideoFinder(sources, store, settings, clock),
-        FoundVideoService(store, jobs, settings, clock),
+        FoundVideoService(store, requests(jobs, store, clock), settings, clock),
     )  # fmt: skip
 
 
@@ -212,7 +229,7 @@ class TestService:
 
     def test_scan_starts_the_scan_job_and_the_video_is_not_suggested_again(self) -> None:
         w = self.seeded()
-        assert w.service.scan("hot") == "job1"
+        assert w.service.scan("hot") == JobStarted("job1", existing=False)
         url = "https://www.youtube.com/watch?v=hot"
         assert w.jobs.jobs == [(SCAN_VOD, {"url": url, "title": "GTA 6"})]
         assert w.store.get("hot").status is FoundStatus.SCANNED
@@ -254,7 +271,7 @@ class TestService:
 class TestTimer:
     def test_searches_a_minute_after_start_then_every_interval(self) -> None:
         clock, jobs, settings = FakeClock(NOW), Submitted(), Settings()
-        timer = SearchTimer(jobs, settings, clock)
+        timer = SearchTimer(requests(jobs, MemoryStore(), clock), settings, clock)
         assert timer.tick() is False
         clock.advance(seconds=61)
         assert timer.tick() is True and jobs.jobs == [(FIND_VIDEOS, {})]
@@ -265,7 +282,8 @@ class TestTimer:
 
     def test_nothing_happens_while_the_search_is_off(self) -> None:
         clock, jobs = FakeClock(NOW), Submitted()
-        timer = SearchTimer(jobs, Settings(replace(VideoSearchSettings(), enabled=False)), clock)
+        off = Settings(replace(VideoSearchSettings(), enabled=False))
+        timer = SearchTimer(requests(jobs, MemoryStore(), clock), off, clock)
         clock.advance(days=1)
         assert timer.tick() is False and jobs.jobs == []
         timer.stop()

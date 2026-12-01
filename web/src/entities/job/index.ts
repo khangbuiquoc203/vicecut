@@ -18,5 +18,6 @@ export {
 export type { Eta, JobDetail, JobItem, MetricPart, Stage } from "./progress";
 export { ItemList } from "./ui/ItemList";
 export { JobLine } from "./ui/JobLine";
+export { JobLink } from "./ui/JobLink";
 export { JobProgressSummary } from "./ui/JobProgressSummary";
 export { StageStepper } from "./ui/StageStepper";

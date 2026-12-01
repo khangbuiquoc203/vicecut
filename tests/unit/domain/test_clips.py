@@ -214,6 +214,7 @@ COMMANDS: dict[ClipCommand, Callable[[Clip], Clip]] = {
     ClipCommand.AUTO_APPROVE: Clip.auto_approve,
     ClipCommand.APPROVE: Clip.approve,
     ClipCommand.REJECT: lambda c: c.reject("meh"),
+    ClipCommand.REOPEN: Clip.reopen,
     ClipCommand.REQUEST_RERENDER: Clip.request_rerender,
     ClipCommand.SCHEDULE: Clip.schedule,
     ClipCommand.CANCEL_SCHEDULE: Clip.cancel_schedule,
@@ -224,7 +225,7 @@ COMMANDS: dict[ClipCommand, Callable[[Clip], Clip]] = {
     ClipCommand.EDIT_COPY: lambda c: c.edit_copy(ClipCopy("caption", ("#a",))),
 }
 
-TERMINAL = {ClipStatus.PUBLISHED, ClipStatus.REJECTED, ClipStatus.REJECTED_AUTO}
+TERMINAL = {ClipStatus.PUBLISHED, ClipStatus.REJECTED_AUTO}
 
 
 def test_every_command_has_a_method() -> None:
@@ -241,6 +242,7 @@ def test_section_5_2_edges_are_exactly_the_status_changes() -> None:
         (s.RENDERED, s.APPROVED),
         (s.PENDING_REVIEW, s.APPROVED),
         (s.PENDING_REVIEW, s.REJECTED),
+        (s.REJECTED, s.PENDING_REVIEW),  # the user undoes a rejection
         (s.PENDING_REVIEW, s.RENDERED),
         (s.APPROVED, s.SCHEDULED),
         (s.SCHEDULED, s.PUBLISHING),
@@ -272,7 +274,7 @@ def test_random_command_sequences_follow_the_table(commands: list[ClipCommand]) 
 
 @given(st.lists(st.sampled_from(list(ClipCommand)), max_size=10))
 def test_terminal_statuses_accept_no_status_change(commands: list[ClipCommand]) -> None:
-    for start in (published(), pending().reject("x"), detected().reject_auto("x")):
+    for start in (published(), detected().reject_auto("x")):
         for command in commands:
             try:
                 after = COMMANDS[command](start)
@@ -280,3 +282,8 @@ def test_terminal_statuses_accept_no_status_change(commands: list[ClipCommand]) 
                 continue
             assert start.status in TERMINAL
             assert after.status is start.status
+
+
+def test_a_rejected_clip_can_go_back_to_review() -> None:
+    clip = pending().reject("không vui").reopen()
+    assert clip.status is ClipStatus.PENDING_REVIEW and clip.status_reason == ""

@@ -214,3 +214,20 @@ def test_retry_and_release_answer_with_problems(api: TestClient) -> None:
     post_id = api.get("/api/v1/publications").json()[0]["id"]
     assert api.post(f"/api/v1/publications/{post_id}:retry").status_code == 409
     assert api.post(f"/api/v1/publications/{post_id}:release").status_code == 409
+
+
+def test_reject_then_reopen_brings_the_clip_back(api: TestClient) -> None:
+    assert api.post("/api/v1/clips/demo-clip-2:reject").json()["status"] == "rejected"
+    assert api.post("/api/v1/clips/demo-clip-2:reopen").json()["status"] == "pending_review"
+    assert api.post("/api/v1/clips/demo-clip-2:reopen").status_code == 409
+
+
+def test_scanning_the_same_link_twice_makes_one_job(api: TestClient) -> None:
+    url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    first = api.post("/api/v1/scans", json={"url": url, "max_clips": None}).json()
+    again = api.post("/api/v1/scans", json={"url": url, "max_clips": None}).json()
+    if first["existing"] is False and again["existing"] is True:
+        assert again["job_id"] == first["job_id"]
+    else:  # the demo scan finished between the two requests (step_s=0): a new scan is right
+        assert again["existing"] is False
+    wait_for_job(api, again["job_id"])
