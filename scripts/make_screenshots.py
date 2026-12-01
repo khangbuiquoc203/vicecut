@@ -15,7 +15,7 @@ import sys
 import tempfile
 import time
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -71,8 +71,23 @@ def app_screens(base: str) -> None:
         shot(page, "clip-review")
         page.goto(base + "/settings/ai")
         shot(page, "settings")
+        page.goto(base + "/settings/storage")
+        page.get_by_role("button", name="Clean up now").wait_for()
+        shot(page, "storage")
+        publishing_screen(page, base)
         jobs_screen(page, base)
         browser.close()
+
+
+def publishing_screen(page: Page, base: str) -> None:
+    """The Publishing page with a post in it (a demo clip approved first)."""
+    page.goto(base + "/clips")
+    page.get_by_role("link", name="AI score").last.click()
+    page.get_by_role("button", name="Approve clip").click()
+    page.get_by_text("Approved.").wait_for()
+    page.goto(base + "/queue")
+    page.get_by_role("button", name="Pause posting").wait_for()
+    shot(page, "publishing")
 
 
 def jobs_screen(page: Page, base: str) -> None:
@@ -81,7 +96,7 @@ def jobs_screen(page: Page, base: str) -> None:
     page.get_by_role("button", name="Scan a video").first.click()
     page.get_by_label("YouTube link").fill("https://www.youtube.com/watch?v=demo1234567")
     page.get_by_role("button", name="Start scan").click()
-    page.get_by_text("Scan job created.").wait_for()
+    page.get_by_text("Scan started.").wait_for()
     page.keyboard.press("Escape")
     page.get_by_text("of video").first.wait_for(timeout=30_000)  # the rendering stage
     page.wait_for_timeout(400)
@@ -106,10 +121,53 @@ def wizard_screens(base: str) -> None:
 
 
 def review_gif(base: str) -> None:
-    """A short recording of reviewing a clip, converted to a small GIF."""
+    """Reviewing a clip: open it, read the post as it will go out, edit it, approve, next clip."""
+
+    def act(page: Page) -> None:
+        page.goto(base + "/clips")
+        page.wait_for_load_state("networkidle")
+        page.wait_for_timeout(900)
+        page.get_by_role("link", name="AI score").first.click()
+        page.get_by_text("Will be posted as").wait_for()
+        page.wait_for_timeout(1400)
+        page.get_by_role("button", name="Edit").click()
+        page.get_by_label("Caption").fill("Pha tự sát để đời =))) #gaming #vn")
+        page.wait_for_timeout(900)
+        page.get_by_role("button", name="Save").click()
+        page.wait_for_timeout(1200)
+        page.get_by_role("button", name="Approve clip").click()
+        page.wait_for_timeout(1300)
+        page.get_by_role("link", name="Next clip").click()
+        page.get_by_role("button", name="Approve clip").wait_for()
+        page.wait_for_timeout(1200)
+
+    record_gif(act, "review.gif")
+
+
+def scan_gif(base: str) -> None:
+    """A scan from a YouTube link, followed stage by stage on the Jobs page."""
+
+    def act(page: Page) -> None:
+        page.goto(base + "/jobs")
+        page.wait_for_load_state("networkidle")
+        page.get_by_role("button", name="Scan a video").first.click()
+        page.get_by_label("YouTube link").fill("https://www.youtube.com/watch?v=demoGTA6vid")
+        page.wait_for_timeout(700)
+        page.get_by_role("button", name="Start scan").click()
+        page.get_by_text("Scan started.").wait_for()
+        page.wait_for_timeout(700)
+        page.keyboard.press("Escape")
+        page.get_by_text("of video").first.wait_for(timeout=30_000)  # the rendering stage
+        page.wait_for_timeout(2500)
+
+    record_gif(act, "scan.gif")
+
+
+def record_gif(act: Callable[[Page], None], name: str) -> None:
+    """Records ``act`` in a browser and turns the video into a small looping GIF."""
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
-        print("ffmpeg not found: skipping the GIF")
+        print(f"ffmpeg not found: skipping {name}")
         return
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         browser = p.chromium.launch()
@@ -119,31 +177,19 @@ def review_gif(base: str) -> None:
             record_video_size={"width": 1100, "height": 700},
         )
         page = context.new_page()
-        page.goto(base + "/clips")
-        page.wait_for_load_state("networkidle")
-        page.wait_for_timeout(900)
-        page.get_by_role("link", name="AI score").first.click()
-        page.get_by_role("button", name="Approve clip").wait_for()
-        page.wait_for_timeout(1200)
-        page.get_by_role("button", name="Edit").click()
-        page.get_by_label("Caption").fill("Pha tự sát để đời #gaming #vn")
-        page.wait_for_timeout(900)
-        page.get_by_role("button", name="Save").click()
-        page.wait_for_timeout(900)
-        page.get_by_role("button", name="Approve clip").click()
-        page.wait_for_timeout(1500)
+        act(page)
         video = Path(page.video.path()) if page.video else None
         context.close()
         browser.close()
         if video is None:
             return
-        target = OUT / "review.gif"
+        target = OUT / name
         filters = "fps=8,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer"
         subprocess.run(
             [ffmpeg, "-y", "-loglevel", "error", "-i", str(video), "-vf", filters, str(target)],
             check=True,
         )
-        print("wrote docs/images/review.gif", f"({target.stat().st_size / 1e6:.1f} MB)")
+        print(f"wrote docs/images/{name}", f"({target.stat().st_size / 1e6:.1f} MB)")
 
 
 def main() -> int:
@@ -151,6 +197,7 @@ def main() -> int:
     with demo_server(PORT_APP) as base:
         app_screens(base)
         review_gif(base)
+        scan_gif(base)
     with demo_server(PORT_NEW, "--first-run") as base:
         wizard_screens(base)
     return 0

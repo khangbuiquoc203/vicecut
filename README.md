@@ -1,22 +1,59 @@
-# ViceCut 🎬
+<p align="center">
+  <img src="docs/brand/logo-readme.png" alt="ViceCut logo: a palm tree and a Vietnamese conical hat in front of a Vice City sunset" width="280">
+</p>
 
-**English** · [Tiếng Việt](README.vi.md)
+<h1 align="center">ViceCut</h1>
 
-Self-hosted AI for the Vietnamese market. It **finds GTA 6 (GTA VI) moments from Vietnamese
-streamers and YouTubers, cuts them into 9:16 clips with Vietnamese subtitles, and can post them to TikTok.**
-The name nods at Vice City.
-A web UI lets you review clips, manage channels and tune everything while it runs.
+<p align="center">
+  <strong>GTA VI moments, found by AI, cut into 9:16 clips with Vietnamese subtitles.</strong><br>
+  Self-hosted, open source, no telemetry. Review every clip in a web studio before it goes anywhere.
+</p>
 
-![Reviewing a clip in ViceCut: open it, edit the caption, approve](docs/images/review.gif)
+<p align="center">
+  <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white">
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555.svg">
+  <a href="#docker-3-commands"><img alt="Docker" src="https://img.shields.io/badge/docker-compose-2496ED.svg?logo=docker&logoColor=white"></a>
+</p>
 
-> The screenshots in this repository come from the built-in demo mode (invented streamers and clips, test-pattern
-> videos). The web UI is in English; everything the audience sees (hooks, subtitles, captions, hashtags) is Vietnamese.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#see-it-in-action">Demo</a> ·
+  <a href="docs/getting-started.md">Getting started</a> ·
+  <a href="docs/configuration.md">Configuration</a> ·
+  <a href="README.vi.md">Tiếng Việt</a>
+</p>
+
+---
+
+ViceCut watches the Vietnamese GTA 6 (GTA VI) scene for you. It finds the moments worth sharing in the
+finished live streams and uploads of the channels you follow, cuts them into vertical clips with
+word-by-word Vietnamese subtitles and a meme-style hook, and queues them for TikTok once you approve them.
+Everything runs on your own machine with local AI models. The name nods at Vice City.
+
+## See it in action
+
+<p align="center">
+  <img src="docs/images/review.gif" alt="Reviewing a clip in ViceCut Studio: read the post as it will go out, edit the caption, approve, go to the next clip" width="800">
+</p>
+<p align="center"><em>Review a clip: see the exact post, edit it, approve, move on to the next one.</em></p>
+
+<p align="center">
+  <img src="docs/images/scan.gif" alt="Scanning a YouTube video in ViceCut Studio and following every stage on the Jobs page" width="800">
+</p>
+<p align="center"><em>Paste a YouTube link and follow the scan stage by stage, from the first signal to the rendered clips.</em></p>
+
+> Every screenshot and recording here comes from the built-in demo mode (`vicecut serve --demo`): invented
+> streamers and clips, test-pattern videos, no real service called. The web UI is in English; everything the
+> audience sees (hooks, subtitles, captions, hashtags) is in Vietnamese.
 
 ## What it does
 
 - 🔎 **Finds Vietnamese GTA 6 videos:** the finished live streams and uploads of the channels you follow, plus
   (optional) a YouTube search for this week's Vietnamese GTA 6 / GTA VI videos on the **Discover** page. A
-  video that is not in Vietnamese, or not about GTA 6, is skipped. Each video is scanned once.
+  video that is not in Vietnamese, or not about GTA 6, is skipped. Each video is scanned once, and a video
+  YouTube keeps behind a sign-in is set aside instead of being retried.
 - ⚡ **Finds the moments from several signals:** the chat replay (bursts against the stream's baseline,
   Vietnamese hype words like `vãi`, `=))`), timestamps in the comments, YouTube's "Most replayed" curve,
   loudness and, when there is no chat, **the streamer's own speech**, which a local AI reads for reactions,
@@ -26,18 +63,25 @@ A web UI lets you review clips, manage channels and tune everything while it run
   clip really shows the game. About 5 clips of 30–45 s per hour of video by default.
 - 📱 **Renders 9:16:** the webcam panel on top when the video has one, gameplay below or a blurred background;
   word-by-word subtitles, the hook, streamer credit, −14 LUFS loudness. NVENC when the GPU allows it.
+- ✅ **You stay in control:** every clip waits for your review (keyboard shortcuts, undo, "next clip"), you
+  see the exact post before approving, and posting can be paused at any time. Failed posts can be retried.
 - 🖥️ **Studio:** guided first-run setup, system health with fixes for your OS, jobs with live progress and
-  logs, clip review, streamer and account management, every setting editable live.
+  logs, streamer and account management, every setting editable live.
+- 💾 **Keeps your disk in check:** a storage limit for the data folder (50 GB by default). The oldest finished
+  clips give their files back first; clips still waiting for you are never touched.
 - 🎥 **Live recording (off by default):** live streams can still be recorded into a ring buffer and cut from
   chat bursts as they happen (`live.enabled`).
 - 📤 **Posting (experimental):** TikTok through a logged-in browser or the official API. The default is a dry run
   that only writes files.
 
+## Screenshots
+
 | | |
 |---|---|
-| ![Dashboard](docs/images/dashboard.png) | ![Discover: this week's GTA VI videos](docs/images/discover.png) |
-| ![A scan on the Jobs page](docs/images/jobs.png) | ![Clips](docs/images/clips.png) |
-| ![Setup wizard](docs/images/wizard-system.png) | ![Settings](docs/images/settings.png) |
+| ![Dashboard: what needs you today, the latest clips and running jobs](docs/images/dashboard.png) | ![Discover: this week's GTA VI videos, sorted by how fast they are watched](docs/images/discover.png) |
+| ![A clip under review, with the post exactly as it will go out](docs/images/clip-review.png) | ![A scan on the Jobs page, stage by stage](docs/images/jobs.png) |
+| ![Publishing: the queue, with retry and a pause switch](docs/images/publishing.png) | ![Settings > Storage: the data folder against its limit](docs/images/storage.png) |
+| ![The setup wizard checks your system and suggests fixes](docs/images/wizard-system.png) | ![Clips: everything ViceCut made, by status](docs/images/clips.png) |
 
 ## Quick start
 
