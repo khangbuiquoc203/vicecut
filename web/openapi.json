@@ -647,6 +647,90 @@
         }
       }
     },
+    "/api/v1/clips/{clip_id}/post-preview": {
+      "get": {
+        "tags": [
+          "clips"
+        ],
+        "summary": "Clip Post Preview",
+        "operationId": "clip_post_preview_api_v1_clips__clip_id__post_preview_get",
+        "parameters": [
+          {
+            "name": "clip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptionPreviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/clips/{clip_id}:reopen": {
+      "post": {
+        "tags": [
+          "clips"
+        ],
+        "summary": "Reopen Clip",
+        "operationId": "reopen_clip_api_v1_clips__clip_id__reopen_post",
+        "parameters": [
+          {
+            "name": "clip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClipStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/clips/{clip_id}:rehook": {
       "post": {
         "tags": [
@@ -713,6 +797,90 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/publications/{publication_id}:retry": {
+      "post": {
+        "tags": [
+          "publications"
+        ],
+        "summary": "Retry Publication",
+        "operationId": "retry_publication_api_v1_publications__publication_id__retry_post",
+        "parameters": [
+          {
+            "name": "publication_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Publication Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/publications/{publication_id}:release": {
+      "post": {
+        "tags": [
+          "publications"
+        ],
+        "summary": "Release Publication",
+        "operationId": "release_publication_api_v1_publications__publication_id__release_post",
+        "parameters": [
+          {
+            "name": "publication_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Publication Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationStatusOut"
                 }
               }
             }
@@ -2444,17 +2612,44 @@
         ],
         "summary": "List Found Videos",
         "operationId": "list_found_videos_api_v1_videos_found_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "new",
+                "dismissed",
+                "sign_in_required"
+              ],
+              "type": "string",
+              "default": "new",
+              "title": "Status"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/FoundVideoOut"
                   },
-                  "type": "array",
                   "title": "Response List Found Videos Api V1 Videos Found Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -2542,6 +2737,41 @@
         }
       }
     },
+    "/api/v1/videos/found/{video_id}:restore": {
+      "post": {
+        "tags": [
+          "videos"
+        ],
+        "summary": "Restore Found Video",
+        "operationId": "restore_found_video_api_v1_videos_found__video_id__restore_post",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/videos/found/{video_id}:dismiss": {
       "post": {
         "tags": [
@@ -2570,6 +2800,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storage": {
+      "get": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "Storage Status",
+        "operationId": "storage_status_api_v1_storage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storage:clean": {
+      "post": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "Clean Storage",
+        "operationId": "clean_storage_api_v1_storage_clean_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CleanupOut"
                 }
               }
             }
@@ -2907,6 +3179,30 @@
           "fix_hint"
         ],
         "title": "CheckOut"
+      },
+      "CleanupOut": {
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "title": "Deleted",
+            "description": "Clips and leftover folders whose files were deleted"
+          },
+          "freed_bytes": {
+            "type": "integer",
+            "title": "Freed Bytes"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "freed_bytes",
+          "failed"
+        ],
+        "title": "CleanupOut"
       },
       "ClipCopyIn": {
         "properties": {
@@ -3479,6 +3775,12 @@
             "type": "boolean",
             "title": "From Followed",
             "description": "From a followed streamer's channel"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "new | dismissed | sign_in_required | scanned",
+            "default": "new"
           }
         },
         "type": "object",
@@ -3656,6 +3958,12 @@
           "job_id": {
             "type": "string",
             "title": "Job Id"
+          },
+          "existing": {
+            "type": "boolean",
+            "title": "Existing",
+            "description": "The same work was already queued or running: this is that job",
+            "default": false
           }
         },
         "type": "object",
@@ -4000,6 +4308,24 @@
           "error"
         ],
         "title": "PublicationOut"
+      },
+      "PublicationStatusOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "PublicationStatusOut"
       },
       "RecommendationOut": {
         "properties": {
@@ -4544,6 +4870,70 @@
           "error"
         ],
         "title": "StageOut"
+      },
+      "StorageOut": {
+        "properties": {
+          "used_bytes": {
+            "type": "integer",
+            "title": "Used Bytes"
+          },
+          "limit_bytes": {
+            "type": "integer",
+            "title": "Limit Bytes",
+            "description": "0: no limit"
+          },
+          "keep_days": {
+            "type": "integer",
+            "title": "Keep Days",
+            "description": "0: finished clips keep their files"
+          },
+          "over_limit": {
+            "type": "boolean",
+            "title": "Over Limit",
+            "description": "New scans wait until space is freed"
+          },
+          "freeable_bytes": {
+            "type": "integer",
+            "title": "Freeable Bytes",
+            "description": "What a cleanup could delete if it had to"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/StoragePartOut"
+            },
+            "type": "array",
+            "title": "Parts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "used_bytes",
+          "limit_bytes",
+          "keep_days",
+          "over_limit",
+          "freeable_bytes",
+          "parts"
+        ],
+        "title": "StorageOut"
+      },
+      "StoragePartOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "clips | footage | recordings | other"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "bytes"
+        ],
+        "title": "StoragePartOut"
       },
       "SystemFactOut": {
         "properties": {

@@ -89,6 +89,7 @@ def _with_section(defaults: AppSettings, name: str, values: Mapping[str, object]
         "live": defaults.live,
         "moments": defaults.moments,
         "notifications": defaults.notifications,
+        "storage": defaults.storage,
     }
     return with_values(sections[name], values)
 

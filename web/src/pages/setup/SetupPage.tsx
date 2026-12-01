@@ -86,6 +86,7 @@ export function SetupPage() {
         </div>
       </div>
       {actions.moveTo.isError ? <InlineAlert>{actions.moveTo.error.message}</InlineAlert> : null}
+      {actions.complete.isError ? <InlineAlert>{actions.complete.error.message}</InlineAlert> : null}
     </div>
   );
 }

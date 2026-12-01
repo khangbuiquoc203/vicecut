@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from vicecut.adapters.deps import require
+from vicecut.adapters.tiktok.clip_file import require_clip_file
 from vicecut.domain.errors import PublishError
 
 
@@ -42,6 +43,7 @@ class PlaywrightTikTokPublisher:
         self._settings = settings
 
     def publish(self, account: str, video: Path, caption: str) -> str:
+        require_clip_file(video)
         sync_api = require("playwright.sync_api", "playwright")
         try:
             with sync_api.sync_playwright() as playwright:

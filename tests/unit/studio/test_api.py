@@ -191,3 +191,85 @@ def test_channels_list_add_change_and_remove(api: TestClient) -> None:
     assert [c["id"] for c in blocked] == [channel_id]
     assert api.delete(f"/api/v1/channels/{channel_id}").status_code == 204
     assert api.delete(f"/api/v1/channels/{channel_id}").status_code == 404
+
+
+def test_an_approved_clip_is_posted_without_the_engine(studio: Studio, api: TestClient) -> None:
+    """The demo clips here have no video file: the post fails with a clear reason (it used to
+    crash the round and leave the post queued for good) and the clip follows its post."""
+    assert api.post("/api/v1/clips/demo-clip-1:approve").json()["status"] == "scheduled"
+    assert api.get("/api/v1/engine").json()["state"] == "stopped"
+    studio.publishing.tick()  # what the timer does every publish_interval_s
+    post = api.get("/api/v1/publications").json()[0]
+    assert post["status"] == "failed" and "clip file is missing" in post["error"]
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "failed"
+    assert api.get("/api/v1/dashboard/summary").json()["failed_publications"] == 1
+    retried = api.post(f"/api/v1/publications/{post['id']}:retry").json()
+    assert retried == {"id": post["id"], "status": "queued"}
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "scheduled"
+
+
+def test_retry_and_release_answer_with_problems(api: TestClient) -> None:
+    assert api.post("/api/v1/publications/nope:retry").status_code == 404
+    api.post("/api/v1/clips/demo-clip-1:approve")
+    post_id = api.get("/api/v1/publications").json()[0]["id"]
+    assert api.post(f"/api/v1/publications/{post_id}:retry").status_code == 409
+    assert api.post(f"/api/v1/publications/{post_id}:release").status_code == 409
+
+
+def test_reject_then_reopen_brings_the_clip_back(api: TestClient) -> None:
+    assert api.post("/api/v1/clips/demo-clip-2:reject").json()["status"] == "rejected"
+    assert api.post("/api/v1/clips/demo-clip-2:reopen").json()["status"] == "pending_review"
+    assert api.post("/api/v1/clips/demo-clip-2:reopen").status_code == 409
+
+
+def test_scanning_the_same_link_twice_makes_one_job(api: TestClient) -> None:
+    url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    first = api.post("/api/v1/scans", json={"url": url, "max_clips": None}).json()
+    again = api.post("/api/v1/scans", json={"url": url, "max_clips": None}).json()
+    if first["existing"] is False and again["existing"] is True:
+        assert again["job_id"] == first["job_id"]
+    else:  # the demo scan finished between the two requests (step_s=0): a new scan is right
+        assert again["existing"] is False
+    wait_for_job(api, again["job_id"])
+
+
+def test_the_post_preview_matches_the_queued_post(api: TestClient) -> None:
+    api.patch("/api/v1/clips/demo-clip-3", json={"caption": "CAPTION", "hashtags": ["mytag"]})
+    preview = api.get("/api/v1/clips/demo-clip-3/post-preview").json()["caption"]
+    api.post("/api/v1/clips/demo-clip-3:approve")
+    post = next(p for p in api.get("/api/v1/publications").json() if p["clip_id"] == "demo-clip-3")
+    assert preview == post["caption"] and preview.startswith("CAPTION\n#mytag")
+    assert api.get("/api/v1/clips/nope/post-preview").status_code == 404
+
+
+def test_a_dismissed_video_is_listed_as_hidden_and_can_be_restored(api: TestClient) -> None:
+    video_id = api.get("/api/v1/videos/found").json()[0]["video_id"]
+    api.post(f"/api/v1/videos/found/{video_id}:dismiss")
+    hidden = api.get("/api/v1/videos/found", params={"status": "dismissed"}).json()
+    assert [v["video_id"] for v in hidden] == [video_id]
+    assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 204
+    assert video_id in [v["video_id"] for v in api.get("/api/v1/videos/found").json()]
+    assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 409
+
+
+def test_pausing_keeps_approved_clips_in_the_queue(studio: Studio, api: TestClient) -> None:
+    version = api.get("/api/v1/settings").json()["version"]
+    saved = api.patch(
+        "/api/v1/settings",
+        json={"publishing": {"paused": True}},
+        headers={"If-Match": f'"{version}"'},
+    )
+    assert saved.status_code == 200
+    api.post("/api/v1/clips/demo-clip-1:approve")
+    studio.publishing.tick()
+    assert api.get("/api/v1/publications").json()[0]["status"] == "queued"
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "scheduled"
+
+
+def test_storage_reports_the_data_folder_against_the_limit(api: TestClient) -> None:
+    status = api.get("/api/v1/storage").json()
+    assert status["limit_bytes"] == 50 * 1024**3 and status["keep_days"] == 30
+    assert status["over_limit"] is False
+    assert {p["name"] for p in status["parts"]} == {"clips", "footage", "recordings", "other"}
+    assert status["used_bytes"] == sum(p["bytes"] for p in status["parts"]) > 0  # the database
+    assert api.post("/api/v1/storage:clean").json() == {"deleted": 0, "freed_bytes": 0, "failed": 0}

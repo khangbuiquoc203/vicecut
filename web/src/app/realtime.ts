@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 
+import { channelKeys } from "@/entities/channel";
 import { clipKeys } from "@/entities/clip";
 import { foundVideoKeys } from "@/entities/found-video";
 import { jobKeys } from "@/entities/job";
@@ -31,7 +32,7 @@ export function routeEvent(client: QueryClient, event: StudioEvent): void {
       return;
     }
     case "job.finished":
-      for (const key of [jobKeys.all, clipKeys.all, systemKeys.dashboard, foundVideoKeys.all]) {
+      for (const key of [jobKeys.all, clipKeys.all, systemKeys.dashboard, foundVideoKeys.all, channelKeys.all]) {
         void client.invalidateQueries({ queryKey: key });
       }
       return;

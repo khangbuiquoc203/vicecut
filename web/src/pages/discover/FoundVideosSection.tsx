@@ -11,6 +11,7 @@ import {
   type VideoKind,
   type VideoSort,
 } from "@/entities/found-video";
+import { JobLink } from "@/entities/job";
 import { FoundVideoActions, SearchVideosButton } from "@/features/review-found-video";
 import { useTranslation } from "@/shared/i18n";
 import { useNow } from "@/shared/lib";
@@ -27,6 +28,7 @@ export function FoundVideosSection() {
   const [sort, setSort] = useState<VideoSort>("trending");
   const [kind, setKind] = useState<VideoKind>("all");
   const [shown, setShown] = useState(PAGE);
+  const [started, setStarted] = useState<{ title: string; jobId: string } | null>(null);
   const all = videos.data ?? [];
   const rows = arrangeVideos(all, sort, kind);
   return (
@@ -60,6 +62,11 @@ export function FoundVideosSection() {
           />
         </div>
       ) : null}
+      {started ? (
+        <InlineAlert tone="success" action={<JobLink jobId={started.jobId} />}>
+          {t("discover.videos.scanning", { title: started.title })}
+        </InlineAlert>
+      ) : null}
       {videos.isError ? (
         <InlineAlert action={<Button onClick={() => void videos.refetch()}>{t("common.retry")}</Button>}>
           {t("common.loadError", { detail: videos.error.message })}
@@ -70,7 +77,7 @@ export function FoundVideosSection() {
       <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {rows.slice(0, shown).map((video) => (
           <li key={video.video_id}>
-            <FoundVideoCard video={video} now={now} actions={<FoundVideoActions video={video} />} />
+            <FoundVideoCard video={video} now={now} actions={<FoundVideoActions video={video} onScanned={(v, jobId) => setStarted({ title: v.title, jobId })} />} />
           </li>
         ))}
       </ul>

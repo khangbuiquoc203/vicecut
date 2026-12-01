@@ -11,13 +11,11 @@ export function useFoundVideoActions(videoId: string) {
   const client = useQueryClient();
   const path = { params: { path: { video_id: videoId } } };
   return useMutation({
+    /** The scan job (null after a dismiss). */
     mutationFn: async (action: FoundVideoAction) => {
-      if (action === "scan") {
-        await call(api.POST("/api/v1/videos/found/{video_id}:scan", { ...path, body: {} }));
-      } else {
-        await callEmpty(api.POST("/api/v1/videos/found/{video_id}:dismiss", path));
-      }
-      return action;
+      if (action === "scan") return call(api.POST("/api/v1/videos/found/{video_id}:scan", { ...path, body: {} }));
+      await callEmpty(api.POST("/api/v1/videos/found/{video_id}:dismiss", path));
+      return null;
     },
     onSuccess: async () => {
       await client.invalidateQueries({ queryKey: foundVideoKeys.all });

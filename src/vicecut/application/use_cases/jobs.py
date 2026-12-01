@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import logging
 import threading
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from functools import partial
 from typing import Protocol
 
 from vicecut.application.events import IntegrationEvent
@@ -23,6 +23,7 @@ from vicecut.application.ports import (
 from vicecut.application.progress import use_progress
 from vicecut.application.progress_throttle import ThrottledProgressReporter
 from vicecut.application.progress_tracker import ProgressTracker
+from vicecut.application.use_cases.job_pools import JobPools
 from vicecut.domain.errors import DomainError, ViceCutError
 from vicecut.domain.jobs import INTERRUPTED, Job
 from vicecut.domain.progress import ItemStatus, JobLogLine, JobProgress, Metrics, StagePlan
@@ -99,7 +100,7 @@ class JobRunnerDeps:
 class JobRunner:
     def __init__(self, deps: JobRunnerDeps, max_workers: int = 2) -> None:
         self._deps = deps
-        self._pool = ThreadPoolExecutor(max_workers=max_workers, thread_name_prefix="job")
+        self._pools = JobPools(max_workers)
         self._tokens: dict[str, CancelToken] = {}
         self._lock = threading.Lock()
 
@@ -129,7 +130,7 @@ class JobRunner:
         token = CancelToken()
         with self._lock:
             self._tokens[record.job.id] = token
-        self._pool.submit(self._run, record, token)
+        self._pools.submit(kind, partial(self._run, record, token))
         return record
 
     def cancel(self, job_id: str) -> None:
@@ -145,7 +146,7 @@ class JobRunner:
         with self._lock:
             for token in self._tokens.values():
                 token.cancel()
-        self._pool.shutdown(wait=True, cancel_futures=True)
+        self._pools.shutdown()
 
     def _run(self, record: JobRecord, token: CancelToken) -> None:
         job = self._save(record, record.job.start())

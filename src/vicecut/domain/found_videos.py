@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from enum import StrEnum
 
-from vicecut.domain.errors import DomainError
+from vicecut.domain.errors import DomainError, InvalidTransitionError
 from vicecut.domain.language import looks_vietnamese
 from vicecut.domain.models import Channel
 from vicecut.domain.topics import mentions_gta6
@@ -21,6 +21,9 @@ class FoundStatus(StrEnum):
     NEW = "new"
     SCANNED = "scanned"
     DISMISSED = "dismissed"
+    # YouTube wants a signed-in session (age restriction, bot check): never scanned again on its
+    # own; the user may restore it (after adding their cookies) or scan it by link.
+    SIGN_IN_REQUIRED = "sign_in_required"
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,6 +69,15 @@ class FoundVideo:
 
     def dismissed(self) -> FoundVideo:
         return replace(self, status=FoundStatus.DISMISSED)
+
+    def needs_sign_in(self) -> FoundVideo:
+        return replace(self, status=FoundStatus.SIGN_IN_REQUIRED)
+
+    def restored(self) -> FoundVideo:
+        """Undo a dismiss, or try a sign-in video again: it waits for a decision again."""
+        if self.status not in (FoundStatus.DISMISSED, FoundStatus.SIGN_IN_REQUIRED):
+            raise InvalidTransitionError(f"video {self.video_id} is not set aside")
+        return replace(self, status=FoundStatus.NEW)
 
 
 @dataclass(frozen=True, slots=True)

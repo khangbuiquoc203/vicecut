@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -58,5 +58,16 @@ describe("ChannelActions", () => {
     await waitFor(() =>
       expect(patch).toHaveBeenCalledWith("/api/v1/channels/{channel_id}", { params: { path: { channel_id: "c1" } }, body: { priority: 5 } }),
     );
+  });
+
+  it("says why a removal failed, inside the dialog", async () => {
+    vi.spyOn(api, "DELETE").mockResolvedValue({
+      data: undefined,
+      response: new Response(null, { status: 409, statusText: "channel c1 is in use" }),
+    });
+    render(wrap(<ChannelActions channel={CHANNEL} />));
+    fireEvent.click(screen.getByRole("button", { name: "Remove" }));
+    fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Remove" }));
+    expect(await within(screen.getByRole("dialog")).findByText("channel c1 is in use")).toBeInTheDocument();
   });
 });

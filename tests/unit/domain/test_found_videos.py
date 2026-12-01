@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from vicecut.domain.app_settings import AppSettings
-from vicecut.domain.errors import DomainError
+from vicecut.domain.errors import DomainError, InvalidTransitionError
 from vicecut.domain.found_videos import (
     FoundStatus,
     FoundVideo,
@@ -100,3 +100,10 @@ class TestSettings:
         assert settings.video_filter() == VideoFilter(7.0, 600.0, True)
         assert settings.auto_scan is False and settings.queries
         assert AppSettings().videos == settings
+
+
+def test_a_dismissed_video_can_be_restored() -> None:
+    video = found()
+    assert video.dismissed().restored().status is FoundStatus.NEW
+    with pytest.raises(InvalidTransitionError):
+        video.restored()  # only a dismissed video comes back

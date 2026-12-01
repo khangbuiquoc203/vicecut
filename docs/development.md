@@ -98,6 +98,15 @@ Implement the ports in `application/ports` for it:
 Wire your adapters in `bootstrap/factories/` and cover them with fake-based unit tests, as the YouTube ones
 are. Do not call the real site from CI.
 
+## Logo, screenshots and demo recordings
+
+- The logo has one source picture, `docs/brand/logo-source.png`. Every other size comes from it:
+  `uv run --with pillow --with numpy python scripts/make_brand_assets.py` writes `docs/brand/logo.png`,
+  the README logo, the GitHub social preview (`docs/brand/social-preview.png`, uploaded by hand under the
+  repository's Settings > General) and the web icons in `web/public/`.
+- `python scripts/make_screenshots.py` regenerates every screenshot and both GIFs in `docs/images/` from
+  `vicecut serve --demo` (build the web UI first). Never point it at real data.
+
 ## Commits and pull requests
 
 [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`,

@@ -5,7 +5,7 @@ from __future__ import annotations
 import threading
 
 from vicecut.application.ports import Clock, JobParams, Rehooker
-from vicecut.application.ports.videos import ScanLog
+from vicecut.application.ports.videos import FoundVideoStore, ScanLog
 from vicecut.application.progress import (
     AUDIO,
     CHAT_REPLAY,
@@ -23,9 +23,9 @@ from vicecut.application.progress import (
     current_progress,
 )
 from vicecut.application.use_cases.jobs import CancelToken, ProgressReporter
-from vicecut.application.vod import VodScanner
+from vicecut.application.vod import VodScanner, VodScanResult
 from vicecut.domain.clip_budget import MAX_CLIPS_PER_VIDEO
-from vicecut.domain.errors import DomainError
+from vicecut.domain.errors import DomainError, LoginRequiredError, NotFoundError
 from vicecut.domain.progress import StagePlan
 from vicecut.domain.scanned_videos import ScannedVideo, youtube_video_id
 
@@ -56,9 +56,12 @@ class ScanVodJob:
     kind = SCAN_VOD
     stages: tuple[StagePlan, ...] = SCAN_VOD_STAGES
 
-    def __init__(self, scanner: VodScanner, scans: ScanLog, clock: Clock) -> None:
+    def __init__(
+        self, scanner: VodScanner, scans: ScanLog, found: FoundVideoStore, clock: Clock
+    ) -> None:
         self._scanner = scanner
         self._scans = scans
+        self._found = found
         self._clock = clock
         # One scan at a time: two scans load Whisper and the language models side by side, and
         # they do not fit in the GPU together (the job runner runs two jobs at once).
@@ -84,7 +87,23 @@ class ScanVodJob:
         if done is not None:
             return f"Already scanned on {done.scanned_at:%Y-%m-%d} ({done.clips} clips): skipped"
         cancel.raise_if_cancelled()
-        result = self._scanner.scan(url, max_clips)
+        try:
+            result = self._scanner.scan(url, max_clips)
+        except LoginRequiredError:
+            self._set_aside(video_id)
+            raise
+        return self._recorded(result)
+
+    def _set_aside(self, video_id: str) -> None:
+        """A sign-in wall does not go away by itself: the video is not scanned again on its own
+        (the autopilot and the retry of unfinished scans skip it)."""
+        try:
+            video = self._found.get(video_id)
+        except NotFoundError:  # scanned by link, not a video Discover found
+            return
+        self._found.save(video.needs_sign_in())
+
+    def _recorded(self, result: VodScanResult) -> str:
         made = len(result.produced)
         self._scans.record(ScannedVideo(result.video_id, result.title, made, self._clock.now()))
         return f"{made} clips from {result.candidates} moments"

@@ -334,6 +334,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/clips/{clip_id}/post-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Clip Post Preview */
+        get: operations["clip_post_preview_api_v1_clips__clip_id__post_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/clips/{clip_id}:reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reopen Clip */
+        post: operations["reopen_clip_api_v1_clips__clip_id__reopen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/clips/{clip_id}:rehook": {
         parameters: {
             query?: never;
@@ -362,6 +396,40 @@ export interface paths {
         put?: never;
         /** Scan Vod */
         post: operations["scan_vod_api_v1_scans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/publications/{publication_id}:retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retry Publication */
+        post: operations["retry_publication_api_v1_publications__publication_id__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/publications/{publication_id}:release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Release Publication */
+        post: operations["release_publication_api_v1_publications__publication_id__release_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1077,6 +1145,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/videos/found/{video_id}:restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Found Video */
+        post: operations["restore_found_video_api_v1_videos_found__video_id__restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/videos/found/{video_id}:dismiss": {
         parameters: {
             query?: never;
@@ -1088,6 +1173,40 @@ export interface paths {
         put?: never;
         /** Dismiss Found Video */
         post: operations["dismiss_found_video_api_v1_videos_found__video_id__dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/storage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Storage Status */
+        get: operations["storage_status_api_v1_storage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/storage:clean": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clean Storage */
+        post: operations["clean_storage_api_v1_storage_clean_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1245,6 +1364,18 @@ export interface components {
             detail: string;
             /** Fix Hint */
             fix_hint: string;
+        };
+        /** CleanupOut */
+        CleanupOut: {
+            /**
+             * Deleted
+             * @description Clips and leftover folders whose files were deleted
+             */
+            deleted: number;
+            /** Freed Bytes */
+            freed_bytes: number;
+            /** Failed */
+            failed: number;
         };
         /** ClipCopyIn */
         ClipCopyIn: {
@@ -1455,6 +1586,12 @@ export interface components {
              * @description From a followed streamer's channel
              */
             from_followed: boolean;
+            /**
+             * Status
+             * @description new | dismissed | sign_in_required | scanned
+             * @default new
+             */
+            status: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1512,6 +1649,12 @@ export interface components {
         JobAccepted: {
             /** Job Id */
             job_id: string;
+            /**
+             * Existing
+             * @description The same work was already queued or running: this is that job
+             * @default false
+             */
+            existing: boolean;
         };
         /** JobLogLineOut */
         JobLogLineOut: {
@@ -1648,6 +1791,13 @@ export interface components {
             remote_ref: string | null;
             /** Error */
             error: string | null;
+        };
+        /** PublicationStatusOut */
+        PublicationStatusOut: {
+            /** Id */
+            id: string;
+            /** Status */
+            status: string;
         };
         /** RecommendationOut */
         RecommendationOut: {
@@ -1868,6 +2018,43 @@ export interface components {
             };
             /** Error */
             error: string | null;
+        };
+        /** StorageOut */
+        StorageOut: {
+            /** Used Bytes */
+            used_bytes: number;
+            /**
+             * Limit Bytes
+             * @description 0: no limit
+             */
+            limit_bytes: number;
+            /**
+             * Keep Days
+             * @description 0: finished clips keep their files
+             */
+            keep_days: number;
+            /**
+             * Over Limit
+             * @description New scans wait until space is freed
+             */
+            over_limit: boolean;
+            /**
+             * Freeable Bytes
+             * @description What a cleanup could delete if it had to
+             */
+            freeable_bytes: number;
+            /** Parts */
+            parts: components["schemas"]["StoragePartOut"][];
+        };
+        /** StoragePartOut */
+        StoragePartOut: {
+            /**
+             * Name
+             * @description clips | footage | recordings | other
+             */
+            name: string;
+            /** Bytes */
+            bytes: number;
         };
         /** SystemFactOut */
         SystemFactOut: {
@@ -2425,6 +2612,68 @@ export interface operations {
             };
         };
     };
+    clip_post_preview_api_v1_clips__clip_id__post_preview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clip_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptionPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reopen_clip_api_v1_clips__clip_id__reopen_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clip_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClipStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     rehook_clip_api_v1_clips__clip_id__rehook_post: {
         parameters: {
             query?: never;
@@ -2476,6 +2725,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["JobAccepted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retry_publication_api_v1_publications__publication_id__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                publication_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicationStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    release_publication_api_v1_publications__publication_id__release_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                publication_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicationStatusOut"];
                 };
             };
             /** @description Validation Error */
@@ -3751,7 +4062,9 @@ export interface operations {
     };
     list_found_videos_api_v1_videos_found_get: {
         parameters: {
-            query?: never;
+            query?: {
+                status?: "new" | "dismissed" | "sign_in_required";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3765,6 +4078,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FoundVideoOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -3824,6 +4146,35 @@ export interface operations {
             };
         };
     };
+    restore_found_video_api_v1_videos_found__video_id__restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                video_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     dismiss_found_video_api_v1_videos_found__video_id__dismiss_post: {
         parameters: {
             query?: never;
@@ -3849,6 +4200,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    storage_status_api_v1_storage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageOut"];
+                };
+            };
+        };
+    };
+    clean_storage_api_v1_storage_clean_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanupOut"];
                 };
             };
         };

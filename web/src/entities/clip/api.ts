@@ -9,6 +9,7 @@ export const clipKeys = {
   all: ["clips"] as const,
   list: (statuses: readonly string[]) => ["clips", "list", statuses] as const,
   detail: (id: string) => ["clips", "detail", id] as const,
+  preview: (id: string) => ["clips", "preview", id] as const,
 };
 
 const PAGE_SIZE = 24;
@@ -31,5 +32,13 @@ export function useClip(id: string) {
   return useQuery({
     queryKey: clipKeys.detail(id),
     queryFn: () => call(api.GET("/api/v1/clips/{clip_id}", { params: { path: { clip_id: id } } })),
+  });
+}
+
+/** The caption a post of this clip would carry now (template and base hashtags added). */
+export function useClipPostPreview(id: string) {
+  return useQuery({
+    queryKey: clipKeys.preview(id),
+    queryFn: () => call(api.GET("/api/v1/clips/{clip_id}/post-preview", { params: { path: { clip_id: id } } })),
   });
 }

@@ -53,6 +53,12 @@ def clip_status_changed(clip_id: str, status: str) -> IntegrationEvent:
     return IntegrationEvent("clip.status_changed", {"clip_id": clip_id, "status": status})
 
 
+def publication_status_changed(publication_id: str, status: str) -> IntegrationEvent:
+    return IntegrationEvent(
+        "publication.status_changed", {"publication_id": publication_id, "status": status}
+    )
+
+
 def settings_changed(version: int, paths: tuple[str, ...], apply_level: str) -> IntegrationEvent:
     """Paths and the highest apply level only: never values (a template may be long)."""
     payload: Payload = {"version": version, "paths": ",".join(paths), "apply_level": apply_level}

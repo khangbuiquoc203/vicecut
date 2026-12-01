@@ -37,7 +37,7 @@ test("Dismiss hides a video", async ({ page }) => {
 test("Search now runs a search job and new videos appear", async ({ page }) => {
   await page.goto("/discover");
   await page.getByRole("button", { name: "Search now" }).click();
-  await expect(page.getByText(/follow it on the Jobs page/)).toBeVisible();
+  await expect(page.getByText("Search started.")).toBeVisible();
   await expect(videoCard(page, /Thử lái mọi siêu xe/)).toBeVisible({ timeout: 20_000 });
   await page.goto("/jobs");
   await page.getByRole("tab", { name: "All jobs" }).click();

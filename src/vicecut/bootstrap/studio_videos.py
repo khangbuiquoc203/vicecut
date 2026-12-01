@@ -12,11 +12,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
+from vicecut.application.job_requests import JobRequestDeps, JobRequests, Room
 from vicecut.application.ports import Clock, SettingsProvider
-from vicecut.application.ports.videos import JobSubmitter
 from vicecut.application.use_cases.jobs import JobRunner
 from vicecut.application.videos import (
-    FIND_VIDEOS,
     FindVideosJob,
     FoundVideoService,
     VideoFinder,
@@ -49,8 +48,8 @@ class SearchTimer:
     """Starts a search job every ``videos.interval_min`` while the search is switched on (the first
     one a minute after start). Read every check, so a settings change applies without a restart."""
 
-    def __init__(self, jobs: JobSubmitter, settings: SettingsProvider, clock: Clock) -> None:
-        self._jobs = jobs
+    def __init__(self, requests: JobRequests, settings: SettingsProvider, clock: Clock) -> None:
+        self._requests = requests
         self._settings = settings
         self._clock = clock
         self._next: datetime | None = None
@@ -73,7 +72,7 @@ class SearchTimer:
         if now < self._next:
             return False
         self._next = now + timedelta(minutes=videos.interval_min)
-        self._jobs.submit(FIND_VIDEOS, {})
+        self._requests.search()  # not when one is still running
         return True
 
     def _run(self) -> None:
@@ -87,17 +86,18 @@ class SearchTimer:
 @dataclass(frozen=True, slots=True)
 class VideoParts:
     service: FoundVideoService
+    requests: JobRequests
     job: FindVideosJob
     jobs: LateJobs
     timer: SearchTimer
 
 
-def build_video_parts(adapters: StudioAdapters) -> VideoParts:
+def build_video_parts(adapters: StudioAdapters, room: Room) -> VideoParts:
     jobs, settings, clock = LateJobs(), adapters.settings_holder, adapters.clock
     store = adapters.found_videos
-    service = FoundVideoService(store, jobs, settings, clock)
+    requests = JobRequests(JobRequestDeps(jobs, adapters.job_repository, store, clock, room))
+    service = FoundVideoService(store, requests, settings, clock)
     sources = VideoSources(adapters.video_search, adapters.channel_repository)
     finder = VideoFinder(sources, store, settings, clock)
-    return VideoParts(
-        service, FindVideosJob(finder, service), jobs, SearchTimer(jobs, settings, clock)
-    )
+    timer = SearchTimer(requests, settings, clock)
+    return VideoParts(service, requests, FindVideosJob(finder, service), jobs, timer)

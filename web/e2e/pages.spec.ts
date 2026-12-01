@@ -13,6 +13,8 @@ const PAGES = [
   { path: "/settings/detection", heading: /Chat detection/ },
   { path: "/settings/moments", heading: /Finding moments/ },
   { path: "/settings/videos", heading: /GTA VI videos/ },
+  { path: "/settings/publishing", heading: /Publishing/ },
+  { path: "/settings/storage", heading: /Storage/ },
   { path: "/settings/system", heading: /System/ },
 ];
 

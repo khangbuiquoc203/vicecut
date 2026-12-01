@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -17,7 +18,12 @@ from vicecut.application.ports import (
     Publisher,
 )
 from vicecut.domain.cadence import CadencePolicy
-from vicecut.domain.errors import DomainError, ExternalServiceError
+from vicecut.domain.errors import (
+    DomainError,
+    ExternalServiceError,
+    InvalidTransitionError,
+    NotFoundError,
+)
 from vicecut.domain.models import LiveStream, ProducedClip, Publication, PublicationStatus, Verdict
 from vicecut.domain.post_text import CaptionConfig, build_caption
 
@@ -30,6 +36,7 @@ class PublishSettings:
     caption: CaptionConfig
     cadence: CadencePolicy
     hold_auto_discovered: bool = True
+    paused: bool = False  # the user paused posting: rounds post nothing, the queue keeps growing
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,6 +67,7 @@ class PublishService:
         self._clock = clock
         self._ids = ids
         self._notifier = notifier
+        self._posting = threading.Lock()  # Studio's timer and the engine may both run a round
 
     def enqueue(self, produced: ProducedClip) -> Publication:
         stream = produced.candidate.stream
@@ -78,31 +86,53 @@ class PublishService:
             moment_id=clip.moment_id,
             account=self._pick_account(),
             clip_path=clip.path,
-            caption=build_caption(clip.verdict, clip.stream, self._settings().caption),
+            caption=self.caption_for(clip),
             status=status,
             created_at=self._clock.now(),
         )
         self._store.add_publication(publication)
         return publication
 
+    def caption_for(self, clip: ApprovedClip) -> str:
+        """Exactly what a post of this clip says now: its copy in the caption template, with the
+        base hashtags added (shown before approving, so the reviewer sees the real post)."""
+        return build_caption(clip.verdict, clip.stream, self._settings().caption)
+
     def recaption(self, clip: ApprovedClip) -> None:
         """The user edited the clip's copy: rebuild the caption of its posts not yet published."""
-        caption = build_caption(clip.verdict, clip.stream, self._settings().caption)
+        caption = self.caption_for(clip)
         for status in (PublicationStatus.QUEUED, PublicationStatus.HELD):
             for publication in self._store.publications_with_status(status):
                 if publication.moment_id == clip.moment_id:
                     self._store.update_publication(replace(publication, caption=caption))
 
     def approve(self, publication_id: str) -> Publication:
+        """A held post (from a channel ViceCut found itself) is released to the queue."""
+        return self._move(publication_id, PublicationStatus.HELD)
+
+    def retry(self, publication_id: str) -> Publication:
+        """A failed post goes back to the queue; its error is cleared."""
+        return self._move(publication_id, PublicationStatus.FAILED)
+
+    def _move(self, publication_id: str, expected: PublicationStatus) -> Publication:
         publication = self._store.get_publication(publication_id)
-        if publication is None or publication.status is not PublicationStatus.HELD:
-            raise DomainError(f"no held publication with id {publication_id}")
-        approved = replace(publication, status=PublicationStatus.QUEUED)
-        self._store.update_publication(approved)
-        return approved
+        if publication is None:
+            raise NotFoundError(f"no publication with id {publication_id}")
+        if publication.status is not expected:
+            raise InvalidTransitionError(f"publication {publication_id} is not {expected}")
+        queued = replace(publication, status=PublicationStatus.QUEUED, error=None)
+        self._store.update_publication(queued)
+        return queued
 
     def publish_due(self) -> list[Publication]:
-        """Publish every queued clip whose account is allowed to post now."""
+        """Publish every queued clip whose account is allowed to post now (one round at a time,
+        so a post is never sent twice)."""
+        with self._posting:
+            if self._settings().paused:
+                return []
+            return self._publish_ready()
+
+    def _publish_ready(self) -> list[Publication]:
         done: list[Publication] = []
         for publication in self._store.publications_with_status(PublicationStatus.QUEUED):
             if self._account_ready(publication.account):

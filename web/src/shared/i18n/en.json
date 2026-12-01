@@ -50,7 +50,7 @@
       "moments": "Moments (24h)",
       "clips": "Rendered clips",
       "pending": "Awaiting review",
-      "scheduled": "Scheduled",
+      "scheduled": "Approved",
       "published": "Published",
       "failed": "Failed posts"
     },
@@ -67,7 +67,11 @@
     "runningDetails": "All jobs",
     "todoVideos_one": "{{count}} new GTA VI video to look at",
     "todoVideos_other": "{{count}} new GTA VI videos to look at",
-    "openDiscover": "Open Discover"
+    "openDiscover": "Open Discover",
+    "todoPaused": "Posting is paused: approved clips are waiting",
+    "todoStorageFull": "Storage is full: new scans wait",
+    "todoStorageNearly": "Storage is almost full ({{percent}})",
+    "openStorage": "Open Storage"
   },
   "clips": {
     "title": "Clips",
@@ -78,7 +82,7 @@
       "rejected": "Rejected",
       "all": "All"
     },
-    "empty": "No clips here yet. Scan a past live stream to get your first clip.",
+    "empty": "No clips here yet. Scan a GTA VI video to get your first clip.",
     "loadMore": "Load more",
     "score": "AI score {{score}}/10",
     "noVideo": "No video file",
@@ -97,6 +101,10 @@
   },
   "clip": {
     "backToList": "All clips",
+    "backTo": "Back to {{tab}}",
+    "next": "Next clip",
+    "source": "Watch the source on YouTube (from {{at}})",
+    "postPreview": "Will be posted as",
     "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
     "aiScore": "AI score",
     "chatScore": "Chat {{score}}",
@@ -111,6 +119,9 @@
     "reject": "Reject",
     "rehook": "Rewrite hook",
     "rehookQueued": "Hook rewrite job created.",
+    "undo": "Undo",
+    "reopen": "Move back to review",
+    "reopened": "The clip is back in review.",
     "approved": "Approved. The clip has been added to the publishing queue.",
     "rejectedDone": "Clip rejected.",
     "videoLabel": "Video of clip {{hook}}",
@@ -122,25 +133,53 @@
   },
   "scan": {
     "open": "Scan a video",
-    "title": "Scan a finished live stream",
-    "description": "Paste the YouTube link of a past live stream. ViceCut finds chat bursts and renders them as clips (not published).",
+    "title": "Scan a GTA VI video",
+    "description": "Paste the YouTube link of a GTA VI video or a finished live stream. ViceCut finds its best moments and renders them as clips; nothing is posted until you approve one.",
     "url": "YouTube link",
     "urlPlaceholder": "https://www.youtube.com/watch?v=…",
     "maxClips": "Clips",
     "maxClipsAuto": "Auto: clips per hour of video",
     "submit": "Start scan",
-    "queued": "Scan job created. Follow its progress on the Jobs page."
+    "queued": "Scan started.",
+    "already": "This video is already being scanned."
+  },
+  "storage": {
+    "title": "Data folder",
+    "usedOf": "{{used}} of {{limit}} used",
+    "usedNoLimit": "{{used}} used (no limit)",
+    "parts": {
+      "clips": "Clips",
+      "footage": "Footage for hook rewrites",
+      "recordings": "Live recordings",
+      "other": "Database and other"
+    },
+    "full": "The limit is reached and nothing more can be deleted: new scans wait. Raise the limit, or reject or publish clips so their files can go.",
+    "freeable": "Finished clips and leftovers: {{size}} could be freed.",
+    "clean": "Clean up now",
+    "cleaned_zero": "Nothing to delete: every file left is still needed.",
+    "cleaned_one": "Deleted the files of {{count}} finished clip or leftover ({{size}}).",
+    "cleaned_other": "Deleted the files of {{count}} finished clips and leftovers ({{size}})."
   },
   "queue": {
     "title": "Publishing",
-    "subtitle": "Upcoming and past posts. In dry-run mode files are written locally and nothing is posted.",
+    "subtitle": "Upcoming and past posts. Approved clips are posted while Studio runs, engine or not. In dry-run mode files are written locally and nothing is posted.",
     "empty": "The queue is empty. Approve a clip to add it here.",
     "columns": {
       "clip": "Clip",
       "account": "Account",
       "status": "Status",
       "created": "Created",
-      "result": "Result"
+      "result": "Result",
+      "actions": "Actions"
+    },
+    "actions": {
+      "retry": "Retry",
+      "release": "Post it"
+    },
+    "pause": {
+      "pause": "Pause posting",
+      "resume": "Resume posting",
+      "notice": "Posting is paused. Approved clips wait here and go out in order when you resume."
     },
     "status": {
       "held": "On hold",
@@ -151,6 +190,8 @@
   },
   "jobs": {
     "title": "Jobs",
+    "open": "Open job",
+    "more": "Show older jobs",
     "empty": "No jobs yet.",
     "cancel": "Cancel",
     "kind": {
@@ -324,6 +365,7 @@
       "discovery": "Live discovery",
       "live": "Live recording",
       "notifications": "Notifications",
+      "storage": "Storage",
       "system": "System",
       "moments": "Finding moments",
       "videos": "GTA VI videos"
@@ -336,6 +378,7 @@
       "discovery": "Finding Vietnamese streamers and YouTubers playing GTA 6.",
       "live": "Recording limits for live streams.",
       "notifications": "Messages about clips and failed posts.",
+      "storage": "How much disk the data folder may use, and how long finished clips keep their files.",
       "system": "Values that stay in config.toml.",
       "moments": "How past videos are searched for moments, and how regions become clips.",
       "videos": "Which finished live streams and uploads are suggested, and whether ViceCut scans them on its own."
@@ -574,6 +617,10 @@
         }
       },
       "publishing": {
+        "paused": {
+          "label": "Pause posting",
+          "help": "Nothing is posted while this is on; approved clips wait in the Publishing queue and go out in order once you resume. Also on the Publishing page."
+        },
         "mode": {
           "label": "Publishing mode",
           "help": "Dry run writes files only and is the safe default. Browser posts through your own logged-in TikTok and may breach TikTok's terms. Official uses TikTok's API. Both posting modes are experimental and not verified by the maintainers."
@@ -649,6 +696,16 @@
         "latency_s": {
           "label": "Extra delay",
           "help": "Add this when chat runs ahead of the video."
+        }
+      },
+      "storage": {
+        "max_gb": {
+          "label": "Storage limit",
+          "help": "The most the data folder may use. Over it, the oldest finished clips (published or rejected) lose their files first; clips waiting for review or posting are never touched. If that is not enough, new scans wait. 0 = no limit."
+        },
+        "keep_days": {
+          "label": "Keep finished clips",
+          "help": "Days a published or rejected clip keeps its video and footage. Footage a cut-short scan left behind goes after a day. 0 = keep them until the limit needs the space."
         }
       },
       "notifications": {
@@ -999,11 +1056,22 @@
       "ignore": "Not now",
       "block": "Block"
     },
+    "hidden": {
+      "title": "Hidden",
+      "show_one": "Show {{count}} hidden item",
+      "show_other": "Show {{count}} hidden items",
+      "fold": "Fold",
+      "restore": "Restore",
+      "channel": "{{handle}} · channel put aside",
+      "signIn": "{{channel}} · YouTube asks for a sign-in: not scanned again on its own. Restore it after adding your cookies in Settings > Live."
+    },
     "videos": {
       "title": "GTA VI videos",
       "search": "Search now",
       "searching": "Searching…",
-      "searchStarted": "Search started: follow it on the Jobs page.",
+      "searchStarted": "Search started.",
+      "scanning": "Scanning “{{title}}”. It left this list; its clips appear in Clips when the scan ends.",
+      "searchAlready": "A search is already running.",
       "empty": "No new GTA VI videos. Search now, or wait for the next automatic search.",
       "scan": "Scan",
       "dismiss": "Dismiss",
@@ -1135,7 +1203,7 @@
         "models": "Choose the speech and AI models that suit your hardware.",
         "publishing": "Decide whether clips are only saved (safe) or also posted.",
         "streamers": "Add the streamers to watch.",
-        "test": "Cut one clip from a finished live stream to see it all work."
+        "test": "Cut one clip from a GTA VI video to see it all work."
       },
       "disclaimer": "Clips are other people's content: you are responsible for permission and copyright. Nothing is posted anywhere unless you switch posting on."
     },
@@ -1172,14 +1240,14 @@
       "experimental": "Posting is experimental and not verified by the maintainers. Automating a browser may breach TikTok's terms and can get an account restricted. You can add accounts on the TikTok accounts page afterwards."
     },
     "streamers": {
-      "intro": "Add Vietnamese YouTube channels that play GTA 6. ViceCut also looks for Vietnamese GTA 6 livestreams on its own.",
+      "intro": "Add Vietnamese YouTube channels that play GTA 6: their new videos are scanned first. ViceCut also finds other new GTA VI videos on its own.",
       "count_one": "{{count}} streamer followed",
       "count_other": "{{count}} streamers followed",
       "discover": "Find live streams automatically",
       "discoverHint": "Suggested channels appear on the Discover page. Nothing is followed without your say-so."
     },
     "test": {
-      "intro": "Paste the link of a finished live stream. ViceCut will find the best moments and render them. Nothing is published.",
+      "intro": "Paste the link of a GTA VI video (an upload or a finished live stream). ViceCut will find the best moments and render them. Nothing is published.",
       "firstClip": "Your first clip"
     }
   }

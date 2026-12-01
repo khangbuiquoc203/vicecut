@@ -7,7 +7,9 @@ from dataclasses import dataclass
 from fastapi import Request
 
 from vicecut.adapters.events.in_memory_bus import InMemoryEventBus
+from vicecut.application.job_requests import JobRequests
 from vicecut.application.live_board import LiveBoard
+from vicecut.application.maintenance import StorageService
 from vicecut.application.ports import Clock, JobLogRepository, JobRepository
 from vicecut.application.ports.studio import ClipThumbnails
 from vicecut.application.queries import StudioQueries
@@ -18,6 +20,7 @@ from vicecut.application.use_cases.clips import ClipReviewService
 from vicecut.application.use_cases.engine import EngineController
 from vicecut.application.use_cases.health import HealthService
 from vicecut.application.use_cases.jobs import JobRegistry, JobRunner
+from vicecut.application.use_cases.publications import PublicationActions
 from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings import SettingsService
 from vicecut.application.use_cases.settings_tools import SettingsTools
@@ -50,7 +53,10 @@ class WebDeps:
     version: str
     demo: bool
     videos: FoundVideoService
+    job_requests: JobRequests
     thumbnails: ClipThumbnails
+    publications: PublicationActions
+    storage: StorageService
 
 
 def web_deps(request: Request) -> WebDeps:

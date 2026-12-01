@@ -102,4 +102,13 @@ describe("SetupPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Run setup again" }));
     await waitFor(() => expect(state.calls).toEqual(["reopen"]));
   });
+
+  it("says why finishing failed", async () => {
+    server.use(http.post(/\/api\/v1\/setup:complete$/, () => HttpResponse.json({ detail: "database is locked", code: "internal" }, { status: 500 })));
+    state.step = "test_run";
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Finish setup" }));
+    expect(await screen.findByText("database is locked")).toBeInTheDocument();
+    expect(navigate).not.toHaveBeenCalled();
+  });
 });

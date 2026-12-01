@@ -1,20 +1,18 @@
-import { useState } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 
-import { CLIP_TABS, ClipCard, useClips, type ClipTab } from "@/entities/clip";
+import { CLIP_TABS, ClipCard, clipTab, isClipTab, useClips, type ClipTab } from "@/entities/clip";
 import { ScanVodDialog } from "@/features/scan-vod";
 import { useTranslation } from "@/shared/i18n";
 import { Button, EmptyState, InlineAlert, PageHeader, Skeleton, Tabs } from "@/shared/ui";
 
 const TAB_ORDER: readonly ClipTab[] = ["pending", "scheduled", "published", "rejected", "all"];
 
-function isClipTab(value: string): value is ClipTab {
-  return value in CLIP_TABS;
-}
-
-/** The clip library with status tabs; "Scan a video" is the page's primary action. */
+/** The clip library with status tabs; the tab lives in the URL (``?tab=``), so coming back from
+ * a clip, or pressing Back, returns to it. "Scan a video" is the page's primary action. */
 export function ClipsPage() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<ClipTab>("pending");
+  const tab = clipTab(useSearch({ strict: false }));
+  const navigate = useNavigate();
   const clips = useClips(CLIP_TABS[tab]);
   const items = clips.data?.pages.flatMap((page) => page.items) ?? [];
 
@@ -25,7 +23,9 @@ export function ClipsPage() {
         label={t("clips.title")}
         items={TAB_ORDER.map((value) => ({ value, label: t(`clips.tabs.${value}`) }))}
         value={tab}
-        onValueChange={(value) => isClipTab(value) && setTab(value)}
+        onValueChange={(value) => {
+          if (isClipTab(value)) void navigate({ to: "/clips", search: value === "pending" ? {} : { tab: value } });
+        }}
       />
       {clips.isError ? (
         <InlineAlert action={<Button onClick={() => void clips.refetch()}>{t("common.retry")}</Button>}>
@@ -41,7 +41,7 @@ export function ClipsPage() {
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
           {items.map((clip) => (
-            <ClipCard key={clip.id} clip={clip} />
+            <ClipCard key={clip.id} clip={clip} tab={tab} />
           ))}
         </div>
       )}

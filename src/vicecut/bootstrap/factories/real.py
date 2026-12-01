@@ -17,7 +17,8 @@ from vicecut.adapters.media.ffmpeg import FfmpegRunner
 from vicecut.adapters.media.preview import FfmpegFramePreviewer
 from vicecut.adapters.media.thumbnails import ClipThumbnails
 from vicecut.adapters.notify import TelegramTestMessenger
-from vicecut.adapters.storage.sqlite import Database
+from vicecut.adapters.storage.data_folder import ClipFiles, DataFolderUsage
+from vicecut.adapters.storage.sqlite import Database, SqliteStore
 from vicecut.adapters.storage.sqlite.account_store import SqliteAccountRepository
 from vicecut.adapters.storage.sqlite.app_state_store import SqliteAppStateStore
 from vicecut.adapters.storage.sqlite.channel_store import SqliteChannelRepository
@@ -94,6 +95,18 @@ class RealStudioAdapters:
     @cached_property
     def job_log(self) -> SqliteJobLog:
         return SqliteJobLog(self.database)
+
+    @property
+    def clip_files(self) -> ClipFiles:
+        return ClipFiles(self.database, self._container.data_dir)
+
+    @property
+    def disk_usage(self) -> DataFolderUsage:
+        return DataFolderUsage(self._container.data_dir)
+
+    @property
+    def publication_store(self) -> SqliteStore:
+        return self._container.store
 
     @property
     def publish_service(self) -> PublishService:
@@ -213,5 +226,7 @@ class RealStudioAdapters:
 
     def job_handlers(self) -> tuple[JobHandler, ...]:
         container = self._container
-        scan = ScanVodJob(container.vod_scanner(None), SqliteScanLog(self.database), self.clock)
+        scan = ScanVodJob(
+            container.vod_scanner(None), SqliteScanLog(self.database), self.found_videos, self.clock
+        )
         return (scan, RehookClipJob(container.pipeline))

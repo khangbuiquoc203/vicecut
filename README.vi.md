@@ -1,16 +1,70 @@
-# ViceCut 🎬
+<p align="center">
+  <img src="docs/brand/logo-readme.png" alt="Logo ViceCut: cây dừa và nón lá trước hoàng hôn Vice City" width="280">
+</p>
 
-[English](README.md) · **Tiếng Việt**
+<h1 align="center">ViceCut</h1>
 
-AI tự host cho thị trường Việt Nam: **chỉ tìm khoảnh khắc GTA 6 (GTA VI) của streamer và YouTuber Việt → cắt video dọc 9:16 có phụ đề tiếng Việt → đăng lên TikTok.** Tên ViceCut gợi Vice City.
+<p align="center">
+  <strong>AI tìm khoảnh khắc GTA VI, cắt thành clip dọc 9:16 có phụ đề tiếng Việt.</strong><br>
+  Tự host, mã nguồn mở, không telemetry. Bạn duyệt từng clip trong Studio trước khi nó đi đâu cả.
+</p>
 
-- 🔎 **Video GTA 6 của người Việt**: các buổi live đã kết thúc và video tải lên của kênh bạn theo dõi, thêm (tuỳ chọn) tìm video GTA 6 / GTA VI tiếng Việt trong tuần trên trang **Discover**. Video không phải tiếng Việt hoặc không nói về GTA 6 thì bỏ qua. Mỗi video chỉ quét một lần.
+<p align="center">
+  <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white">
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555.svg">
+</p>
+
+<p align="center">
+  <a href="#xem-demo">Xem demo</a> ·
+  <a href="#cài-đặt-máy-local">Cài đặt</a> ·
+  <a href="docs/getting-started.md">Hướng dẫn (tiếng Anh)</a> ·
+  <a href="README.md">English</a>
+</p>
+
+---
+
+ViceCut theo dõi giới GTA 6 (GTA VI) Việt Nam thay bạn: tìm khoảnh khắc đáng chia sẻ trong các buổi live đã
+kết thúc và video tải lên của kênh bạn theo dõi, cắt thành clip dọc có phụ đề tiếng Việt tô từng chữ và hook
+giọng meme, rồi xếp hàng đăng TikTok sau khi bạn duyệt. Mọi thứ chạy trên máy bạn với model AI local. Tên
+ViceCut gợi Vice City.
+
+## Xem demo
+
+<p align="center">
+  <img src="docs/images/review.gif" alt="Duyệt một clip trong ViceCut Studio: xem bài đăng thật, sửa caption, duyệt, sang clip tiếp" width="800">
+</p>
+<p align="center"><em>Duyệt clip: xem đúng bài sẽ đăng, sửa, duyệt, sang clip tiếp theo.</em></p>
+
+<p align="center">
+  <img src="docs/images/scan.gif" alt="Quét một video YouTube và theo dõi từng bước trên trang Jobs" width="800">
+</p>
+<p align="center"><em>Dán link YouTube và theo dõi từng bước quét, từ tín hiệu đầu tiên đến clip đã render.</em></p>
+
+> Mọi ảnh và video ở đây lấy từ chế độ demo có sẵn (`vicecut serve --demo`): streamer và clip giả, video mẫu,
+> không gọi dịch vụ thật nào. Giao diện web bằng tiếng Anh; những gì khán giả thấy (hook, phụ đề, caption,
+> hashtag) bằng tiếng Việt.
+
+## Tính năng
+
+- 🔎 **Video GTA 6 của người Việt**: các buổi live đã kết thúc và video tải lên của kênh bạn theo dõi, thêm (tuỳ chọn) tìm video GTA 6 / GTA VI tiếng Việt trong tuần trên trang **Discover**. Video không phải tiếng Việt hoặc không nói về GTA 6 thì bỏ qua. Mỗi video chỉ quét một lần; video bị YouTube đòi đăng nhập thì được để riêng, không quét lại.
 - ⚡ **Tìm khoảnh khắc từ nhiều tín hiệu**: chat replay (chat bùng nổ so với mức nền, từ "hype" như `vãi`, `=))`), mốc thời gian trong bình luận, đường "Most replayed" của YouTube, độ to âm thanh, và khi không có chat thì **đọc lời của streamer** để tìm đoạn phản ứng, fail, câu nói hài. Chỉ tải các đoạn được chọn, không bao giờ tải cả video.
 - 🧠 **AI chọn, cắt và viết**: Whisper chép lời, LLM local (Ollama) cắt đúng khoảnh khắc, chấm 0–10, viết hook, caption, hashtag giọng meme Việt; model nhìn hình kiểm tra clip đúng là GTA. Mặc định khoảng 5 clip dài 30–45 giây cho mỗi giờ video.
 - 📱 **Render 9:16 tự động**: khung webcam ở trên khi video có webcam, gameplay ở dưới hoặc nền mờ; phụ đề tô từng chữ, hook, ghi nguồn streamer, chuẩn hoá âm lượng −14 LUFS. Dùng NVENC khi GPU hỗ trợ.
+- ✅ **Bạn luôn kiểm soát**: mọi clip chờ bạn duyệt (phím tắt, hoàn tác, "clip tiếp theo"), bạn xem đúng bài sẽ đăng trước khi duyệt, có thể tạm dừng đăng bất cứ lúc nào, bài đăng lỗi thì thử lại được.
+- 💾 **Giữ ổ cứng gọn**: giới hạn dung lượng cho thư mục dữ liệu (mặc định 50 GB). Clip đã xong cũ nhất được xoá file trước; clip đang chờ bạn không bao giờ bị đụng tới.
 - 🎥 **Ghi livestream (mặc định tắt)**: vẫn có thể ghi live vào ring buffer và cắt theo chat ngay khi đang live (`live.enabled`).
 - 📤 **Đăng TikTok (thử nghiệm)** bằng 1 trong 3 chế độ: trình duyệt (Playwright, tài khoản bạn tự đăng nhập), API chính thức, hoặc dry-run (mặc định, chỉ ghi file).
 - `scan-vod`: cắt clip từ một video hoặc buổi live đã kết thúc.
+
+## Ảnh màn hình
+
+| | |
+|---|---|
+| ![Dashboard](docs/images/dashboard.png) | ![Discover: video GTA VI trong tuần](docs/images/discover.png) |
+| ![Duyệt clip, kèm bài đăng thật](docs/images/clip-review.png) | ![Một lượt quét trên trang Jobs](docs/images/jobs.png) |
+| ![Publishing: hàng đợi, thử lại và tạm dừng](docs/images/publishing.png) | ![Settings > Storage: dung lượng so với giới hạn](docs/images/storage.png) |
 
 ## Cài đặt (máy local)
 

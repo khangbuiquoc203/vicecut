@@ -18,6 +18,7 @@ const base: FoundVideo = {
   was_live: true,
   views_per_hour: 20_600,
   from_followed: false,
+  status: "new",
 };
 const actions = (
   <div className="flex gap-2">

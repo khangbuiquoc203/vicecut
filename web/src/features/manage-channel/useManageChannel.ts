@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { channelKeys } from "@/entities/channel";
-import { api, ApiError, call } from "@/shared/api";
+import { api, call, callEmpty } from "@/shared/api";
 
 export type ChannelAction = "follow" | "pause" | "block";
 
@@ -24,10 +24,7 @@ export function useManageChannel(channelId: string) {
     onSuccess: refresh,
   });
   const remove = useMutation({
-    mutationFn: async () => {
-      const { response } = await api.DELETE("/api/v1/channels/{channel_id}", path);
-      if (!response.ok) throw new ApiError(response.status, response.statusText, "");
-    },
+    mutationFn: () => callEmpty(api.DELETE("/api/v1/channels/{channel_id}", path)), // the server's reason
     onSuccess: refresh,
   });
   return { setStatus, setPriority, remove };

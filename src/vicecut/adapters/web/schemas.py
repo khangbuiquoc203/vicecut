@@ -8,6 +8,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from vicecut.application.job_requests import JobStarted
+
 
 class EngineOut(BaseModel):
     state: str
@@ -55,6 +57,11 @@ class ClipDetailOut(ClipOut):
 
 
 class ClipStatusOut(BaseModel):
+    id: str
+    status: str
+
+
+class PublicationStatusOut(BaseModel):
     id: str
     status: str
 
@@ -125,6 +132,13 @@ class JobLogLineOut(BaseModel):
 
 class JobAccepted(BaseModel):
     job_id: str
+    existing: bool = Field(
+        default=False, description="The same work was already queued or running: this is that job"
+    )
+
+    @classmethod
+    def of(cls, started: JobStarted) -> JobAccepted:
+        return cls(job_id=started.job_id, existing=started.existing)
 
 
 class ClipCopyIn(BaseModel):

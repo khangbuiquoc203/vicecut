@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 
+import { JobLink } from "@/entities/job";
 import { useTranslation } from "@/shared/i18n";
 import { Button, Dialog, InlineAlert, TextField } from "@/shared/ui";
 
@@ -15,12 +16,19 @@ export function ScanVodDialog({ variant = "primary" }: { variant?: "primary" | "
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    scan.mutate({ url, maxClips: maxClips === "" ? null : Number(maxClips) });
+    // The link is cleared once sent: pressing Start again cannot queue the same scan twice.
+    scan.mutate({ url, maxClips: maxClips === "" ? null : Number(maxClips) }, { onSuccess: () => setUrl("") });
   };
 
   return (
     <>
-      <Button variant={variant} onClick={() => setOpen(true)}>
+      <Button
+        variant={variant}
+        onClick={() => {
+          scan.reset(); // a new visit starts clean
+          setOpen(true);
+        }}
+      >
         {t("scan.open")}
       </Button>
       <Dialog open={open} onOpenChange={setOpen} title={t("scan.title")} description={t("scan.description")}>
@@ -42,7 +50,11 @@ export function ScanVodDialog({ variant = "primary" }: { variant?: "primary" | "
             value={maxClips}
             onChange={(e) => setMaxClips(e.target.value)}
           />
-          {scan.isSuccess ? <InlineAlert tone="success">{t("scan.queued")}</InlineAlert> : null}
+          {scan.isSuccess ? (
+            <InlineAlert tone={scan.data.existing ? "info" : "success"} action={<JobLink jobId={scan.data.job_id} />}>
+              {scan.data.existing ? t("scan.already") : t("scan.queued")}
+            </InlineAlert>
+          ) : null}
           {scan.isError ? <InlineAlert>{t("common.loadError", { detail: scan.error.message })}</InlineAlert> : null}
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setOpen(false)}>
