@@ -98,7 +98,7 @@ class PlanSession:
         self._config = config
         self._found: dict[SourceName, SourceSignal] = {}
         weights = context.settings.weights()
-        background = [s for s in sources if s.name in _BACKGROUND and weights[s.name] > 0]
+        background = [s for s in sources if _in_background(s.name, context) and weights[s.name] > 0]
         self._pool = ThreadPoolExecutor(max_workers=max(len(background), 1))
         times = current_step_times()
         self._buffers = {s.name: _Buffered() for s in background}
@@ -184,6 +184,14 @@ class PlanSession:
         if name is SourceName.CHAT:
             progress.complete(DETECTING)
         return signal
+
+
+def _in_background(name: SourceName, context: ScanContext) -> bool:
+    """A video that was never live has no chat replay: its chat source answers at once, so it runs
+    here (a background one could still look "loading" and start a needless early pass)."""
+    if name is SourceName.CHAT and not context.video.was_live:
+        return False
+    return name in _BACKGROUND
 
 
 def _skip(stage: str | None, progress: ProgressSink) -> None:
