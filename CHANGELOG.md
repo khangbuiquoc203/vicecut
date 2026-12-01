@@ -1,0 +1,73 @@
+# Changelog
+
+All notable changes to ViceCut. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-01
+
+First public release: **ViceCut**, clips of Vietnamese GTA 6 (GTA VI) streamers and YouTubers, and
+**ViceCut Studio**, its web UI. The command is `vicecut`.
+
+### Added
+
+- **Past videos, each scanned once.** The finished live streams and uploads of the followed channels
+  are found and scanned without asking (`videos.scan_followed`). The **Discover** page searches YouTube
+  for this week's Vietnamese GTA 6 videos (Scan, Dismiss, Search now), with an optional autopilot
+  (`videos.auto_scan`, `auto_scan_per_day`). A video scanned to the end is recorded and never scanned
+  again. A scan aims for `videos.clips_per_hour` (5) clips of 30-45 s per hour of video, at most 40
+  (ADR 0008, ADR 0011).
+- **Moments from several signals (ADR 0007, ADR 0012).** Chat replay, timestamps in comments, "Most
+  replayed", loudness and, for videos without a chat, the streamer's speech: the whole video is
+  transcribed with a fast model and a local AI reads it four minutes at a time. Only the chosen regions
+  are downloaded (at 480p, from the DASH fragment index), the kept clips again in 1080p. Statistics
+  per source at `GET /api/v1/stats/moment-sources`.
+- **AI that writes for fast scrollers (ADR 0010).** The judge scores reactions, fails, chaos and
+  quotable lines high. An AI trims each clip to the moment. Hooks and captions use a Vietnamese meme
+  voice; hooks with chat codes or one word repeated are rejected, a quote shows in quotation marks.
+- **The picture check (ADR 0009).** A vision model (`ai.vision_model`, default `gemma3:12b`) looks at
+  four frames of each clip: a clip of another game is dropped, and how much happens on screen counts
+  for 40 % when the clips are chosen. The webcam panel appears only when the video has a webcam box.
+- **Fast scans (ADR 0013).** Several AI requests at once (`ai.llm_parallel`, 4: 2.3 times the
+  throughput), regions analysed while the others download, the regions cut from the whole-video
+  speech instead of transcribed again, two encodes at once, NVENC when the driver allows it, the full
+  transcription (second model, voice isolation, AI review) only for kept clips. One scan runs at a
+  time; every scan logs its time per step.
+- **Jobs with live progress (ADR 0006).** Weighted stages, a sentence, progress bar, MB and speed,
+  ETA, per-region rows and a log; the Jobs page has a detail panel with Cancel.
+- **Studio web UI** (`vicecut serve`, English): Dashboard, Discover (sort, filter, followed channels),
+  Jobs (named after the video, clip jobs apart from searches and checks), Clips (a grid of small
+  stills, `GET /clips/{id}/versions/1/thumbnail`; review, edit caption and hashtags, approve, reject,
+  rewrite hook), Publishing, Streamers, TikTok accounts, Live and Settings.
+- **First-run setup wizard** and **system health**: ffmpeg, fonts, disk, Ollama and model, speech
+  model, GPU libraries, YouTube access, deno, Chromium and GPU checks with fixes per platform;
+  hardware-based model recommendation; model downloads with progress; a test scan.
+- **Settings in the database** with validation, presets, history and revert, optimistic locking, and
+  hot-apply. `docs/configuration.md` is generated from the schema.
+- **Encrypted, write-only secrets** and **optional user-supplied YouTube cookies** for yt-dlp (a
+  cookies file or a browser name, off by default, never logged or returned by the API).
+- **Password protection:** `vicecut set-password` / `VICECUT_PASSWORD`, scrypt, session cookie, CSRF
+  token, sign-in rate limit; listening beyond localhost requires a password.
+- **Live recording (off by default, `live.enabled`):** live streams recorded into a ring buffer and cut
+  from chat bursts as they happen. Programs run in their own process group and are stopped as a tree,
+  so no ffmpeg is left behind (Chocolatey's shim on Windows).
+- **Demo mode** (`vicecut serve --demo`, `--first-run`) with simulated data, used by the end-to-end
+  tests.
+- **Quality gates:** Python tests with import-linter architecture checks, Vitest with coverage
+  thresholds, Playwright end-to-end tests with axe accessibility checks (light and dark), Storybook,
+  contract check between the OpenAPI file and the generated TypeScript types, gitleaks, pip-audit, npm
+  audit, licence policy check.
+- **Packaging:** web UI embedded in the wheel and in the Docker image (multi-stage build, non-root,
+  health check, deno included), docker-compose with an Ollama service, release workflow for PyPI and
+  GHCR.
+- Legal and community files: MIT licence, `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, `DISCLAIMER.md`,
+  `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`.
+
+### Notes
+
+- Posting to TikTok (browser and official API modes) is **experimental and not verified by the maintainers**;
+  the default is a dry run that only writes files.
+- yt-dlp 2026.11.23 or newer is required: older releases fail YouTube's JavaScript challenge and
+  downloads crawl.
+- ViceCut has no captcha, bot-check or fingerprint evasion and will not accept any.
