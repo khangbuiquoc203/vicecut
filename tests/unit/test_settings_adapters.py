@@ -4,6 +4,7 @@ pipeline variants, config import, frame preview (fake HTTP; ffmpeg only for the 
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -151,6 +152,8 @@ def test_config_values_out_of_range_fall_back_to_defaults(tmp_path: Path) -> Non
     assert config_document(config)["ai"]["llm_model"] == config.judge.model
 
 
+@pytest.mark.ffmpeg
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="no ffmpeg")
 def test_preview_copies_bundled_fonts(tmp_path: Path) -> None:
     fonts = tmp_path / "fonts"
     fonts.mkdir()

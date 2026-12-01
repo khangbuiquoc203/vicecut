@@ -13,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from vicecut.adapters.media.ffmpeg import FfmpegRunner
-from vicecut.domain.errors import RenderError
+from vicecut.domain.errors import ConfigError, RenderError
 
 log = logging.getLogger(__name__)
 
@@ -48,12 +48,15 @@ _works: dict[str, bool] = {}
 
 
 def gpu_encoding_works(runner: FfmpegRunner) -> bool:
-    """One test encode per process (about a second); the answer is remembered."""
+    """One test encode per process (about a second); the answer is remembered. Without ffmpeg
+    (Studio still starts, System health explains) the answer is no, and asked again next time."""
     with _lock:
         if "nvenc" not in _works:
             try:
                 runner.capture(list(_PROBE), timeout_s=30)
                 _works["nvenc"] = True
+            except ConfigError:
+                return False  # no ffmpeg at all: the render says so; not remembered
             except RenderError as exc:
                 log.info("NVENC not available, rendering with x264: %s", str(exc)[:200])
                 _works["nvenc"] = False

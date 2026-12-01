@@ -48,9 +48,24 @@ class FfmpegRunner:
     def __init__(
         self, ffmpeg: str = "ffmpeg", ffprobe: str = "ffprobe", timeout_s: float = 900
     ) -> None:
-        self._ffmpeg = resolve_binary(ffmpeg)
-        self._ffprobe = resolve_binary(ffprobe)
+        self._names = (ffmpeg, ffprobe)
+        self._found: tuple[str, str] | None = None
         self._timeout_s = timeout_s
+
+    @property
+    def _ffmpeg(self) -> str:
+        return self._binaries()[0]
+
+    @property
+    def _ffprobe(self) -> str:
+        return self._binaries()[1]
+
+    def _binaries(self) -> tuple[str, str]:
+        """Looked up on first use, so Studio starts on a machine without ffmpeg (System health then
+        says how to install it). Raises ``ConfigError`` when a program is missing."""
+        if self._found is None:
+            self._found = (resolve_binary(self._names[0]), resolve_binary(self._names[1]))
+        return self._found
 
     def run(
         self, args: Sequence[str], cwd: Path | None = None, expected_s: float | None = None

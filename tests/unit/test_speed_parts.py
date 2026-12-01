@@ -122,6 +122,22 @@ def test_the_gpu_probe_runs_once_per_process(monkeypatch: pytest.MonkeyPatch, er
     assert len(runner.calls) == 1 and "h264_nvenc" in runner.calls[0]
 
 
+class NoFfmpeg:
+    calls = 0
+
+    def capture(self, args: list[str], timeout_s: float = 0) -> str:
+        NoFfmpeg.calls += 1
+        raise ConfigError("'ffmpeg' not found on PATH; install ffmpeg")
+
+
+def test_without_ffmpeg_the_probe_says_no_and_asks_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(encoders, "_works", {})
+    runner = NoFfmpeg()
+    assert gpu_encoding_works(runner) is False  # type: ignore[arg-type]  # a test fake
+    assert gpu_encoding_works(runner) is False  # type: ignore[arg-type]
+    assert NoFfmpeg.calls == 2  # not remembered: ffmpeg may be installed meanwhile
+
+
 class _Chat:
     name = SourceName.CHAT
 

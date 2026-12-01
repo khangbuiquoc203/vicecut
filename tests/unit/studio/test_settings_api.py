@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import shutil
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -147,6 +148,8 @@ def test_tools_run_on_the_unsaved_draft(api: TestClient) -> None:
     assert no_chat.status_code == 422
 
 
+@pytest.mark.ffmpeg
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="no ffmpeg")
 def test_render_preview_is_a_png(api: TestClient) -> None:
     response = api.post(
         "/api/v1/settings/render:preview", json={"draft": {"render": {"uppercase": True}}}
