@@ -36,6 +36,7 @@ class PublishSettings:
     caption: CaptionConfig
     cadence: CadencePolicy
     hold_auto_discovered: bool = True
+    paused: bool = False  # the user paused posting: rounds post nothing, the queue keeps growing
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +128,8 @@ class PublishService:
         """Publish every queued clip whose account is allowed to post now (one round at a time,
         so a post is never sent twice)."""
         with self._posting:
+            if self._settings().paused:
+                return []
             return self._publish_ready()
 
     def _publish_ready(self) -> list[Publication]:

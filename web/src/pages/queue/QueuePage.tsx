@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { publicationStatusTone, usePublications } from "@/entities/publication";
 import { PublicationActions } from "@/features/manage-publication";
+import { PausePosting } from "@/features/pause-posting";
 import { formatDateTime } from "@/shared/lib";
 import { useTranslation } from "@/shared/i18n";
 import { Badge, Button, EmptyState, InlineAlert, PageHeader, Skeleton } from "@/shared/ui";
@@ -16,6 +17,7 @@ export function QueuePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t("queue.title")} subtitle={t("queue.subtitle")} />
+      <PausePosting />
       {publications.isError ? (
         <InlineAlert action={<Button onClick={() => void publications.refetch()}>{t("common.retry")}</Button>}>
           {t("common.loadError", { detail: publications.error.message })}

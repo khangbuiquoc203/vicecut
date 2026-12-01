@@ -19,9 +19,11 @@ from vicecut.application.use_cases.engine import EngineController
 from vicecut.application.use_cases.jobs import JobHandler, JobRegistry, JobRunner, JobRunnerDeps
 from vicecut.application.use_cases.settings import SettingsService, SettingsServiceDeps
 from vicecut.bootstrap.factories import StudioAdapters
+from vicecut.bootstrap.periodic import PeriodicTask
 from vicecut.bootstrap.spa import spa_directory
-from vicecut.bootstrap.studio_publishing import PublishTimer, build_publishing_parts
+from vicecut.bootstrap.studio_publishing import build_publishing_parts
 from vicecut.bootstrap.studio_setup import build_setup_services
+from vicecut.bootstrap.studio_storage import build_storage_parts
 from vicecut.bootstrap.studio_videos import SearchTimer, build_video_parts
 from vicecut.domain.engine import EngineState
 from vicecut.domain.errors import ConfigError
@@ -39,11 +41,13 @@ class Studio:
     jobs: JobRunner
     auth: AuthService
     timer: SearchTimer
-    publishing: PublishTimer
+    publishing: PeriodicTask
+    storage: PeriodicTask
 
     def shutdown(self) -> None:
         self.timer.stop()
         self.publishing.stop()
+        self.storage.stop()
         if self.engine.status() is EngineState.RUNNING:
             self.engine.stop()
         self.jobs.shutdown()
@@ -53,13 +57,15 @@ def build_studio(
     adapters: StudioAdapters, demo: bool, spa_dir: Path = SPA_DIR, bind: str = DEFAULT_BIND
 ) -> Studio:
     settings = _settings(adapters)  # first: the engine parts below read the settings
-    videos = build_video_parts(adapters)
+    storage = build_storage_parts(adapters)
+    videos = build_video_parts(adapters, storage.service)
     jobs, registry = _jobs(adapters, videos.job)
     videos.jobs.bind(jobs)
     if not demo:
         videos.timer.start()
     publishing = build_publishing_parts(adapters)
     publishing.timer.start()  # demo too: it posts to a dry-run folder
+    storage.timer.start()
     setup = build_setup_services(adapters, registry)
     engine = EngineController(adapters.engine_runtime(), adapters.events)
     review = ClipReviewService(
@@ -94,9 +100,10 @@ def build_studio(
         job_requests=videos.requests,
         thumbnails=adapters.clip_thumbnails(),
         publications=publishing.actions,
+        storage=storage.service,
     )
     app = create_app(deps, spa_dir)
-    return Studio(app, engine, jobs, auth, videos.timer, publishing.timer)
+    return Studio(app, engine, jobs, auth, videos.timer, publishing.timer, storage.timer)
 
 
 def _settings(adapters: StudioAdapters) -> SettingsService:

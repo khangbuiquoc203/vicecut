@@ -94,6 +94,7 @@ def publish_settings(
             caption=CaptionConfig(p.caption_template, p.base_hashtags),
             cadence=CadencePolicy(p.max_per_day, timedelta(minutes=p.min_spacing_min)),
             hold_auto_discovered=p.hold_auto_discovered,
+            paused=p.paused,
         )
 
     return current

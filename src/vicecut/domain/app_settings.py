@@ -25,6 +25,7 @@ from vicecut.domain.settings_sections import (
     NotificationSettings,
     PublishingSettings,
     RenderSettings,
+    StorageSettings,
 )
 from vicecut.domain.settings_validation import InvalidSettingsError, SettingError, field_errors
 from vicecut.domain.settings_videos import VideoSearchSettings
@@ -91,6 +92,7 @@ class AppSettings:
     live: LiveSettings = field(default_factory=LiveSettings)
     moments: MomentsSettings = field(default_factory=MomentsSettings)
     notifications: NotificationSettings = field(default_factory=NotificationSettings)
+    storage: StorageSettings = field(default_factory=StorageSettings)
 
     def __post_init__(self) -> None:
         errors = settings_errors(self)

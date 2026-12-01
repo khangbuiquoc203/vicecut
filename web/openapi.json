@@ -2805,6 +2805,48 @@
           }
         }
       }
+    },
+    "/api/v1/storage": {
+      "get": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "Storage Status",
+        "operationId": "storage_status_api_v1_storage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/storage:clean": {
+      "post": {
+        "tags": [
+          "storage"
+        ],
+        "summary": "Clean Storage",
+        "operationId": "clean_storage_api_v1_storage_clean_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CleanupOut"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -3136,6 +3178,30 @@
           "fix_hint"
         ],
         "title": "CheckOut"
+      },
+      "CleanupOut": {
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "title": "Deleted",
+            "description": "Clips and leftover folders whose files were deleted"
+          },
+          "freed_bytes": {
+            "type": "integer",
+            "title": "Freed Bytes"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "freed_bytes",
+          "failed"
+        ],
+        "title": "CleanupOut"
       },
       "ClipCopyIn": {
         "properties": {
@@ -4797,6 +4863,70 @@
           "error"
         ],
         "title": "StageOut"
+      },
+      "StorageOut": {
+        "properties": {
+          "used_bytes": {
+            "type": "integer",
+            "title": "Used Bytes"
+          },
+          "limit_bytes": {
+            "type": "integer",
+            "title": "Limit Bytes",
+            "description": "0: no limit"
+          },
+          "keep_days": {
+            "type": "integer",
+            "title": "Keep Days",
+            "description": "0: finished clips keep their files"
+          },
+          "over_limit": {
+            "type": "boolean",
+            "title": "Over Limit",
+            "description": "New scans wait until space is freed"
+          },
+          "freeable_bytes": {
+            "type": "integer",
+            "title": "Freeable Bytes",
+            "description": "What a cleanup could delete if it had to"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/StoragePartOut"
+            },
+            "type": "array",
+            "title": "Parts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "used_bytes",
+          "limit_bytes",
+          "keep_days",
+          "over_limit",
+          "freeable_bytes",
+          "parts"
+        ],
+        "title": "StorageOut"
+      },
+      "StoragePartOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "clips | footage | recordings | other"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "bytes"
+        ],
+        "title": "StoragePartOut"
       },
       "SystemFactOut": {
         "properties": {

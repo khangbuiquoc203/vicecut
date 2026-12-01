@@ -90,6 +90,7 @@ queries): keep them in Vietnamese.
 | Setting | Name | Default | Limits | Applies | What it does |
 |---|---|---|---|---|---|
 | `publishing.mode` | Publishing mode | `dry_run` | dry_run / browser / official | immediately | Dry run writes files only and is the safe default. Browser posts through your own logged-in TikTok and may breach TikTok's terms. Official uses TikTok's API. Both posting modes are experimental and not verified by the maintainers. |
+| `publishing.paused` | Pause posting | `off` | - | immediately | Nothing is posted while this is on; approved clips wait in the Publishing queue and go out in order once you resume. Also on the Publishing page. |
 | `publishing.max_per_day` | Posts per day | `6` | 1 to 50 posts | immediately | The most posts per account in 24 hours. |
 | `publishing.min_spacing_min` | Time between posts | `90` | 0 to 1440 min | immediately | Wait at least this long between two posts on the same account. |
 | `publishing.hold_auto_discovered` | Review clips from discovered channels | `on` | - | immediately | Clips from channels ViceCut found by itself wait for your approval. |
@@ -175,3 +176,10 @@ queries): keep them in Vietnamese.
 |---|---|---|---|---|---|
 | `notifications.telegram_enabled` | Telegram notifications | `off` | - | immediately | Get a message when a clip is ready for review or a post fails. |
 | `notifications.telegram_chat_id` | Telegram chat id | `(blank)` | - | immediately | The chat or channel to send to, e.g. -1001234567890. |
+
+## Storage
+
+| Setting | Name | Default | Limits | Applies | What it does |
+|---|---|---|---|---|---|
+| `storage.max_gb` | Storage limit | `50` | 0 to 100000 GB | immediately | The most the data folder may use. Over it, the oldest finished clips (published or rejected) lose their files first; clips waiting for review or posting are never touched. If that is not enough, new scans wait. 0 = no limit. |
+| `storage.keep_days` | Keep finished clips | `30` | 0 to 3650 days | immediately | Days a published or rejected clip keeps its video and footage. Footage a cut-short scan left behind goes after a day. 0 = keep them until the limit needs the space. |

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import UTC, datetime
 
 import pytest
@@ -11,6 +12,7 @@ from tests.unit.test_found_videos_app import VN, MemoryStore, NoActiveJobs, Subm
 from vicecut.application.job_requests import (
     FIND_VIDEOS,
     SCAN_VOD,
+    JobRequestDeps,
     JobRequests,
     JobStarted,
     ScanRequest,
@@ -19,15 +21,27 @@ from vicecut.application.job_requests import (
 from vicecut.application.ports import JobRecord
 from vicecut.domain.found_videos import FoundStatus, FoundVideo
 from vicecut.domain.jobs import Job
+from vicecut.domain.storage_policy import StorageFullError
 
 NOW = datetime(2026, 12, 1, 10, tzinfo=UTC)
 ID = "dQw4w9WgXcQ"
 
 
+@dataclass
+class Full:
+    full: bool
+
+    def ensure_room(self) -> None:
+        if self.full:
+            raise StorageFullError("storage limit reached")
+
+
 class World:
     def __init__(self) -> None:
         self.jobs, self.active, self.store = Submitted(), NoActiveJobs(), MemoryStore()
-        self.requests = JobRequests(self.jobs, self.active, self.store, FakeClock(NOW))
+        self.room = Full(False)
+        deps = JobRequestDeps(self.jobs, self.active, self.store, FakeClock(NOW), self.room)
+        self.requests = JobRequests(deps)
 
     def running(self, kind: str, params: dict[str, str]) -> None:
         """What the job repository says while the submitted job is queued or running."""
@@ -77,3 +91,11 @@ def test_a_search_while_one_runs_is_that_search(w: World) -> None:
 def test_links_match_by_video_id_and_other_links_as_written() -> None:
     assert video_key(f"https://m.youtube.com/watch?feature=x&v={ID}") == ID
     assert video_key("  not a link ") == "not a link"
+
+
+def test_a_full_data_folder_holds_new_scans_back(w: World) -> None:
+    w.room.full = True
+    with pytest.raises(StorageFullError):
+        w.requests.scan(ScanRequest(f"https://www.youtube.com/watch?v={ID}"))
+    assert w.jobs.jobs == []
+    assert w.requests.search().existing is False  # a search takes no room

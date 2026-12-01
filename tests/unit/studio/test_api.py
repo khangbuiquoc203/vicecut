@@ -250,3 +250,26 @@ def test_a_dismissed_video_is_listed_as_hidden_and_can_be_restored(api: TestClie
     assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 204
     assert video_id in [v["video_id"] for v in api.get("/api/v1/videos/found").json()]
     assert api.post(f"/api/v1/videos/found/{video_id}:restore").status_code == 409
+
+
+def test_pausing_keeps_approved_clips_in_the_queue(studio: Studio, api: TestClient) -> None:
+    version = api.get("/api/v1/settings").json()["version"]
+    saved = api.patch(
+        "/api/v1/settings",
+        json={"publishing": {"paused": True}},
+        headers={"If-Match": f'"{version}"'},
+    )
+    assert saved.status_code == 200
+    api.post("/api/v1/clips/demo-clip-1:approve")
+    studio.publishing.tick()
+    assert api.get("/api/v1/publications").json()[0]["status"] == "queued"
+    assert api.get("/api/v1/clips/demo-clip-1").json()["status"] == "scheduled"
+
+
+def test_storage_reports_the_data_folder_against_the_limit(api: TestClient) -> None:
+    status = api.get("/api/v1/storage").json()
+    assert status["limit_bytes"] == 50 * 1024**3 and status["keep_days"] == 30
+    assert status["over_limit"] is False
+    assert {p["name"] for p in status["parts"]} == {"clips", "footage", "recordings", "other"}
+    assert status["used_bytes"] == sum(p["bytes"] for p in status["parts"]) > 0  # the database
+    assert api.post("/api/v1/storage:clean").json() == {"deleted": 0, "freed_bytes": 0, "failed": 0}

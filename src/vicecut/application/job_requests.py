@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from vicecut.application.ports import Clock, JobParams, JobRecord
@@ -28,6 +28,17 @@ class ActiveJobs(Protocol):
         ...
 
 
+class Room(Protocol):
+    def ensure_room(self) -> None:
+        """Raises ``StorageFullError`` when the data folder is full (``StorageService``)."""
+        ...
+
+
+class NoLimit:
+    def ensure_room(self) -> None:
+        """Always room (no storage limit wired in)."""
+
+
 @dataclass(frozen=True, slots=True)
 class ScanRequest:
     url: str
@@ -42,14 +53,22 @@ class JobStarted:
     existing: bool  # the same work was already queued or running: this is that job
 
 
+@dataclass(frozen=True, slots=True)
+class JobRequestDeps:
+    jobs: JobSubmitter
+    active: ActiveJobs
+    found: FoundVideoStore
+    clock: Clock
+    room: Room = field(default_factory=NoLimit)  # a full data folder stops new scans
+
+
 class JobRequests:
-    def __init__(
-        self, jobs: JobSubmitter, active: ActiveJobs, found: FoundVideoStore, clock: Clock
-    ) -> None:
-        self._jobs = jobs
-        self._active = active
-        self._found = found
-        self._clock = clock
+    def __init__(self, deps: JobRequestDeps) -> None:
+        self._jobs = deps.jobs
+        self._active = deps.active
+        self._found = deps.found
+        self._clock = deps.clock
+        self._room = deps.room
         self._lock = threading.Lock()  # two clicks at once still make one job
 
     def scan(self, request: ScanRequest) -> JobStarted:
@@ -58,6 +77,7 @@ class JobRequests:
             running = self._running(SCAN_VOD, lambda p: video_key(p.get("url", "")) == key)
             if running is not None:
                 return JobStarted(running, existing=True)
+            self._room.ensure_room()
             job_id = self._jobs.submit(SCAN_VOD, _scan_params(request))
         self._mark_scanned(request.found_id or key)
         return JobStarted(job_id, existing=False)

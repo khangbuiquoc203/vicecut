@@ -1179,6 +1179,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/storage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Storage Status */
+        get: operations["storage_status_api_v1_storage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/storage:clean": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clean Storage */
+        post: operations["clean_storage_api_v1_storage_clean_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1330,6 +1364,18 @@ export interface components {
             detail: string;
             /** Fix Hint */
             fix_hint: string;
+        };
+        /** CleanupOut */
+        CleanupOut: {
+            /**
+             * Deleted
+             * @description Clips and leftover folders whose files were deleted
+             */
+            deleted: number;
+            /** Freed Bytes */
+            freed_bytes: number;
+            /** Failed */
+            failed: number;
         };
         /** ClipCopyIn */
         ClipCopyIn: {
@@ -1966,6 +2012,43 @@ export interface components {
             };
             /** Error */
             error: string | null;
+        };
+        /** StorageOut */
+        StorageOut: {
+            /** Used Bytes */
+            used_bytes: number;
+            /**
+             * Limit Bytes
+             * @description 0: no limit
+             */
+            limit_bytes: number;
+            /**
+             * Keep Days
+             * @description 0: finished clips keep their files
+             */
+            keep_days: number;
+            /**
+             * Over Limit
+             * @description New scans wait until space is freed
+             */
+            over_limit: boolean;
+            /**
+             * Freeable Bytes
+             * @description What a cleanup could delete if it had to
+             */
+            freeable_bytes: number;
+            /** Parts */
+            parts: components["schemas"]["StoragePartOut"][];
+        };
+        /** StoragePartOut */
+        StoragePartOut: {
+            /**
+             * Name
+             * @description clips | footage | recordings | other
+             */
+            name: string;
+            /** Bytes */
+            bytes: number;
         };
         /** SystemFactOut */
         SystemFactOut: {
@@ -4111,6 +4194,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    storage_status_api_v1_storage_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StorageOut"];
+                };
+            };
+        };
+    };
+    clean_storage_api_v1_storage_clean_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanupOut"];
                 };
             };
         };

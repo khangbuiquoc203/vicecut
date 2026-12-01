@@ -171,6 +171,7 @@ _CORE: tuple[FieldSpec, ...] = (
     FieldSpec("render.credit_template", _K.STR, content_vi=True, max_length=80),
     # Publishing: read on every enqueue / publish (the publisher is picked per post).
     FieldSpec("publishing.mode", _K.ENUM, choices=("dry_run", "browser", "official")),
+    FieldSpec("publishing.paused", _K.BOOL),
     FieldSpec("publishing.max_per_day", _K.INT, minimum=1, maximum=50, step=1, unit="posts"),
     FieldSpec("publishing.min_spacing_min", _K.INT, minimum=0, maximum=1440, step=5, unit="min"),
     FieldSpec("publishing.hold_auto_discovered", _K.BOOL),
@@ -292,6 +293,9 @@ _CORE: tuple[FieldSpec, ...] = (
         advanced=True,
     ),
     # Notifications.
+    # Storage: read by every cleanup and before every scan.
+    FieldSpec("storage.max_gb", _K.INT, minimum=0, maximum=100_000, step=5, unit="GB"),
+    FieldSpec("storage.keep_days", _K.INT, minimum=0, maximum=3650, step=1, unit="days"),
     FieldSpec("notifications.telegram_enabled", _K.BOOL),
     FieldSpec("notifications.telegram_chat_id", _K.STR, max_length=40, pattern=r"-?\d*|@\w+"),
 )

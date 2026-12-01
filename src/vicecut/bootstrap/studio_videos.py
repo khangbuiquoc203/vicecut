@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from vicecut.application.job_requests import JobRequests
+from vicecut.application.job_requests import JobRequestDeps, JobRequests, Room
 from vicecut.application.ports import Clock, SettingsProvider
 from vicecut.application.use_cases.jobs import JobRunner
 from vicecut.application.videos import (
@@ -92,10 +92,10 @@ class VideoParts:
     timer: SearchTimer
 
 
-def build_video_parts(adapters: StudioAdapters) -> VideoParts:
+def build_video_parts(adapters: StudioAdapters, room: Room) -> VideoParts:
     jobs, settings, clock = LateJobs(), adapters.settings_holder, adapters.clock
     store = adapters.found_videos
-    requests = JobRequests(jobs, adapters.job_repository, store, clock)
+    requests = JobRequests(JobRequestDeps(jobs, adapters.job_repository, store, clock, room))
     service = FoundVideoService(store, requests, settings, clock)
     sources = VideoSources(adapters.video_search, adapters.channel_repository)
     finder = VideoFinder(sources, store, settings, clock)

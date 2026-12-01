@@ -22,6 +22,7 @@ from vicecut.adapters.web.routers import (
     live,
     secrets,
     settings,
+    storage,
     studio,
     videos,
 )
@@ -59,6 +60,7 @@ def create_app(deps: WebDeps, spa_dir: Path | None = None) -> FastAPI:
         secrets,
         jobs,
         videos,
+        storage,
     )
     for module in routers:
         app.include_router(module.router, prefix=API_PREFIX)

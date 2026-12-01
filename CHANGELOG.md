@@ -5,6 +5,27 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Pause posting.** A switch on the Publishing page (and `publishing.paused` under Settings >
+  Publishing) holds every post back; approved clips wait in the queue and go out in order on resume.
+- **Storage limit.** Settings > Storage sets how much disk the data folder may use (`storage.max_gb`,
+  50 GB) and how long finished clips keep their files (`storage.keep_days`, 30 days). Over the limit,
+  the oldest published or rejected clips lose their files first (clips waiting for review or posting
+  are never touched); footage a cut-short scan left behind goes after a day. If that is not enough,
+  new scans wait with a clear message. The panel shows what fills the folder and has "Clean up now".
+- Retry a failed post and release a held one from the Publishing page; undo a rejection; "Next clip"
+  and "Will be posted as" on the clip page; a link to the source moment on YouTube; a Hidden list on
+  Discover to restore dismissed videos and channels put aside; older jobs on the Jobs page.
+
+### Fixed
+
+- Approved clips were only posted while the engine (the live recorder) ran; Studio now posts on its
+  own, and a clip follows its post to Published or Failed.
+- A missing clip file crashed the publishing round and blocked the queue; that post now fails alone.
+- `A`/`R` shortcuts fired with Ctrl/Cmd (Ctrl+R rejected the clip); the same video could be scanned
+  twice at once; a scan from a link left the video in Discover; long scans held up every other job.
+
 ## [0.1.0] - 2026-12-01
 
 First public release: **ViceCut**, clips of Vietnamese GTA 6 (GTA VI) streamers and YouTubers, and

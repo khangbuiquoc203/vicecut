@@ -8,16 +8,18 @@ from pathlib import Path
 
 import pytest
 
-from tests.fakes import FakeClock, FakePublisher, InMemoryStore
+from tests.fakes import FakeClock, FakeNotifier, FakePublisher, InMemoryStore, SequentialIds
 from tests.unit.studio.test_clip_copy import FakeReviewStore
 from tests.unit.test_use_cases import publish_service
 from vicecut.adapters.events.in_memory_bus import InMemoryEventBus
 from vicecut.adapters.tiktok.dry_run import DryRunPublisher
 from vicecut.application.publication_sync import ClipPublishingSync, PublishingRound
-from vicecut.application.publish import PublishService
+from vicecut.application.publish import PublishService, PublishSettings
+from vicecut.application.publish_router import UniformPublishers
 from vicecut.application.use_cases.clips import ClipReviewDeps, ClipReviewService
 from vicecut.application.use_cases.publications import PublicationActions, PublicationDeps
-from vicecut.bootstrap.studio_publishing import PublishTimer
+from vicecut.bootstrap.periodic import PeriodicTask
+from vicecut.domain.cadence import CadencePolicy
 from vicecut.domain.clips import ClipStatus
 from vicecut.domain.errors import (
     ConfigError,
@@ -26,6 +28,7 @@ from vicecut.domain.errors import (
     PublishError,
 )
 from vicecut.domain.models import PublicationStatus
+from vicecut.domain.post_text import CaptionConfig
 
 
 @dataclass
@@ -144,7 +147,7 @@ def test_two_rounds_at_once_send_a_post_only_once(world: World) -> None:
     assert len(tiktok.posts) == 1
 
 
-class TestPublishTimer:
+class TestPeriodicTask:
     def test_a_failing_round_is_logged_and_the_timer_goes_on(self) -> None:
         calls: list[int] = []
 
@@ -152,7 +155,7 @@ class TestPublishTimer:
             calls.append(1)
             raise ConfigError("no account")
 
-        timer = PublishTimer(bad_round, lambda: 60)
+        timer = PeriodicTask("publisher", bad_round, lambda: 60, 5)
         timer.tick()
         timer.tick()
         assert calls == [1, 1]
@@ -161,9 +164,25 @@ class TestPublishTimer:
         def crash() -> None:
             raise RuntimeError("boom")
 
-        PublishTimer(crash, lambda: 60).tick()
+        PeriodicTask("publisher", crash, lambda: 60, 5).tick()
 
 
 def test_a_missing_clip_file_fails_that_post_only(tmp_path: Path) -> None:
     with pytest.raises(PublishError, match="clip file is missing"):
         DryRunPublisher(tmp_path).publish("main", tmp_path / "gone.mp4", "caption")
+
+
+def test_a_paused_queue_posts_nothing_until_resumed(world: World) -> None:
+    paused = {"on": True}
+    settings = lambda: PublishSettings(  # noqa: E731
+        ("a1",), CaptionConfig(), CadencePolicy(max_per_day=6), paused=paused["on"]
+    )
+    queue = PublishService(
+        UniformPublishers(world.tiktok), world.posts, settings, FakeClock(), SequentialIds("p"),
+        FakeNotifier(),
+    )  # fmt: skip
+    ClipReviewService(ClipReviewDeps(world.clips, queue, world.bus)).approve("m1")
+    assert queue.publish_due() == [] and world.tiktok.posts == []
+    assert world.posts.publications_with_status(PublicationStatus.QUEUED)  # still waiting
+    paused["on"] = False
+    assert [p.status for p in queue.publish_due()] == [PublicationStatus.PUBLISHED]

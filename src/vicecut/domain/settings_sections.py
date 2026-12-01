@@ -137,6 +137,7 @@ class PublishingSettings:
     """TikTok accounts are managed separately (config.toml for now, the Accounts page later)."""
 
     mode: str = "dry_run"
+    paused: bool = False  # approved clips wait in the queue; nothing is posted
     max_per_day: int = 6
     min_spacing_min: int = 90
     hold_auto_discovered: bool = True
@@ -232,6 +233,14 @@ class MomentsSettings:
 
     def trim_limits(self, pre_roll_s: float, post_roll_s: float) -> TrimLimits:
         return TrimLimits(self.clip_min_s, self.clip_max_s, pre_roll_s, post_roll_s)
+
+
+@dataclass(frozen=True, slots=True)
+class StorageSettings:
+    """The data folder's limit and how long finished clips keep their files (0 = no limit)."""
+
+    max_gb: int = 50
+    keep_days: int = 30
 
 
 @dataclass(frozen=True, slots=True)

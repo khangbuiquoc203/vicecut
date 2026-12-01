@@ -35,6 +35,7 @@ from vicecut.domain.found_videos import (
     scanned_since,
 )
 from vicecut.domain.progress import StagePlan
+from vicecut.domain.storage_policy import StorageFullError
 
 log = logging.getLogger(__name__)
 FIND_VIDEOS_STAGES = (StagePlan(SEARCHING, 3), StagePlan(CHECKING, 7))
@@ -177,7 +178,18 @@ class FoundVideoService:
         picks = followed_picks([*new, *retry]) if videos.scan_followed else []
         if videos.auto_scan:
             picks += autopilot_picks([v for v in new if not v.from_followed], now, budget)
-        return [self.scan(video.video_id).job_id for video in picks[:budget]]
+        return self._scan_all(picks[:budget])
+
+    def _scan_all(self, picks: Sequence[FoundVideo]) -> list[str]:
+        """Stops at the first scan the storage limit holds back (the rest would wait too)."""
+        started: list[str] = []
+        for video in picks:
+            try:
+                started.append(self.scan(video.video_id).job_id)
+            except StorageFullError as exc:
+                log.warning("autopilot paused: %s", exc)
+                break
+        return started
 
 
 class FindVideosJob:

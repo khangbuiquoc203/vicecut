@@ -8,6 +8,7 @@ from typing import Protocol
 
 from vicecut.adapters.events.in_memory_bus import InMemoryEventBus
 from vicecut.application.live_board import LiveBoard
+from vicecut.application.maintenance import ClipFileStore, DiskUsage
 from vicecut.application.ports import (
     AccountReadiness,
     AccountRepository,
@@ -62,6 +63,12 @@ class StudioAdapters(Protocol):
 
     @property
     def publication_store(self) -> PublicationStore: ...
+
+    @property
+    def clip_files(self) -> ClipFileStore: ...
+
+    @property
+    def disk_usage(self) -> DiskUsage: ...
 
     @property
     def channel_repository(self) -> ChannelRepository: ...

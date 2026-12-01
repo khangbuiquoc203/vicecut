@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "configuration.md"
 LABELS = ROOT / "web" / "src" / "shared" / "i18n" / "en.json"
 SECTION_ORDER = (
-    "detection", "ai", "render", "publishing", "discovery", "videos", "live", "moments", "notifications"
+    "detection", "ai", "render", "publishing", "discovery", "videos", "live", "moments", "notifications", "storage"
 )  # fmt: skip
 
 HEADER = """# Configuration

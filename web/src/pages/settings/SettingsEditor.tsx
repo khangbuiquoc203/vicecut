@@ -15,6 +15,7 @@ import {
 } from "@/features/edit-settings";
 import { SecretList } from "@/features/manage-secrets";
 import { AiTestButton, CaptionPreview, type DraftPatch, PreviewFrame, TestMessageButton } from "@/features/settings-tools";
+import { StorageUsage } from "@/features/storage-usage";
 import { useTranslation } from "@/shared/i18n";
 import { InlineAlert, PageHeader } from "@/shared/ui";
 
@@ -46,6 +47,8 @@ function slotsFor(section: SettingsSection, draft: DraftPatch, t: TFunction): Re
           </>
         ),
       };
+    case "storage":
+      return { main: <StorageUsage /> };
     case "notifications":
       return { main: <><SecretList names={["telegram_bot_token"]} /><TestMessageButton draft={draft} /></> };
     default:

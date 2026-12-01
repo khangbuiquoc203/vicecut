@@ -19,6 +19,7 @@ from vicecut.adapters.youtube.video_search import THIS_WEEK_NEWEST, YtDlpVideoSe
 from vicecut.application.job_requests import (
     FIND_VIDEOS,
     SCAN_VOD,
+    JobRequestDeps,
     JobRequests,
     JobStarted,
 )
@@ -45,6 +46,7 @@ from vicecut.domain.errors import (
 from vicecut.domain.found_videos import FoundStatus, FoundVideo, VideoHit
 from vicecut.domain.models import Channel
 from vicecut.domain.settings_videos import VideoSearchSettings
+from vicecut.domain.storage_policy import StorageFullError
 
 NOW = datetime(2026, 11, 26, 12, 0, tzinfo=UTC)
 VN = Channel("UC1", "@kenh", "Kênh Game Việt", auto_discovered=True)
@@ -132,7 +134,7 @@ class NoActiveJobs:
 
 
 def requests(jobs: Submitted, store: MemoryStore, clock: FakeClock) -> JobRequests:
-    return JobRequests(jobs, NoActiveJobs(), store, clock)
+    return JobRequests(JobRequestDeps(jobs, NoActiveJobs(), store, clock))
 
 
 def hit(video_id: str, title: str = "GTA 6 tập 1 cùng anh em", minutes: float = 60) -> VideoHit:
@@ -380,3 +382,16 @@ def test_the_api_lists_searches_scans_and_dismisses(demo: Studio) -> None:
     assert api.post(f"/api/v1/videos/found/{ids[1]}:dismiss").status_code == 204
     assert len(api.get("/api/v1/videos/found").json()) == 3
     assert api.post("/api/v1/videos/found/nope:dismiss").status_code == 404
+
+
+def test_the_autopilot_stops_when_the_data_folder_is_full() -> None:
+    class Full:
+        def ensure_room(self) -> None:
+            raise StorageFullError("storage limit reached")
+
+    store, jobs, clock = MemoryStore(), Submitted(), FakeClock(NOW)
+    settings = Settings(replace(VideoSearchSettings(), auto_scan=True, auto_scan_per_day=3))
+    store.save(FoundVideo("hot", "GTA 6", VN, 3600, 50_000, NOW - timedelta(hours=10), True, NOW))
+    full = JobRequests(JobRequestDeps(jobs, NoActiveJobs(), store, clock, Full()))
+    assert FoundVideoService(store, full, settings, clock).autopilot() == []
+    assert jobs.jobs == [] and store.get("hot").status is FoundStatus.NEW

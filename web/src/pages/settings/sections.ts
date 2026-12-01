@@ -6,6 +6,7 @@ export const SETTINGS_SECTIONS = [
   "ai",
   "render",
   "publishing",
+  "storage",
   "notifications",
   "detection",
   "discovery",

@@ -124,3 +124,24 @@ test("Ctrl+R on a clip reloads the page and does not reject the clip", async ({ 
   await expect(page.getByRole("button", { name: "Approve clip" })).toBeEnabled();
   await expect(page.getByText("Clip rejected.")).toBeHidden();
 });
+
+test("pause posting from the Publishing page, see it on the dashboard, then resume", async ({ page }) => {
+  await page.goto("/queue");
+  await page.getByRole("button", { name: "Pause posting" }).click();
+  await expect(page.getByText(/Posting is paused\. Approved clips wait here/)).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText("Posting is paused: approved clips are waiting")).toBeVisible();
+  await page.goto("/settings/publishing");
+  await expect(page.getByRole("switch", { name: /Pause posting/ })).toBeChecked();
+  await page.goto("/queue");
+  await page.getByRole("button", { name: "Resume posting" }).click();
+  await expect(page.getByText(/Posting is paused/)).toBeHidden();
+});
+
+test("Settings > Storage shows the data folder against the limit and cleans up", async ({ page }) => {
+  await page.goto("/settings/storage");
+  await expect(page.getByRole("region", { name: "Data folder" }).getByText(/of 50\.0 GB used/)).toBeVisible();
+  await expect(page.getByRole("spinbutton", { name: /Storage limit/ })).toHaveValue("50");
+  await page.getByRole("button", { name: "Clean up now" }).click();
+  await expect(page.getByText("Nothing to delete: every file left is still needed.")).toBeVisible();
+});

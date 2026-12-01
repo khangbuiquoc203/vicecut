@@ -3,6 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { ClipCard, useClips } from "@/entities/clip";
 import { useFoundVideos } from "@/entities/found-video";
 import { JobLine, useJobs } from "@/entities/job";
+import { useSettings } from "@/entities/settings";
+import { storageNeedsAttention, useStorage } from "@/entities/storage";
+import { StorageTodo } from "@/features/storage-usage";
 import { useDashboard } from "@/entities/system";
 import { ScanVodDialog } from "@/features/scan-vod";
 import { formatNumber } from "@/shared/lib";
@@ -18,6 +21,8 @@ export function DashboardPage() {
   const data = summary.data;
   const running = (useJobs().data ?? []).filter((job) => job.status === "running");
   const newVideos = useFoundVideos().data?.length ?? 0;
+  const paused = useSettings().data?.values.publishing?.paused === true;
+  const storageTodo = storageNeedsAttention(useStorage().data);
 
   if (summary.isError) {
     return (
@@ -84,13 +89,20 @@ export function DashboardPage() {
                 <Link to="/queue" className="font-medium text-accent-strong hover:underline">{t("dashboard.openQueue")}</Link>
               </li>
             ) : null}
+            {paused ? (
+              <li className="flex items-center justify-between gap-3">
+                <span>{t("dashboard.todoPaused")}</span>
+                <Link to="/queue" className="font-medium text-accent-strong hover:underline">{t("dashboard.openQueue")}</Link>
+              </li>
+            ) : null}
+            <StorageTodo />
             {newVideos > 0 ? (
               <li className="flex items-center justify-between gap-3">
                 <span>{t("dashboard.todoVideos", { count: newVideos })}</span>
                 <Link to="/discover" className="font-medium text-accent-strong hover:underline">{t("dashboard.openDiscover")}</Link>
               </li>
             ) : null}
-            {data && data.pending_review === 0 && data.failed_publications === 0 && newVideos === 0 ? (
+            {data && data.pending_review === 0 && data.failed_publications === 0 && newVideos === 0 && !paused && !storageTodo ? (
               <li className="text-text-secondary">{t("dashboard.todoNone")}</li>
             ) : null}
           </ul>

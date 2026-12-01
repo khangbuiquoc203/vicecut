@@ -67,7 +67,11 @@
     "runningDetails": "All jobs",
     "todoVideos_one": "{{count}} new GTA VI video to look at",
     "todoVideos_other": "{{count}} new GTA VI videos to look at",
-    "openDiscover": "Open Discover"
+    "openDiscover": "Open Discover",
+    "todoPaused": "Posting is paused: approved clips are waiting",
+    "todoStorageFull": "Storage is full: new scans wait",
+    "todoStorageNearly": "Storage is almost full ({{percent}})",
+    "openStorage": "Open Storage"
   },
   "clips": {
     "title": "Clips",
@@ -139,6 +143,23 @@
     "queued": "Scan started.",
     "already": "This video is already being scanned."
   },
+  "storage": {
+    "title": "Data folder",
+    "usedOf": "{{used}} of {{limit}} used",
+    "usedNoLimit": "{{used}} used (no limit)",
+    "parts": {
+      "clips": "Clips",
+      "footage": "Footage for hook rewrites",
+      "recordings": "Live recordings",
+      "other": "Database and other"
+    },
+    "full": "The limit is reached and nothing more can be deleted: new scans wait. Raise the limit, or reject or publish clips so their files can go.",
+    "freeable": "Finished clips and leftovers: {{size}} could be freed.",
+    "clean": "Clean up now",
+    "cleaned_zero": "Nothing to delete: every file left is still needed.",
+    "cleaned_one": "Deleted the files of {{count}} finished clip or leftover ({{size}}).",
+    "cleaned_other": "Deleted the files of {{count}} finished clips and leftovers ({{size}})."
+  },
   "queue": {
     "title": "Publishing",
     "subtitle": "Upcoming and past posts. Approved clips are posted while Studio runs, engine or not. In dry-run mode files are written locally and nothing is posted.",
@@ -154,6 +175,11 @@
     "actions": {
       "retry": "Retry",
       "release": "Post it"
+    },
+    "pause": {
+      "pause": "Pause posting",
+      "resume": "Resume posting",
+      "notice": "Posting is paused. Approved clips wait here and go out in order when you resume."
     },
     "status": {
       "held": "On hold",
@@ -339,6 +365,7 @@
       "discovery": "Live discovery",
       "live": "Live recording",
       "notifications": "Notifications",
+      "storage": "Storage",
       "system": "System",
       "moments": "Finding moments",
       "videos": "GTA VI videos"
@@ -351,6 +378,7 @@
       "discovery": "Finding Vietnamese streamers and YouTubers playing GTA 6.",
       "live": "Recording limits for live streams.",
       "notifications": "Messages about clips and failed posts.",
+      "storage": "How much disk the data folder may use, and how long finished clips keep their files.",
       "system": "Values that stay in config.toml.",
       "moments": "How past videos are searched for moments, and how regions become clips.",
       "videos": "Which finished live streams and uploads are suggested, and whether ViceCut scans them on its own."
@@ -589,6 +617,10 @@
         }
       },
       "publishing": {
+        "paused": {
+          "label": "Pause posting",
+          "help": "Nothing is posted while this is on; approved clips wait in the Publishing queue and go out in order once you resume. Also on the Publishing page."
+        },
         "mode": {
           "label": "Publishing mode",
           "help": "Dry run writes files only and is the safe default. Browser posts through your own logged-in TikTok and may breach TikTok's terms. Official uses TikTok's API. Both posting modes are experimental and not verified by the maintainers."
@@ -664,6 +696,16 @@
         "latency_s": {
           "label": "Extra delay",
           "help": "Add this when chat runs ahead of the video."
+        }
+      },
+      "storage": {
+        "max_gb": {
+          "label": "Storage limit",
+          "help": "The most the data folder may use. Over it, the oldest finished clips (published or rejected) lose their files first; clips waiting for review or posting are never touched. If that is not enough, new scans wait. 0 = no limit."
+        },
+        "keep_days": {
+          "label": "Keep finished clips",
+          "help": "Days a published or rejected clip keeps its video and footage. Footage a cut-short scan left behind goes after a day. 0 = keep them until the limit needs the space."
         }
       },
       "notifications": {
