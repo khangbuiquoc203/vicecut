@@ -29,3 +29,7 @@ export const CLIP_TABS = {
 } as const satisfies Record<string, readonly string[]>;
 
 export type ClipTab = keyof typeof CLIP_TABS;
+
+export function isClipTab(value: unknown): value is ClipTab {
+  return typeof value === "string" && value in CLIP_TABS;
+}

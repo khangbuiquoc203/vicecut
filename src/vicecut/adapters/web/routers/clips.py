@@ -19,6 +19,7 @@ from vicecut.adapters.web.schemas import (
     PublicationStatusOut,
     ScanIn,
 )
+from vicecut.adapters.web.settings_schemas import CaptionPreviewOut
 from vicecut.application.job_requests import ScanRequest
 from vicecut.application.queries import ClipFilter
 from vicecut.application.use_cases.clips import ClipCopyEdit
@@ -77,6 +78,11 @@ def approve_clip(clip_id: str, deps: Deps) -> ClipStatusOut:
 @router.post("/clips/{clip_id}:reject", tags=["clips"])
 def reject_clip(clip_id: str, deps: Deps) -> ClipStatusOut:
     return ClipStatusOut(id=clip_id, status=deps.review.reject(clip_id).value)
+
+
+@router.get("/clips/{clip_id}/post-preview", tags=["clips"])
+def clip_post_preview(clip_id: str, deps: Deps) -> CaptionPreviewOut:
+    return CaptionPreviewOut(caption=deps.review.post_preview(clip_id))
 
 
 @router.post("/clips/{clip_id}:reopen", tags=["clips"])

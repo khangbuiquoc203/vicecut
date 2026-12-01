@@ -52,4 +52,19 @@ describe("ClipCopyCard", () => {
     rerender(wrap(<ClipCopyCard clip={{ ...CLIP, status: "published" }} />));
     expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument();
   });
+
+  it("shows the whole post as it will go out and refreshes it after an edit", async () => {
+    const get = vi.spyOn(api, "GET").mockResolvedValue({
+      data: { caption: "Caption cũ\n#gaming #gta6 #fyp\n🎥 Nguồn: Độ Test" },
+      response: new Response(),
+    });
+    vi.spyOn(api, "PATCH").mockResolvedValue({ data: { ...CLIP, caption: "Mới" }, response: new Response() });
+    render(wrap(<ClipCopyCard clip={CLIP} />));
+    expect(await screen.findByText("Will be posted as")).toBeInTheDocument();
+    expect(screen.getByText(/#gaming #gta6 #fyp/)).toBeInTheDocument();
+    expect(get).toHaveBeenCalledWith("/api/v1/clips/{clip_id}/post-preview", { params: { path: { clip_id: "m1" } } });
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(get).toHaveBeenCalledTimes(2));
+  });
 });

@@ -231,3 +231,12 @@ def test_scanning_the_same_link_twice_makes_one_job(api: TestClient) -> None:
     else:  # the demo scan finished between the two requests (step_s=0): a new scan is right
         assert again["existing"] is False
     wait_for_job(api, again["job_id"])
+
+
+def test_the_post_preview_matches_the_queued_post(api: TestClient) -> None:
+    api.patch("/api/v1/clips/demo-clip-3", json={"caption": "CAPTION", "hashtags": ["mytag"]})
+    preview = api.get("/api/v1/clips/demo-clip-3/post-preview").json()["caption"]
+    api.post("/api/v1/clips/demo-clip-3:approve")
+    post = next(p for p in api.get("/api/v1/publications").json() if p["clip_id"] == "demo-clip-3")
+    assert preview == post["caption"] and preview.startswith("CAPTION\n#mytag")
+    assert api.get("/api/v1/clips/nope/post-preview").status_code == 404

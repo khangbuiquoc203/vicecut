@@ -85,16 +85,21 @@ class PublishService:
             moment_id=clip.moment_id,
             account=self._pick_account(),
             clip_path=clip.path,
-            caption=build_caption(clip.verdict, clip.stream, self._settings().caption),
+            caption=self.caption_for(clip),
             status=status,
             created_at=self._clock.now(),
         )
         self._store.add_publication(publication)
         return publication
 
+    def caption_for(self, clip: ApprovedClip) -> str:
+        """Exactly what a post of this clip says now: its copy in the caption template, with the
+        base hashtags added (shown before approving, so the reviewer sees the real post)."""
+        return build_caption(clip.verdict, clip.stream, self._settings().caption)
+
     def recaption(self, clip: ApprovedClip) -> None:
         """The user edited the clip's copy: rebuild the caption of its posts not yet published."""
-        caption = build_caption(clip.verdict, clip.stream, self._settings().caption)
+        caption = self.caption_for(clip)
         for status in (PublicationStatus.QUEUED, PublicationStatus.HELD):
             for publication in self._store.publications_with_status(status):
                 if publication.moment_id == clip.moment_id:

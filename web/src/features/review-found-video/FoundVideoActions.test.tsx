@@ -63,6 +63,13 @@ describe("FoundVideoActions", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("tells the page which job scans the video", async () => {
+    const scanned: string[] = [];
+    wrap(<FoundVideoActions video={video("v1")} onScanned={(v, jobId) => scanned.push(`${v.video_id}:${jobId}`)} />);
+    fireEvent.click(screen.getByRole("button", { name: "Scan" }));
+    await waitFor(() => expect(scanned).toEqual(["v1:j1"]));
+  });
+
   it("shows the server's reason when it fails", async () => {
     wrap(<FoundVideoActions video={video("gone")} />);
     fireEvent.click(screen.getByRole("button", { name: "Scan" }));

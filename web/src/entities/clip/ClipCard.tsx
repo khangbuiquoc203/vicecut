@@ -6,15 +6,18 @@ import { useTranslation } from "@/shared/i18n";
 
 import type { Clip } from "./api";
 import { ClipStatusBadge } from "./ClipStatusBadge";
+import type { ClipTab } from "./status";
 
-/** A clip in the library grid: a 9:16 still, hook, channel, score, status. */
-export function ClipCard({ clip }: { clip: Clip }) {
+/** A clip in the library grid: a 9:16 still, hook, channel, score, status. ``tab`` is the
+ * library tab it was opened from, so the clip page can go back to it and on to the next clip. */
+export function ClipCard({ clip, tab }: { clip: Clip; tab?: ClipTab }) {
   const { t } = useTranslation();
   const meta = [clip.channel_name, clip.created_at ? formatDateTime(clip.created_at) : ""].filter(Boolean).join(" · ");
   return (
     <Link
       to="/clips/$clipId"
       params={{ clipId: clip.id }}
+      search={tab ? { tab } : {}}
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-fast hover:border-border-strong"
     >
       <div className="relative flex aspect-[9/16] items-end overflow-hidden bg-surface-muted p-3">

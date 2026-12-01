@@ -100,3 +100,13 @@ def test_a_rejection_can_be_undone(world: World) -> None:
     assert world.service.approve("m1") is ClipStatus.SCHEDULED
     with pytest.raises(ClipTransitionError):
         world.service.reopen("m1")  # only a rejected clip goes back to review
+
+
+def test_the_preview_is_exactly_the_caption_the_post_gets(world: World) -> None:
+    world.store.add(ClipStatus.RENDERED)
+    world.service.edit_copy("m1", ClipCopyEdit("Caption của tôi", ("mytag",)))
+    preview = world.service.post_preview("m1")
+    world.service.approve("m1")
+    post = next(iter(world.posts.publications.values()))
+    assert preview == post.caption
+    assert "Caption của tôi" in preview and "#mytag" in preview

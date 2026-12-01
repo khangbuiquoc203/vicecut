@@ -17,10 +17,14 @@ import { AppShell } from "@/widgets/app-shell";
 const rootRoute = createRootRoute({ component: AppShell, notFoundComponent: NotFoundPage });
 
 const dashboardRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: DashboardPage });
-const clipsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/clips", component: ClipsPage });
+/** ``?tab=`` keeps the clip library tab in the URL (Back and the clip page return to it). */
+const tabSearch = (search: Record<string, unknown>): { tab?: string } =>
+  typeof search.tab === "string" ? { tab: search.tab } : {};
+const clipsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/clips", validateSearch: tabSearch, component: ClipsPage });
 const clipDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/clips/$clipId",
+  validateSearch: tabSearch,
   component: function ClipDetailRoute() {
     const { clipId } = clipDetailRoute.useParams();
     return <ClipDetailPage clipId={clipId} />;

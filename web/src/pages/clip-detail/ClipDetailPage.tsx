@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { Link, useSearch } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 
-import { ClipStatusBadge, useClip } from "@/entities/clip";
+import { CLIP_TABS, ClipStatusBadge, clipTab, nextClipId, sourceUrl, useClip, useClips } from "@/entities/clip";
 import { ClipCopyCard } from "@/features/edit-clip-copy";
 import { ReviewActions } from "@/features/review-clip";
 import { formatDateTime, formatDuration } from "@/shared/lib";
@@ -12,6 +12,10 @@ import { Button, Card, InlineAlert, ProgressBar, Skeleton } from "@/shared/ui";
 export function ClipDetailPage({ clipId }: { clipId: string }) {
   const { t } = useTranslation();
   const clip = useClip(clipId);
+  const tab = clipTab(useSearch({ strict: false }));
+  const inTab = useClips(CLIP_TABS[tab]).data?.pages.flatMap((page) => page.items.map((item) => item.id)) ?? [];
+  const next = nextClipId(inTab, clipId);
+  const search = tab === "pending" ? {} : { tab };
 
   if (clip.isError) {
     return (
@@ -23,9 +27,16 @@ export function ClipDetailPage({ clipId }: { clipId: string }) {
   const data = clip.data;
   return (
     <div className="flex flex-col gap-6">
-      <Link to="/clips" className="inline-flex items-center gap-2 text-meta font-medium text-text-secondary hover:text-text">
-        <ArrowLeft aria-hidden size={16} /> {t("clip.backToList")}
-      </Link>
+      <nav className="flex items-center justify-between gap-4 text-meta font-medium">
+        <Link to="/clips" search={search} className="inline-flex items-center gap-2 text-text-secondary hover:text-text">
+          <ArrowLeft aria-hidden size={16} /> {t("clip.backTo", { tab: t(`clips.tabs.${tab}`) })}
+        </Link>
+        {next ? (
+          <Link to="/clips/$clipId" params={{ clipId: next }} search={search} className="inline-flex items-center gap-2 text-accent-strong hover:underline">
+            {t("clip.next")} <ArrowRight aria-hidden size={16} />
+          </Link>
+        ) : null}
+      </nav>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,360px)_1fr]">
         <div className="mx-auto w-full max-w-[360px]">
           {data?.media_url ? (
@@ -77,6 +88,7 @@ export function ClipDetailPage({ clipId }: { clipId: string }) {
                   <span className="font-medium">{t("clip.reason")}: </span>
                   {data.reason || "—"}
                 </p>
+                <SourceLink videoId={data.video_id} startS={data.window_start_s} />
               </Card>
               <ClipCopyCard clip={data} />
             </>
@@ -86,5 +98,17 @@ export function ClipDetailPage({ clipId }: { clipId: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Where the clip was cut from, to check its context before deciding. */
+function SourceLink({ videoId, startS }: { videoId: string; startS: number | null }) {
+  const { t } = useTranslation();
+  const url = sourceUrl(videoId, startS);
+  if (!url) return null;
+  return (
+    <a href={url} target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-meta font-medium text-accent-strong hover:underline">
+      {t("clip.source", { at: formatDuration(startS ?? 0) })} <ExternalLink aria-hidden size={12} />
+    </a>
   );
 }

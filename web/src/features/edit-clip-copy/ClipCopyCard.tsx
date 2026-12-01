@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import type { ClipDetail } from "@/entities/clip";
+import { useClipPostPreview, type ClipDetail } from "@/entities/clip";
 import { useTranslation } from "@/shared/i18n";
 import { isPlainShortcut } from "@/shared/lib";
 import { Button, Card, InlineAlert } from "@/shared/ui";
@@ -56,9 +56,23 @@ export function ClipCopyCard({ clip }: { clip: ClipDetail }) {
               ))}
             </dd>
           </div>
+          <PostPreview clipId={clip.id} />
           {saved ? <InlineAlert tone="success">{t("clip.copySaved")}</InlineAlert> : null}
         </dl>
       )}
     </Card>
+  );
+}
+
+/** The whole post as it will go out: caption template and base hashtags included. */
+function PostPreview({ clipId }: { clipId: string }) {
+  const { t } = useTranslation();
+  const preview = useClipPostPreview(clipId);
+  if (!preview.data) return null;
+  return (
+    <div>
+      <dt className="text-meta font-medium text-text-tertiary">{t("clip.postPreview")}</dt>
+      <dd className="mt-1 whitespace-pre-wrap rounded-md bg-surface-muted p-3 text-meta text-text-secondary">{preview.data.caption}</dd>
+    </div>
   );
 }

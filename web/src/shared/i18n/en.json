@@ -97,6 +97,10 @@
   },
   "clip": {
     "backToList": "All clips",
+    "backTo": "Back to {{tab}}",
+    "next": "Next clip",
+    "source": "Watch the source on YouTube (from {{at}})",
+    "postPreview": "Will be posted as",
     "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
     "aiScore": "AI score",
     "chatScore": "Chat {{score}}",
@@ -1014,6 +1018,7 @@
       "search": "Search now",
       "searching": "Searching…",
       "searchStarted": "Search started.",
+      "scanning": "Scanning “{{title}}”. It left this list; its clips appear in Clips when the scan ends.",
       "searchAlready": "A search is already running.",
       "empty": "No new GTA VI videos. Search now, or wait for the next automatic search.",
       "scan": "Scan",

@@ -61,6 +61,12 @@ class ClipReviewService:
         clip = self._deps.store.reviewable(moment_id)
         return self._save(moment_id, _apply(clip.status, (ClipCommand.REOPEN,)))
 
+    def post_preview(self, moment_id: str) -> str:
+        """The caption a post of this clip would carry now (template and base hashtags)."""
+        return self._deps.publisher.caption_for(
+            _approved_clip(self._deps.store.reviewable(moment_id))
+        )
+
     def edit_copy(self, moment_id: str, edit: ClipCopyEdit) -> None:
         """Allowed until the clip is published; posts still waiting get the new caption."""
         clip = self._deps.store.reviewable(moment_id)

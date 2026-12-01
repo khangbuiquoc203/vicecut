@@ -647,6 +647,48 @@
         }
       }
     },
+    "/api/v1/clips/{clip_id}/post-preview": {
+      "get": {
+        "tags": [
+          "clips"
+        ],
+        "summary": "Clip Post Preview",
+        "operationId": "clip_post_preview_api_v1_clips__clip_id__post_preview_get",
+        "parameters": [
+          {
+            "name": "clip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaptionPreviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/clips/{clip_id}:reopen": {
       "post": {
         "tags": [
