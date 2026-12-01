@@ -9,6 +9,7 @@ IMAGE="${1:?usage: docker_smoke.sh IMAGE}"
 NAME="vicecut-smoke-$$"
 PORT="${SMOKE_PORT:-18080}"
 WORK="$(mktemp -d)"
+chmod 777 "$WORK"  # the container runs as uid 10001, not as the user who made the folder
 PASSWORD="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 20)"
 
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$WORK"; }
