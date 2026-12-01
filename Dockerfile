@@ -9,7 +9,7 @@ COPY web ./
 RUN npm run build
 
 # --- 2. Runtime: Python + ffmpeg + Chromium, with the web UI inside the package ---------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
