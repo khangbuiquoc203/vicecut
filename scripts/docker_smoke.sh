@@ -12,7 +12,12 @@ WORK="$(mktemp -d)"
 chmod 777 "$WORK"  # the container runs as uid 10001, not as the user who made the folder
 PASSWORD="$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 20)"
 
-cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$WORK"; }
+cleanup() {
+  docker rm -f "$NAME" >/dev/null 2>&1 || true
+  # The files belong to the container user (uid 10001): remove them from inside, then the folder.
+  docker run --rm -v "$WORK:/workspace" --entrypoint sh "$IMAGE" -c 'rm -rf /workspace/* /workspace/.[!.]*'     >/dev/null 2>&1 || true
+  rm -rf "$WORK" 2>/dev/null || true
+}
 trap cleanup EXIT
 
 docker run --rm -v "$WORK:/workspace" "$IMAGE" init >/dev/null
