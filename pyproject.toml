@@ -23,8 +23,8 @@ dependencies = [
   "yt-dlp-ejs>=0.8",        # YouTube JS challenge solver (also needs deno on PATH)
   "chat-downloader>=0.2.8",
   "faster-whisper>=1.0.3",
-  "av>=15,<16",             # faster-whisper 1.2.x passes metadata_errors=, removed in PyAV 16+
-  "opencv-python-headless>=4.9,<5",  # FaceDetectorYN runs the bundled YuNet model; 5.x untested
+  "av>=15,<20",             # faster-whisper 1.2.x passes metadata_errors=, removed in PyAV 16+
+  "opencv-python-headless>=4.9,<6",  # FaceDetectorYN runs the bundled YuNet model; 5.x untested
   "numpy>=1.26",
   "pyvi>=0.1.1",            # Vietnamese word segmentation for subtitle lines (vi_words.py)
   "playwright>=1.45",
