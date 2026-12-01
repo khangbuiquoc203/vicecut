@@ -1586,6 +1586,12 @@ export interface components {
              * @description From a followed streamer's channel
              */
             from_followed: boolean;
+            /**
+             * Status
+             * @description new | dismissed | sign_in_required | scanned
+             * @default new
+             */
+            status: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -4057,7 +4063,7 @@ export interface operations {
     list_found_videos_api_v1_videos_found_get: {
         parameters: {
             query?: {
-                status?: "new" | "dismissed";
+                status?: "new" | "dismissed" | "sign_in_required";
             };
             header?: never;
             path?: never;

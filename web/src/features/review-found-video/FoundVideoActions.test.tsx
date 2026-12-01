@@ -43,6 +43,7 @@ function video(id: string): FoundVideo {
     was_live: true,
     views_per_hour: 500,
     from_followed: false,
+    status: "new",
   };
 }
 

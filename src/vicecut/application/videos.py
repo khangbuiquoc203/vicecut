@@ -161,9 +161,9 @@ class FoundVideoService:
     def dismiss(self, video_id: str) -> None:
         self._store.save(self._store.get(video_id).dismissed())
 
-    def dismissed_videos(self) -> Sequence[FoundVideo]:
-        """What the user hid, so a dismiss made by mistake can be undone."""
-        return self._store.list(FoundStatus.DISMISSED)
+    def set_aside(self, status: FoundStatus) -> Sequence[FoundVideo]:
+        """Dismissed by the user, or behind a YouTube sign-in: listed so they can be restored."""
+        return self._store.list(status)
 
     def restore(self, video_id: str) -> None:
         self._store.save(self._store.get(video_id).restored())

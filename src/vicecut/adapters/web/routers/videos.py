@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Response
 from vicecut.adapters.web.deps import WebDeps, web_deps
 from vicecut.adapters.web.schemas import JobAccepted
 from vicecut.adapters.web.video_dtos import FoundVideoOut, ScanFoundIn, found_video_out
+from vicecut.domain.found_videos import FoundStatus
 
 router = APIRouter(tags=["videos"])
 Deps = Annotated[WebDeps, Depends(web_deps)]
@@ -16,10 +17,13 @@ Deps = Annotated[WebDeps, Depends(web_deps)]
 
 @router.get("/videos/found")
 def list_found_videos(
-    deps: Deps, status: Literal["new", "dismissed"] = "new"
+    deps: Deps, status: Literal["new", "dismissed", "sign_in_required"] = "new"
 ) -> list[FoundVideoOut]:
     now = deps.clock.now()
-    videos = deps.videos.new_videos() if status == "new" else deps.videos.dismissed_videos()
+    wanted = FoundStatus(status)
+    videos = (
+        deps.videos.new_videos() if wanted is FoundStatus.NEW else deps.videos.set_aside(wanted)
+    )
     return [found_video_out(video, now) for video in videos]
 
 

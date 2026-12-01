@@ -10,9 +10,11 @@ from typing import Any
 import pytest
 
 from tests.fakes import FakeClock
+from tests.unit.test_found_videos_app import VN, MemoryStore
 from vicecut.application.use_cases.job_handlers import RehookClipJob, ScanVodJob
 from vicecut.application.use_cases.jobs import CancelToken, JobCancelledError
-from vicecut.domain.errors import DomainError, ExternalServiceError
+from vicecut.domain.errors import DomainError, ExternalServiceError, LoginRequiredError
+from vicecut.domain.found_videos import FoundStatus, FoundVideo
 from vicecut.domain.hooks import HookCandidate, HookDecision, HookKind
 from vicecut.domain.scanned_videos import ScannedVideo
 
@@ -29,9 +31,12 @@ class _ScanResult:
 class FakeScanner:
     calls: list[tuple[str, int | None]] = field(default_factory=list)
     fails: bool = False
+    sign_in: bool = False
 
     def scan(self, url: str, max_clips: int | None) -> _ScanResult:
         self.calls.append((url, max_clips))
+        if self.sign_in:
+            raise LoginRequiredError("YouTube asks for a signed-in session for this video")
         if self.fails:
             raise ExternalServiceError("HTTP 403")
         return _ScanResult(candidates=9, produced=(object(), object()))
@@ -48,8 +53,10 @@ class MemoryScanLog:
         self.scans[scan.video_id] = scan
 
 
-def scan_job(scanner: FakeScanner, log: MemoryScanLog | None = None) -> ScanVodJob:
-    return ScanVodJob(scanner, log or MemoryScanLog(), FakeClock(AT))  # type: ignore[arg-type]
+def scan_job(
+    scanner: FakeScanner, log: MemoryScanLog | None = None, found: MemoryStore | None = None
+) -> ScanVodJob:
+    return ScanVodJob(scanner, log or MemoryScanLog(), found or MemoryStore(), FakeClock(AT))  # type: ignore[arg-type]
 
 
 @dataclass
@@ -147,3 +154,23 @@ def test_rehook_needs_a_clip_and_returns_the_new_hook() -> None:
     assert rehook.calls == ["m1"]
     with pytest.raises(DomainError):
         job.run({}, progress([]), CancelToken())
+
+
+def test_a_sign_in_wall_sets_the_video_aside_so_it_is_not_scanned_again() -> None:
+    found = MemoryStore()
+    video = FoundVideo("abcdefghijk", "GTA 6", VN, 3600, 10, AT, True, AT).scanned(AT)
+    found.save(video)
+    job, log = scan_job(FakeScanner(sign_in=True), found=found), MemoryScanLog()
+    with pytest.raises(LoginRequiredError):
+        job.run({"url": "https://youtu.be/abcdefghijk"}, lambda p, s: None, CancelToken())
+    assert found.get("abcdefghijk").status is FoundStatus.SIGN_IN_REQUIRED
+    assert found.unfinished(datetime(2100, 1, 1, tzinfo=UTC)) == []  # never retried on its own
+    assert log.scans == {}  # not recorded as scanned either
+    assert found.get("abcdefghijk").restored().status is FoundStatus.NEW  # the user may retry
+
+
+def test_a_sign_in_wall_on_a_link_discover_never_found_just_fails() -> None:
+    with pytest.raises(LoginRequiredError):
+        scan_job(FakeScanner(sign_in=True)).run(
+            {"url": "https://youtu.be/zzzzzzzzzzz"}, lambda p, s: None, CancelToken()
+        )

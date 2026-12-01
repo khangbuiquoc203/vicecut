@@ -1062,7 +1062,8 @@
       "show_other": "Show {{count}} hidden items",
       "fold": "Fold",
       "restore": "Restore",
-      "channel": "{{handle}} · channel put aside"
+      "channel": "{{handle}} · channel put aside",
+      "signIn": "{{channel}} · YouTube asks for a sign-in: not scanned again on its own. Restore it after adding your cookies in Settings > Live."
     },
     "videos": {
       "title": "GTA VI videos",

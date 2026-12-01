@@ -17,6 +17,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Retry a failed post and release a held one from the Publishing page; undo a rejection; "Next clip"
   and "Will be posted as" on the clip page; a link to the source moment on YouTube; a Hidden list on
   Discover to restore dismissed videos and channels put aside; older jobs on the Jobs page.
+- **Videos behind a YouTube sign-in are set aside.** When a scan fails because YouTube asks for a
+  signed-in session (age restriction, bot check), the video is no longer scanned again on its own (the
+  autopilot and the retry of unfinished scans skip it). It is listed under Discover > Hidden, where it
+  can be restored once your own cookies are added in Settings > Live.
 
 ### Fixed
 

@@ -21,6 +21,7 @@ class FoundVideoOut(BaseModel):
     was_live: bool = Field(description="A finished live stream (it has a chat replay)")
     views_per_hour: float
     from_followed: bool = Field(description="From a followed streamer's channel")
+    status: str = Field(default="new", description="new | dismissed | sign_in_required | scanned")
 
 
 class ScanFoundIn(BaseModel):
@@ -42,4 +43,5 @@ def found_video_out(video: FoundVideo, now: datetime) -> FoundVideoOut:
         was_live=video.was_live,
         views_per_hour=round(video.views_per_hour(now), 1),
         from_followed=video.from_followed,
+        status=video.status.value,
     )

@@ -19,7 +19,11 @@ const CHANNEL = {
   auto_discovered: true, added_at: "2026-11-21T12:00:00+00:00", note: "", clips_7d: 0, avg_score: null,
 };
 const server = setupServer(
-  http.get(/\/api\/v1\/videos\/found$/, () => HttpResponse.json(state.dismissed ? [VIDEO] : [])),
+  http.get(/\/api\/v1\/videos\/found$/, ({ request }) => {
+    const status = new URL(request.url).searchParams.get("status");
+    if (status === "sign_in_required") return HttpResponse.json([{ ...VIDEO, video_id: "v2", title: "GTA 6 18+", status }]);
+    return HttpResponse.json(state.dismissed ? [{ ...VIDEO, status: "dismissed" }] : []);
+  }),
   http.get(/\/api\/v1\/channels$/, () => HttpResponse.json([CHANNEL])),
   http.post(/\/api\/v1\/videos\/found\/v1:restore$/, () => {
     state.calls.push("restore v1");
@@ -42,8 +46,11 @@ describe("HiddenSection", () => {
         <HiddenSection />
       </QueryClientProvider>,
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Show 2 hidden items" }));
-    fireEvent.click(screen.getByRole("button", { name: "Restore" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Show 3 hidden items" }));
+    expect(screen.getByText(/YouTube asks for a sign-in: not scanned again on its own/)).toBeInTheDocument();
+    const restoreDismissed = screen.getAllByRole("button", { name: "Restore" }).at(-1); // sign-in videos come first
+    if (!restoreDismissed) throw new Error("no Restore button");
+    fireEvent.click(restoreDismissed);
     fireEvent.click(screen.getByRole("button", { name: "Follow" }));
     await waitFor(() => expect(state.calls.sort()).toEqual(["follow c1", "restore v1"]));
     await waitFor(() => expect(screen.queryByText("GTA 6 tập 1")).not.toBeInTheDocument());

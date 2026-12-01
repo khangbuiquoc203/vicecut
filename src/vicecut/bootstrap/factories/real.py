@@ -226,5 +226,7 @@ class RealStudioAdapters:
 
     def job_handlers(self) -> tuple[JobHandler, ...]:
         container = self._container
-        scan = ScanVodJob(container.vod_scanner(None), SqliteScanLog(self.database), self.clock)
+        scan = ScanVodJob(
+            container.vod_scanner(None), SqliteScanLog(self.database), self.found_videos, self.clock
+        )
         return (scan, RehookClipJob(container.pipeline))

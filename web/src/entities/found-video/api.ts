@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api, call, type Schemas } from "@/shared/api";
 
 export type FoundVideo = Schemas["FoundVideoOut"];
-export type FoundVideoList = "new" | "dismissed";
+export type FoundVideoList = "new" | "dismissed" | "sign_in_required";
 
 export const foundVideoKeys = {
   all: ["found-videos"] as const,

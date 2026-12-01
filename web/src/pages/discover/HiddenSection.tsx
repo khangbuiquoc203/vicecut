@@ -12,7 +12,9 @@ import { Button } from "@/shared/ui";
 export function HiddenSection() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const videos = useFoundVideos("dismissed").data ?? [];
+  const dismissed = useFoundVideos("dismissed").data ?? [];
+  const signIn = useFoundVideos("sign_in_required").data ?? []; // never scanned again on its own
+  const videos = [...signIn, ...dismissed];
   const channels = useChannels(IGNORED_STATUSES).data ?? [];
   const count = videos.length + channels.length;
   if (count === 0) return null;
@@ -32,7 +34,9 @@ export function HiddenSection() {
             <li key={video.video_id} className="flex items-center justify-between gap-3 px-4 py-3">
               <span className="min-w-0">
                 <span className="block truncate font-medium">{video.title}</span>
-                <span className="text-meta text-text-tertiary">{video.channel_name}</span>
+                <span className="text-meta text-text-tertiary">
+                  {video.status === "sign_in_required" ? t("discover.hidden.signIn", { channel: video.channel_name }) : video.channel_name}
+                </span>
               </span>
               <RestoreVideoButton videoId={video.video_id} />
             </li>

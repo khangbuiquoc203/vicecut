@@ -2620,7 +2620,8 @@
             "schema": {
               "enum": [
                 "new",
-                "dismissed"
+                "dismissed",
+                "sign_in_required"
               ],
               "type": "string",
               "default": "new",
@@ -3774,6 +3775,12 @@
             "type": "boolean",
             "title": "From Followed",
             "description": "From a followed streamer's channel"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "new | dismissed | sign_in_required | scanned",
+            "default": "new"
           }
         },
         "type": "object",
