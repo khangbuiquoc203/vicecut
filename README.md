@@ -44,7 +44,7 @@ A web UI lets you review clips, manage channels and tune everything while it run
 ### Docker (3 commands)
 
 ```bash
-git clone <repo-url> vicecut && cd vicecut
+git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 cp .env.example .env            # then open .env and set VICECUT_PASSWORD to something long
 docker compose up -d            # Studio is at http://127.0.0.1:8080
 ```
@@ -70,7 +70,7 @@ YouTube), Node.js 20+ only to build the UI, and, recommended, [Ollama](https://o
 Vietnamese diacritics.
 
 ```bash
-git clone <repo-url> vicecut && cd vicecut
+git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e .
 cd web && npm ci && npm run build && cd ..               # build the web UI once

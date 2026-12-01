@@ -33,7 +33,7 @@ Requirements: Python 3.12+, ffmpeg 6+ (with libass and libx264), [deno](https://
 YouTube), and, recommended, [Ollama](https://ollama.com) and a font with Vietnamese diacritics.
 
 ```bash
-git clone <repo> vicecut && cd vicecut
+git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e .
 cd web && npm ci && npm run build && cd ..               # build the web UI once (Node.js 20+)

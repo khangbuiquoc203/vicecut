@@ -17,7 +17,7 @@ AI tự host cho thị trường Việt Nam: **chỉ tìm khoảnh khắc GTA 6 
 Yêu cầu: Python ≥ 3.12, ffmpeg, (khuyên dùng) Ollama, font có dấu tiếng Việt (Noto Sans).
 
 ```bash
-git clone <repo> vicecut && cd vicecut
+git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 playwright install chromium          # chỉ cần cho chế độ đăng bằng trình duyệt
@@ -148,7 +148,7 @@ vicecut rehook --all-pending     # mọi clip chưa đăng
 ## Docker (self-host 24/7)
 
 ```bash
-git clone <repo-url> vicecut && cd vicecut
+git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 cp .env.example .env            # mở .env và đặt VICECUT_PASSWORD (mật khẩu dài)
 docker compose up -d            # Studio: http://127.0.0.1:8080
 ```

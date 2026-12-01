@@ -41,6 +41,12 @@ gpu = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12>=9,<10"]
 #   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 quality = ["torch>=2.4", "torchaudio>=2.4", "demucs>=4.0.1"]
 
+[project.urls]
+Homepage = "https://github.com/khangbuiquoc203/vicecut"
+Documentation = "https://github.com/khangbuiquoc203/vicecut/tree/main/docs"
+Issues = "https://github.com/khangbuiquoc203/vicecut/issues"
+Changelog = "https://github.com/khangbuiquoc203/vicecut/blob/main/CHANGELOG.md"
+
 [project.scripts]
 vicecut = "vicecut.bootstrap.cli:main"
 
