@@ -1,0 +1,32 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    # Uncomment for NVIDIA GPUs:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  vicecut:
+    build: .
+    env_file: .env
+    environment:
+      # `init` writes this into config.toml so the judge talks to the ollama service below.
+      VICECUT_LLM_BASE_URL: http://ollama:11434/v1
+    # Studio is reachable from this machine only. To open it to your network, change the left side
+    # to "8080:8080" and make sure VICECUT_PASSWORD is set in .env (the server refuses without it).
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./workspace:/workspace     # config.toml + data/ (db, clips, recordings, browser profiles)
+    depends_on:
+      - ollama
+    restart: unless-stopped
+    # The engine itself starts from the web UI (top bar > Start engine).
+    command: ["serve", "--host", "0.0.0.0", "--port", "8080"]
+
+volumes:
+  ollama: {}

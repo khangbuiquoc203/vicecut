@@ -1,0 +1,19 @@
+name: Feature request
+description: A change that would make ViceCut more useful for Vietnamese GTA 6 clips.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard to do with ViceCut today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the app do, and what should it leave unchanged? Captcha or fingerprint evasion will not be accepted.
+    validations:
+      required: true

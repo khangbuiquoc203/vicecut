@@ -1,0 +1,124 @@
+name: release
+
+# Pushing a tag such as v0.1.0 builds the wheel and sdist (with the web UI inside), publishes them to
+# PyPI through trusted publishing, pushes a multi-architecture image to GHCR and creates the GitHub
+# Release from CHANGELOG.md. Nothing here runs until a `v*` tag is pushed.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # The tag, pyproject.toml, web/package.json and CHANGELOG.md must agree before anything is published.
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: version
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, tomllib
+          py = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          web = json.load(open("web/package.json"))["version"]
+          assert py == web, f"pyproject.toml ({py}) and web/package.json ({web}) differ"
+          print(f"version={py}")
+          PY
+      - name: The tag matches the version
+        run: test "v${{ steps.version.outputs.version }}" = "${GITHUB_REF_NAME}"
+      - name: The changelog has notes for it
+        run: python scripts/changelog_notes.py "${{ steps.version.outputs.version }}" > /dev/null
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install build
+      - run: python scripts/build_release.py
+      - run: python -m build --sdist --outdir dist
+      - name: The wheel ships the web UI
+        run: python -c "import glob, zipfile; assert 'vicecut/_spa/index.html' in zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi # configure the trusted publisher for this environment on pypi.org
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  docker:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  github-release:
+    needs: [verify, pypi, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/changelog_notes.py "${{ needs.verify.outputs.version }}" > release-notes.md
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/* --title "ViceCut ${GITHUB_REF_NAME}" --notes-file release-notes.md

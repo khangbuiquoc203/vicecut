@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work as described.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what ViceCut did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Most UI bugs can be shown with `vicecut serve --demo`. Say whether you used demo mode or a real stream.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ViceCut version
+      placeholder: "0.1.0 or a commit"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Python 3.12, Docker or venv, GPU or CPU"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: From the terminal that runs ViceCut. Remove tokens, cookies, passwords, and account names first.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed secrets and personal data from the report.
+          required: true
