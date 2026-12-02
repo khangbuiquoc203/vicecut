@@ -88,7 +88,6 @@
     "backToList": "Danh sách clip",
     "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
     "aiScore": "Điểm AI",
-    "chatScore": "Chat {{score}}",
     "reason": "Lý do",
     "hook": "Hook",
     "caption": "Caption",

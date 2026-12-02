@@ -20,7 +20,11 @@ const dashboardRoute = createRoute({ getParentRoute: () => rootRoute, path: "/",
 /** ``?tab=`` keeps the clip library tab in the URL (Back and the clip page return to it). */
 const tabSearch = (search: Record<string, unknown>): { tab?: string } =>
   typeof search.tab === "string" ? { tab: search.tab } : {};
-const clipsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/clips", validateSearch: tabSearch, component: ClipsPage });
+const clipsSearch = (search: Record<string, unknown>): { tab?: string; view?: "table" } => {
+  const tab = tabSearch(search);
+  return search.view === "table" ? { ...tab, view: "table" } : tab;
+};
+const clipsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/clips", validateSearch: clipsSearch, component: ClipsPage });
 const clipDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/clips/$clipId",

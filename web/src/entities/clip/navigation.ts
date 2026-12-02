@@ -19,3 +19,10 @@ export function sourceUrl(videoId: string, startS: number | null): string | null
   const at = startS && startS > 0 ? `&t=${Math.floor(startS)}s` : "";
   return `https://www.youtube.com/watch?v=${videoId}${at}`;
 }
+
+export type ClipView = "grid" | "table";
+
+/** How the library shows clips, from the URL (``?view=table``); stills in a grid by default. */
+export function clipView(search: { view?: unknown }): ClipView {
+  return search.view === "table" ? "table" : "grid";
+}

@@ -29,3 +29,7 @@ export { IconButton } from "./IconButton";
 export { Kbd } from "./Kbd";
 export { Menu } from "./Menu";
 export type { MenuItem } from "./Menu";
+export { DataTable } from "./DataTable";
+export type { Column, Row } from "./DataTable";
+export { DetailList } from "./DetailList";
+export type { Detail } from "./DetailList";

@@ -22,6 +22,10 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     { keys: ["A"], label: t("shortcuts.approve") },
     { keys: ["R"], label: t("shortcuts.reject") },
     { keys: ["E"], label: t("shortcuts.edit") },
+    { keys: ["J"], label: t("shortcuts.back") },
+    { keys: ["K"], label: t("shortcuts.playPause") },
+    { keys: ["L"], label: t("shortcuts.forward") },
+    { keys: ["N"], label: t("shortcuts.next") },
   ];
   return (
     <Dialog open={open} onOpenChange={onOpenChange} title={t("shortcuts.title")} description={t("shortcuts.description")}>

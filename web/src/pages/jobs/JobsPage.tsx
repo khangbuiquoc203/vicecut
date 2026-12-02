@@ -50,7 +50,12 @@ export function JobsPage() {
       {rows.length > 0 ? (
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_32rem]">
           <JobList rows={rows} selectedId={selected?.id ?? null} onPick={setPicked} />
-          {selected ? <JobPanel key={selected.id} job={selected} /> : null}
+          {selected ? (
+            // Kept in view on wide screens while a long list scrolls beside it.
+            <div className="xl:sticky xl:top-6">
+              <JobPanel key={selected.id} job={selected} />
+            </div>
+          ) : null}
         </div>
       ) : null}
       {all.length >= limit && limit < JOBS_MAX ? (

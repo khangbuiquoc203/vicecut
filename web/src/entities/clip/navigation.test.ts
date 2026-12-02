@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clipTab, nextClipId, sourceUrl } from "./navigation";
+import { clipTab, clipView, nextClipId, sourceUrl } from "./navigation";
 
 describe("clipTab", () => {
   it("reads a known tab and falls back to the review tab", () => {
@@ -30,5 +30,13 @@ describe("sourceUrl", () => {
 
   it("has no link for a video that is not on YouTube", () => {
     expect(sourceUrl("demo0", 12)).toBeNull();
+  });
+});
+
+describe("clipView", () => {
+  it("is the grid unless the URL asks for the table", () => {
+    expect(clipView({})).toBe("grid");
+    expect(clipView({ view: "table" })).toBe("table");
+    expect(clipView({ view: "cards" })).toBe("grid");
   });
 });

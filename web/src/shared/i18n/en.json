@@ -52,7 +52,11 @@
     "onClip": "On a clip",
     "approve": "Approve the clip",
     "reject": "Reject the clip",
-    "edit": "Edit the caption"
+    "edit": "Edit the caption",
+    "back": "Back 5 seconds",
+    "playPause": "Play or pause",
+    "forward": "Forward 5 seconds",
+    "next": "Next clip"
   },
   "engine": {
     "label": "Engine",
@@ -121,6 +125,19 @@
     },
     "empty": "No clips here yet. Scan a GTA VI video to get your first clip.",
     "loadMore": "Load more",
+    "view": {
+      "label": "View",
+      "grid": "Stills",
+      "table": "Table"
+    },
+    "columns": {
+      "hook": "Hook",
+      "channel": "Channel",
+      "score": "AI score",
+      "length": "Length",
+      "created": "Made",
+      "status": "Status"
+    },
     "score": "AI score {{score}}/10",
     "noVideo": "No video file",
     "status": {
@@ -144,7 +161,8 @@
     "postPreview": "Will be posted as",
     "meta": "{{channel}} · {{date}} · {{duration}} · {{layout}}",
     "aiScore": "AI score",
-    "chatScore": "Chat {{score}}",
+    "chat": "Chat score",
+    "from": "Source",
     "reason": "Reason",
     "hook": "Hook",
     "caption": "Caption",

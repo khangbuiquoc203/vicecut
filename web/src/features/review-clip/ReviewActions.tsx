@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 import { useTranslation } from "@/shared/i18n";
 import { isPlainShortcut } from "@/shared/lib";
-import { Button, InlineAlert } from "@/shared/ui";
+import { Button, InlineAlert, Kbd } from "@/shared/ui";
 
 import { useReviewClip } from "./useReviewClip";
 
@@ -41,9 +41,11 @@ export function ReviewActions({ clipId, status }: { clipId: string; status: stri
           </Button>
           <Button variant="danger" disabled={!reviewable || decide.isPending} onClick={() => decide.mutate("reject")} aria-keyshortcuts="r">
             {t("clip.reject")}
+            {reviewable ? <KeyHint letter="R" /> : null}
           </Button>
           <Button variant="primary" disabled={!reviewable} loading={decide.isPending} onClick={() => decide.mutate("approve")} aria-keyshortcuts="a">
             {t("clip.approve")}
+            {reviewable ? <KeyHint letter="A" /> : null}
           </Button>
         </div>
       )}
@@ -57,5 +59,14 @@ export function ReviewActions({ clipId, status }: { clipId: string; status: stri
       {rehook.isSuccess ? <InlineAlert tone="info">{t("clip.rehookQueued")}</InlineAlert> : null}
       {error ? <InlineAlert>{error.message}</InlineAlert> : null}
     </div>
+  );
+}
+
+/** The key that does the same, shown on wide screens; the button's name stays its words. */
+function KeyHint({ letter }: { letter: string }) {
+  return (
+    <span aria-hidden className="max-md:hidden">
+      <Kbd>{letter}</Kbd>
+    </span>
   );
 }

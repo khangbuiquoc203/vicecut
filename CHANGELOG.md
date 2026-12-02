@@ -40,6 +40,10 @@ versions follow [Semantic Versioning](https://semver.org/).
   that jumps to any page and scans a pasted YouTube link straight away; `?` lists every shortcut and
   `g` then a letter changes page. A theme menu picks dark (the default), light or the system's
   setting, and each page names itself in the browser tab.
+- **Faster review.** The clip page keeps the video in view while you read and edit; J, K and L move
+  through it, N opens the next clip, and the Approve and Reject buttons show their keys. The AI's
+  reasons sit in one list (reason, chat score, source). The clip library switches between stills
+  and a table (hook, channel, score, length, date), kept in the URL.
 
 ### Security
 
