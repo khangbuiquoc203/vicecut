@@ -44,9 +44,8 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "subtitle_one": "Engine {{state}} · {{count}} clip awaiting review",
-    "subtitle_other": "Engine {{state}} · {{count}} clips awaiting review",
     "stats": {
+      "label": "Totals",
       "moments": "Moments (24h)",
       "clips": "Rendered clips",
       "pending": "Awaiting review",
@@ -63,6 +62,7 @@
     "review": "Review clips",
     "openQueue": "Open publishing queue",
     "recent": "Latest clips",
+    "allClips": "All clips",
     "running": "Running now",
     "runningDetails": "All jobs",
     "todoVideos_one": "{{count}} new GTA VI video to look at",
@@ -162,7 +162,7 @@
   },
   "queue": {
     "title": "Publishing",
-    "subtitle": "Upcoming and past posts. Approved clips are posted while Studio runs, engine or not. In dry-run mode files are written locally and nothing is posted.",
+    "subtitle": "Approved clips go out in order while Studio runs. In dry-run mode nothing is posted; the files stay on this computer.",
     "empty": "The queue is empty. Approve a clip to add it here.",
     "columns": {
       "clip": "Clip",

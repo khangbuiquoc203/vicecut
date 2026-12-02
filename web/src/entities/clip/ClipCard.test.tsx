@@ -6,15 +6,16 @@ import "@/shared/i18n";
 
 import type { Clip } from "./api";
 import { ClipCard } from "./ClipCard";
+import type { ClipTab } from "./status";
 
 const CLIP: Clip = {
   id: "m1", hook: "Pha cứu thua =)))", channel_name: "Anh Ba Gaming", status: "pending_review", viral_score: 7,
   duration_s: 34, layout: "blur", created_at: null, media_url: "/m.mp4", thumbnail_url: "/api/v1/clips/m1/versions/1/thumbnail",
 };
 
-async function show(clip: Clip) {
+async function show(clip: Clip, tab?: ClipTab) {
   const rootRoute = createRootRoute();
-  const route = createRoute({ getParentRoute: () => rootRoute, path: "/", component: () => <ClipCard clip={clip} /> });
+  const route = createRoute({ getParentRoute: () => rootRoute, path: "/", component: () => <ClipCard clip={clip} tab={tab} /> });
   const detail = createRoute({ getParentRoute: () => rootRoute, path: "/clips/$clipId", component: () => <p>detail</p> });
   const router = createRouter({ routeTree: rootRoute.addChildren([route, detail]), history: createMemoryHistory({ initialEntries: ["/"] }) });
   const { container } = render(<RouterProvider router={router} />);
@@ -32,6 +33,17 @@ describe("ClipCard", () => {
     expect(screen.getByText("0:34")).toBeInTheDocument();
     expect(screen.getByText("AI score 7/10")).toBeInTheDocument();
     expect(screen.getByText("Awaiting review")).toBeInTheDocument();
+  });
+
+  it("leaves the status out on a tab that only lists that status", async () => {
+    await show(CLIP, "pending");
+    expect(screen.queryByText("Awaiting review")).not.toBeInTheDocument();
+    expect(screen.getByText("AI score 7/10")).toBeInTheDocument();
+  });
+
+  it("keeps the status on a tab where statuses mix", async () => {
+    await show({ ...CLIP, status: "rejected_auto" }, "rejected");
+    expect(screen.getByText("Auto-rejected")).toBeInTheDocument();
   });
 
   it("drops a still that cannot be made", async () => {

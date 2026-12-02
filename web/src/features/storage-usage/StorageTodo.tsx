@@ -11,7 +11,7 @@ export function StorageTodo() {
   if (!storage || !storageNeedsAttention(storage)) return null;
   const share = storageShare(storage) ?? 1;
   return (
-    <li className="flex items-center justify-between gap-3">
+    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
       <span className={storage.over_limit ? "text-danger" : "text-warning"}>
         {storage.over_limit ? t("dashboard.todoStorageFull") : t("dashboard.todoStorageNearly", { percent: formatPercent(share) })}
       </span>

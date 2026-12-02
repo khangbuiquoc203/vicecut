@@ -11,8 +11,7 @@ const TONES: Record<Tone, string> = {
 
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-0.5 text-meta font-medium ${TONES[tone]}`}>
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+    <span className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-sm px-2 py-0.5 text-meta font-medium ${TONES[tone]}`}>
       {children}
     </span>
   );

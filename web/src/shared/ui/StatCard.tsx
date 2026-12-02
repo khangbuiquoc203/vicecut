@@ -11,11 +11,12 @@ const TONE: Record<NonNullable<StatCardProps["tone"]>, string> = {
   success: "text-success",
 };
 
+/** A number and what it counts. No box of its own: a row of them is grouped by its section. */
 export function StatCard({ label, value, tone = "default" }: StatCardProps) {
   return (
-    <div className="rounded-md border border-border bg-surface p-4">
-      <p className="text-meta font-medium text-text-tertiary">{label}</p>
-      <p className={`mt-2 font-serif text-stat tabular-nums ${TONE[tone]}`}>{value}</p>
+    <div className="flex flex-col gap-0.5">
+      <p className={`font-serif text-h2 tabular-nums ${TONE[tone]}`}>{value}</p>
+      <p className="text-meta text-text-tertiary">{label}</p>
     </div>
   );
 }

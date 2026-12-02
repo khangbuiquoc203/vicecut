@@ -22,6 +22,14 @@ versions follow [Semantic Versioning](https://semver.org/).
   autopilot and the retry of unfinished scans skip it). It is listed under Discover > Hidden, where it
   can be restored once your own cookies are added in Settings > Live.
 
+### Changed
+
+- **Calmer Studio screens.** The dashboard opens with what needs you, then running jobs and the latest
+  clips; the totals sit in one quiet row at the bottom instead of six boxes at the top. Status labels
+  lost their decorative dot, a clip card no longer repeats the status of the tab it is listed under,
+  and settings only label the fields whose change waits for something (a restart, the next live
+  session). The tag field shows a focus ring for keyboard users.
+
 ### Fixed
 
 - Approved clips were only posted while the engine (the live recorder) ran; Studio now posts on its

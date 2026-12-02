@@ -40,8 +40,8 @@
   },
   "dashboard": {
     "title": "Tổng quan",
-    "subtitle": "Engine {{state}} · {{count}} clip chờ duyệt",
     "stats": {
+      "label": "Tổng số",
       "moments": "Khoảnh khắc (24h)",
       "clips": "Clip đã render",
       "pending": "Chờ duyệt",
@@ -55,7 +55,8 @@
     "todoNone": "Không có việc gì cần làm. Engine sẽ tự tìm khoảnh khắc mới.",
     "review": "Duyệt clip",
     "openQueue": "Xem lịch đăng",
-    "recent": "Clip mới nhất"
+    "recent": "Clip mới nhất",
+    "allClips": "Tất cả clip"
   },
   "clips": {
     "title": "Clip",

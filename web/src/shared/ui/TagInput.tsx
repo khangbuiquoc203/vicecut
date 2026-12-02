@@ -27,7 +27,7 @@ export function TagInput({ id, value, onChange, placeholder, removeLabel, descri
     }
   };
   return (
-    <div className="flex min-h-10 flex-wrap items-center gap-2 rounded-sm border border-border-strong bg-surface px-2 py-1.5">
+    <div className="flex min-h-10 flex-wrap items-center gap-2 rounded-sm border border-border-strong bg-surface px-2 py-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-strong">
       {value.map((tag) => (
         <span key={tag} className="inline-flex items-center gap-1 rounded-sm bg-surface-muted px-2 py-0.5 text-meta">
           {tag}
@@ -36,6 +36,7 @@ export function TagInput({ id, value, onChange, placeholder, removeLabel, descri
           </button>
         </span>
       ))}
+      {/* unslop-anything-ignore placeholder-label: labelled by the caller through htmlFor={id} */}
       <input
         id={id}
         value={text}
@@ -44,7 +45,8 @@ export function TagInput({ id, value, onChange, placeholder, removeLabel, descri
         onChange={(event) => setText(event.target.value)}
         onKeyDown={onKeyDown}
         onBlur={add}
-        className="min-w-32 flex-1 bg-transparent px-1 text-body text-text outline-none placeholder:text-text-tertiary"
+        // unslop-anything-ignore focus-removed: the wrapper above draws the ring (focus-within)
+        className="min-w-32 flex-1 bg-transparent px-1 text-body text-text outline-none focus-visible:outline-none placeholder:text-text-tertiary"
       />
     </div>
   );
