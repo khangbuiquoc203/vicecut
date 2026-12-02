@@ -30,6 +30,11 @@ versions follow [Semantic Versioning](https://semver.org/).
   and settings only label the fields whose change waits for something (a restart, the next live
   session). The tag field shows a focus ring for keyboard users.
 
+### Security
+
+- i18next 27 (and react-i18next 18) for GHSA-6jcc-5g8w-32mx; the other web packages updated within
+  their major versions. `npm audit` reports no vulnerabilities.
+
 ### Fixed
 
 - Approved clips were only posted while the engine (the live recorder) ran; Studio now posts on its
