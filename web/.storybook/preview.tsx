@@ -2,21 +2,21 @@ import type { Decorator, Preview } from "@storybook/react-vite";
 
 import "../src/app/styles.css";
 import "../src/shared/i18n";
+import { ThemeRoot, type Appearance } from "../src/shared/ui";
 
-type Theme = "light" | "dark";
-
-function isTheme(value: unknown): value is Theme {
+function isAppearance(value: unknown): value is Appearance {
   return value === "light" || value === "dark";
 }
 
-/** The toolbar's Theme switch sets the same attribute the app's dark tokens listen to. */
+/** The toolbar's Theme switch goes through the same theme root as the app. */
 const withTheme: Decorator = (Story, context) => {
-  const theme: Theme = isTheme(context.globals.theme) ? context.globals.theme : "light";
-  document.documentElement.dataset.theme = theme;
+  const appearance: Appearance = isAppearance(context.globals.theme) ? context.globals.theme : "light";
   return (
-    <div className="bg-bg p-6 text-text">
-      <Story />
-    </div>
+    <ThemeRoot appearance={appearance}>
+      <div className="min-h-screen bg-bg p-6 text-text">
+        <Story />
+      </div>
+    </ThemeRoot>
   );
 };
 

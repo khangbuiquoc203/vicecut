@@ -30,6 +30,11 @@ versions follow [Semantic Versioning](https://semver.org/).
   and settings only label the fields whose change waits for something (a restart, the next live
   session). The tag field shows a focus ring for keyboard users.
 
+- **A new look on Radix Themes (ADR 0014), first step.** Studio takes its colours from the logo:
+  mauve night greys, the sunset orange as the accent, and the sunset gradient on progress bars. Text is
+  set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter. Dark mode is the main
+  theme and both themes meet WCAG AA. The components move to Radix in the next steps.
+
 ### Security
 
 - i18next 27 (and react-i18next 18) for GHSA-6jcc-5g8w-32mx; the other web packages updated within

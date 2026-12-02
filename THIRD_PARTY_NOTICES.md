@@ -71,73 +71,118 @@ production dependencies of the web bundle.
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | 2026.11.23 | Unlicense |
 | [yt-dlp-ejs](https://github.com/yt-dlp/ejs) | 0.8.0 | Unlicense AND MIT AND ISC |
 
-## Web UI production dependencies (63)
+## Web UI production dependencies (108)
 
 | Package | Version | Licence |
 |---|---|---|
-| [@babel/runtime](https://github.com/babel/babel) | 7.29.15 | MIT |
-| [@fontsource/inter](https://github.com/fontsource/font-files) | 5.3.0 | OFL-1.1 |
+| [@floating-ui/core](https://github.com/floating-ui/floating-ui) | 1.8.0 | MIT |
+| [@floating-ui/dom](https://github.com/floating-ui/floating-ui) | 1.8.0 | MIT |
+| [@floating-ui/react-dom](https://github.com/floating-ui/floating-ui) | 2.1.9 | MIT |
+| [@floating-ui/utils](https://github.com/floating-ui/floating-ui) | 0.2.12 | MIT |
+| [@fontsource/be-vietnam-pro](https://github.com/fontsource/font-files) | 5.3.0 | OFL-1.1 |
 | [@fontsource/jetbrains-mono](https://github.com/fontsource/font-files) | 5.3.0 | OFL-1.1 |
 | [@fontsource/source-serif-4](https://github.com/fontsource/font-files) | 5.3.1 | OFL-1.1 |
+| @radix-ui/colors | 3.0.0 | MIT |
+| [@radix-ui/number](https://github.com/radix-ui/primitives) | 1.1.3 | MIT |
 | [@radix-ui/primitive](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
+| [@radix-ui/react-accessible-icon](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
+| [@radix-ui/react-accordion](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
+| [@radix-ui/react-alert-dialog](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-arrow](https://github.com/radix-ui/primitives) | 1.1.17 | MIT |
+| [@radix-ui/react-aspect-ratio](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
+| [@radix-ui/react-avatar](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
+| [@radix-ui/react-checkbox](https://github.com/radix-ui/primitives) | 1.4.1 | MIT |
+| [@radix-ui/react-collapsible](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
 | [@radix-ui/react-collection](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
 | [@radix-ui/react-compose-refs](https://github.com/radix-ui/primitives) | 1.1.5 | MIT |
 | [@radix-ui/react-context](https://github.com/radix-ui/primitives) | 1.3.0 | MIT |
+| [@radix-ui/react-context-menu](https://github.com/radix-ui/primitives) | 2.4.1 | MIT |
 | [@radix-ui/react-dialog](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
 | [@radix-ui/react-direction](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
 | [@radix-ui/react-dismissable-layer](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-dropdown-menu](https://github.com/radix-ui/primitives) | 2.2.1 | MIT |
 | [@radix-ui/react-focus-guards](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
 | [@radix-ui/react-focus-scope](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
+| [@radix-ui/react-form](https://github.com/radix-ui/primitives) | 0.3.0 | MIT |
+| [@radix-ui/react-hover-card](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
 | [@radix-ui/react-id](https://github.com/radix-ui/primitives) | 1.1.4 | MIT |
+| [@radix-ui/react-label](https://github.com/radix-ui/primitives) | 2.1.17 | MIT |
+| [@radix-ui/react-menu](https://github.com/radix-ui/primitives) | 2.2.1 | MIT |
+| [@radix-ui/react-menubar](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-navigation-menu](https://github.com/radix-ui/primitives) | 1.4.1 | MIT |
+| [@radix-ui/react-one-time-password-field](https://github.com/radix-ui/primitives) | 0.2.1 | MIT |
+| [@radix-ui/react-password-toggle-field](https://github.com/radix-ui/primitives) | 0.2.1 | MIT |
+| [@radix-ui/react-popover](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
+| [@radix-ui/react-popper](https://github.com/radix-ui/primitives) | 1.4.0 | MIT |
 | [@radix-ui/react-portal](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
 | [@radix-ui/react-presence](https://github.com/radix-ui/primitives) | 1.1.11 | MIT |
 | [@radix-ui/react-primitive](https://github.com/radix-ui/primitives) | 2.2.0 | MIT |
+| [@radix-ui/react-progress](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-radio-group](https://github.com/radix-ui/primitives) | 1.5.1 | MIT |
 | [@radix-ui/react-roving-focus](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-scroll-area](https://github.com/radix-ui/primitives) | 1.4.0 | MIT |
+| [@radix-ui/react-select](https://github.com/radix-ui/primitives) | 2.4.1 | MIT |
+| [@radix-ui/react-separator](https://github.com/radix-ui/primitives) | 1.2.0 | MIT |
+| [@radix-ui/react-slider](https://github.com/radix-ui/primitives) | 1.6.1 | MIT |
 | [@radix-ui/react-slot](https://github.com/radix-ui/primitives) | 1.5.0 | MIT |
+| [@radix-ui/react-switch](https://github.com/radix-ui/primitives) | 1.4.1 | MIT |
 | [@radix-ui/react-tabs](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-toast](https://github.com/radix-ui/primitives) | 1.3.1 | MIT |
+| [@radix-ui/react-toggle](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-toggle-group](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-toolbar](https://github.com/radix-ui/primitives) | 1.2.1 | MIT |
+| [@radix-ui/react-tooltip](https://github.com/radix-ui/primitives) | 1.4.1 | MIT |
 | [@radix-ui/react-use-callback-ref](https://github.com/radix-ui/primitives) | 1.1.5 | MIT |
 | [@radix-ui/react-use-controllable-state](https://github.com/radix-ui/primitives) | 1.3.0 | MIT |
 | [@radix-ui/react-use-effect-event](https://github.com/radix-ui/primitives) | 0.0.5 | MIT |
+| [@radix-ui/react-use-escape-keydown](https://github.com/radix-ui/primitives) | 1.1.6 | MIT |
 | [@radix-ui/react-use-is-hydrated](https://github.com/radix-ui/primitives) | 0.1.3 | MIT |
 | [@radix-ui/react-use-layout-effect](https://github.com/radix-ui/primitives) | 1.1.4 | MIT |
+| [@radix-ui/react-use-previous](https://github.com/radix-ui/primitives) | 1.1.4 | MIT |
+| [@radix-ui/react-use-rect](https://github.com/radix-ui/primitives) | 1.1.4 | MIT |
+| [@radix-ui/react-use-size](https://github.com/radix-ui/primitives) | 1.1.5 | MIT |
+| [@radix-ui/react-visually-hidden](https://github.com/radix-ui/primitives) | 1.2.13 | MIT |
+| [@radix-ui/rect](https://github.com/radix-ui/primitives) | 1.1.3 | MIT |
+| [@radix-ui/themes](https://github.com/radix-ui/themes) | 3.3.0 | MIT |
 | [@tanstack/history](https://github.com/TanStack/router) | 1.162.5 | MIT |
-| [@tanstack/query-core](https://github.com/TanStack/query) | 5.108.2 | MIT |
-| [@tanstack/react-query](https://github.com/TanStack/query) | 5.108.2 | MIT |
+| [@tanstack/query-core](https://github.com/TanStack/query) | 5.108.4 | MIT |
+| [@tanstack/react-query](https://github.com/TanStack/query) | 5.108.4 | MIT |
 | [@tanstack/react-router](https://github.com/TanStack/router) | 1.170.46 | MIT |
-| [@tanstack/react-store](https://github.com/TanStack/store) | 0.11.2 | MIT |
+| [@tanstack/react-store](https://github.com/TanStack/store) | 0.11.4 | MIT |
 | [@tanstack/router-core](https://github.com/TanStack/router) | 1.171.39 | MIT |
-| [@tanstack/store](https://github.com/TanStack/store) | 0.11.2 | MIT |
+| [@tanstack/store](https://github.com/TanStack/store) | 0.11.3 | MIT |
 | [@types/prop-types](https://github.com/DefinitelyTyped/DefinitelyTyped) | 15.7.15 | MIT |
-| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.31 | MIT |
+| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.32 | MIT |
 | [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.7 | MIT |
 | [aria-hidden](https://github.com/theKashey/aria-hidden) | 1.2.6 | MIT |
+| [classnames](https://github.com/JedWatson/classnames) | 2.5.1 | MIT |
 | [cookie-es](https://github.com/unjs/cookie-es) | 3.1.1 | MIT |
 | [csstype](https://github.com/frenic/csstype) | 3.2.4 | MIT |
 | [detect-node-es](https://github.com/thekashey/detect-node) | 1.1.0 | MIT |
 | [get-nonce](https://github.com/theKashey/get-nonce) | 1.0.1 | MIT |
-| [html-parse-stringify](https://github.com/henrikjoreteg/html-parse-stringify) | 3.1.0 | MIT |
-| [i18next](https://github.com/i18next/i18next) | 23.16.8 | MIT |
-| [isbot](https://github.com/omrilotan/isbot) | 5.2.3 | Unlicense |
+| [html-parse-stringify](https://github.com/i18next/html-parse-stringify) | 4.0.1 | MIT |
+| [i18next](https://github.com/i18next/i18next) | 27.2.10 | MIT |
+| [isbot](https://github.com/omrilotan/isbot) | 5.2.5 | Unlicense |
 | [js-tokens](https://github.com/lydell/js-tokens) | 4.0.0 | MIT |
 | [loose-envify](https://github.com/zertosh/loose-envify) | 1.4.0 | MIT |
-| [lucide-react](https://github.com/lucide-icons/lucide) | 0.454.0 | ISC |
-| [openapi-fetch](https://github.com/openapi-ts/openapi-typescript) | 0.13.8 | MIT |
-| [openapi-typescript-helpers](https://github.com/openapi-ts/openapi-typescript) | 0.0.15 | MIT |
+| [lucide-react](https://github.com/lucide-icons/lucide) | 0.577.0 | ISC |
+| [openapi-fetch](https://github.com/openapi-ts/openapi-typescript) | 0.17.0 | MIT |
+| [openapi-typescript-helpers](https://github.com/openapi-ts/openapi-typescript) | 0.1.0 | MIT |
+| [radix-ui](https://github.com/radix-ui/primitives) | 1.8.1 | MIT |
 | [react](https://github.com/facebook/react) | 18.3.1 | MIT |
 | [react-dom](https://github.com/facebook/react) | 18.3.1 | MIT |
-| [react-i18next](https://github.com/i18next/react-i18next) | 15.7.4 | MIT |
+| [react-i18next](https://github.com/i18next/react-i18next) | 18.0.3 | MIT |
 | [react-remove-scroll](https://github.com/theKashey/react-remove-scroll) | 2.7.2 | MIT |
 | [react-remove-scroll-bar](https://github.com/theKashey/react-remove-scroll-bar) | 2.3.8 | MIT |
 | [react-style-singleton](https://github.com/theKashey/react-style-singleton) | 2.2.3 | MIT |
 | [scheduler](https://github.com/facebook/react) | 0.23.2 | MIT |
-| [seroval](https://github.com/lxsmnsyc/seroval) | 1.8.2 | MIT |
-| [seroval-plugins](https://github.com/lxsmnsyc/seroval) | 1.8.0 | MIT |
+| [seroval](https://github.com/lxsmnsyc/seroval) | 1.8.3 | MIT |
+| [seroval-plugins](https://github.com/lxsmnsyc/seroval) | 1.8.1 | MIT |
 | [tslib](https://github.com/Microsoft/tslib) | 2.9.1 | 0BSD |
-| [typescript](https://github.com/microsoft/TypeScript) | 5.6.3 | Apache-2.0 |
+| [typescript](https://github.com/microsoft/TypeScript) | 5.9.3 | Apache-2.0 |
 | [use-callback-ref](https://github.com/theKashey/use-callback-ref) | 1.3.3 | MIT |
 | [use-sidecar](https://github.com/theKashey/use-sidecar) | 1.1.3 | MIT |
 | [use-sync-external-store](https://github.com/react/react) | 1.7.0 | MIT |
-| [void-elements](https://github.com/pugjs/void-elements) | 3.1.0 | MIT |
 
 ## ffmpeg and bundled native libraries
 
@@ -163,9 +208,9 @@ production dependencies of the web bundle.
 
 ## Fonts (SIL Open Font License 1.1)
 
-`assets/fonts/BeVietnamPro-*.ttf` (used to burn Vietnamese subtitles into clips) and the web UI's Inter, Source Serif 4 and JetBrains Mono (`@fontsource`) are licensed under the SIL OFL 1.1. Copyright notices of the web fonts:
+`assets/fonts/BeVietnamPro-*.ttf` (used to burn Vietnamese subtitles into clips) and the web UI's Be Vietnam Pro, Source Serif 4 and JetBrains Mono (`@fontsource`) are licensed under the SIL OFL 1.1. Copyright notices of the web fonts:
 
-- `@fontsource/inter`: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- `@fontsource/be-vietnam-pro`: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-ThinItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-ExtraLight.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-ExtraLightItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Light.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-LightItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Regular.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Italic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Medium.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-MediumItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-SemiBold.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-SemiBoldItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Bold.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-BoldItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-ExtraBold.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-ExtraBoldItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-Black.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro) BeVietnamPro-BlackItalic.ttf: Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)
 - `@fontsource/jetbrains-mono`: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 - `@fontsource/source-serif-4`: "Font Software" refers to the set of files released by the Copyright
 

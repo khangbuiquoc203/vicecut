@@ -1,14 +1,27 @@
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
+/* Order matters (ADR 0014): Tailwind's reset first, then Radix Themes, so a Radix class is not
+ * undone by the reset's `[type="button"]` rule of the same weight; then ViceCut's tokens, which
+ * override Radix scales; then Tailwind's components and utilities for layout. Only the colour
+ * scales ViceCut uses are loaded, and neither Radix's layout.css nor utilities.css: layout and
+ * spacing are Tailwind's job (`className`, not Radix's `m`, `p` or `gap` props). */
+@import "tailwindcss/base";
+@import "@radix-ui/themes/tokens/base.css";
+@import "@radix-ui/themes/tokens/colors/mauve.css";
+@import "@radix-ui/themes/tokens/colors/orange.css";
+@import "@radix-ui/themes/tokens/colors/green.css";
+@import "@radix-ui/themes/tokens/colors/amber.css";
+@import "@radix-ui/themes/tokens/colors/red.css";
+@import "@radix-ui/themes/tokens/colors/blue.css";
+@import "@radix-ui/themes/tokens/colors/gray.css";
+@import "@radix-ui/themes/components.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/source-serif-4/400.css";
 @import "@fontsource/source-serif-4/500.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "../shared/ui/tokens.css";
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
 
 @layer base {
   body {
