@@ -21,3 +21,5 @@ export type { SelectOption } from "./Select";
 export { Slider } from "./Slider";
 export { Switch } from "./Switch";
 export { TagInput } from "./TagInput";
+export { ThemeRoot } from "./ThemeRoot";
+export type { Appearance } from "./ThemeRoot";

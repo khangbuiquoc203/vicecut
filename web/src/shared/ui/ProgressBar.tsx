@@ -9,7 +9,7 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
       aria-valuenow={percent}
       className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
     >
-      <div className="h-full rounded-full bg-accent transition-[width] duration-popover" style={{ width: `${percent}%` }} />
+      <div className="h-full rounded-full transition-[width] duration-popover" style={{ width: `${percent}%`, backgroundImage: "var(--sunset)" }} />
     </div>
   );
 }

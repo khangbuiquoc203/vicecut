@@ -205,7 +205,7 @@ def render(py: list[Package], npm: list[Package]) -> str:
                 FFMPEG.strip(),
                 "## Fonts (SIL Open Font License 1.1)\n\n"
                 "`assets/fonts/BeVietnamPro-*.ttf` (used to burn Vietnamese subtitles into clips) and the web UI's "
-                "Inter, Source Serif 4 and JetBrains Mono (`@fontsource`) are licensed under the SIL OFL 1.1. "
+                "Be Vietnam Pro, Source Serif 4 and JetBrains Mono (`@fontsource`) are licensed under the SIL OFL 1.1. "
                 f"Copyright notices of the web fonts:\n\n{fonts}\n\n"
                 f"Full licence text (as shipped with Be Vietnam Pro):\n\n```text\n{ofl}\n```",
             ]

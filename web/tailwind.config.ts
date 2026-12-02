@@ -30,7 +30,7 @@ export default {
     },
     fontFamily: {
       serif: ['"Source Serif 4"', "Georgia", "serif"],
-      sans: ['"Inter"', "system-ui", "sans-serif"],
+      sans: ['"Be Vietnam Pro"', "system-ui", "sans-serif"],
       mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
     },
     fontSize: {
