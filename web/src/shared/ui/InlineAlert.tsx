@@ -1,19 +1,18 @@
+import { Callout } from "@radix-ui/themes";
 import type { ReactNode } from "react";
 
-export function InlineAlert({
-  tone = "danger",
-  children,
-  action,
-}: {
-  tone?: "danger" | "warning" | "info" | "success";
-  children: ReactNode;
-  action?: ReactNode;
-}) {
-  const color = { danger: "text-danger", warning: "text-warning", info: "text-info", success: "text-success" }[tone];
+type AlertTone = "danger" | "warning" | "info" | "success";
+
+const COLORS = { danger: "red", warning: "amber", info: "blue", success: "green" } as const satisfies Record<AlertTone, string>;
+
+/** A message in the page with its next step beside it (retry, open, undo). */
+export function InlineAlert({ tone = "danger", children, action }: { tone?: AlertTone; children: ReactNode; action?: ReactNode }) {
   return (
-    <div role={tone === "danger" ? "alert" : "status"} className="flex items-start justify-between gap-4 rounded-md border border-border-strong bg-surface p-4">
-      <p className={`text-body ${color}`}>{children}</p>
-      {action}
-    </div>
+    <Callout.Root color={COLORS[tone]} role={tone === "danger" ? "alert" : "status"}>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <Callout.Text>{children}</Callout.Text>
+        {action}
+      </div>
+    </Callout.Root>
   );
 }

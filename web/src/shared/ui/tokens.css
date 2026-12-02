@@ -22,12 +22,16 @@
   /* Radix's red 9 (#e5484d) under white text is 3.9:1: the destructive button gets a deeper red. */
   --red-9: #c4282d;
   --red-10: #ad2328;
-  /* Soft badges and callouts write step a11 on step a3; Radix's green and amber fall short of
+  /* Soft badges and callouts write step a11 on step a3; Radix's green, amber, blue and red fall short of
    * 4.5:1 there in light mode, so they take the same deeper shades as --success and --warning. */
   --green-11: #1a7049;
   --green-a11: #1a7049;
   --amber-11: #8a5300;
   --amber-a11: #8a5300;
+  --blue-11: #0b63b0;
+  --blue-a11: #0b63b0;
+  --red-11: #b8242b;
+  --red-a11: #b8242b;
 
   --bg: var(--mauve-1);
   --surface: #ffffff;

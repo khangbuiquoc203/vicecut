@@ -33,7 +33,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 - **A new look on Radix Themes (ADR 0014), first step.** Studio takes its colours from the logo:
   mauve night greys, the sunset orange as the accent, and the sunset gradient on progress bars. Text is
   set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter. Dark mode is the main
-  theme and both themes meet WCAG AA. The components move to Radix in the next steps.
+  theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs, tabs, selects,
+  switches and text fields are now Radix components.
 
 ### Security
 

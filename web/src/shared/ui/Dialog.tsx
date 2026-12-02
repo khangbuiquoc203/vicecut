@@ -1,4 +1,4 @@
-import * as RadixDialog from "@radix-ui/react-dialog";
+import { Dialog as RadixDialog } from "@radix-ui/themes";
 import type { ReactNode } from "react";
 
 export interface DialogProps {
@@ -12,16 +12,16 @@ export interface DialogProps {
 export function Dialog({ open, onOpenChange, title, description, children }: DialogProps) {
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
-      <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 bg-text opacity-30" />
-        <RadixDialog.Content className="fixed left-1/2 top-1/2 w-[min(92vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-surface p-6 shadow-float">
-          <RadixDialog.Title className="font-serif text-h2 font-medium">{title}</RadixDialog.Title>
-          {description ? (
-            <RadixDialog.Description className="mt-2 text-body text-text-secondary">{description}</RadixDialog.Description>
-          ) : null}
-          <div className="mt-6">{children}</div>
-        </RadixDialog.Content>
-      </RadixDialog.Portal>
+      {/* Without a description Radix wants aria-describedby set to undefined on purpose. */}
+      <RadixDialog.Content maxWidth="520px" {...(description ? {} : { "aria-describedby": undefined })}>
+        <RadixDialog.Title>{title}</RadixDialog.Title>
+        {description ? (
+          <RadixDialog.Description size="2" color="gray">
+            {description}
+          </RadixDialog.Description>
+        ) : null}
+        <div className="mt-5">{children}</div>
+      </RadixDialog.Content>
     </RadixDialog.Root>
   );
 }

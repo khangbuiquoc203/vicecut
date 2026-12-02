@@ -42,9 +42,9 @@ describe("FieldControl", () => {
     expect(value()).toBe("true");
     unmount();
     const choice = render(<Controlled field={spec("render.layout", "enum", { choices: ["auto", "center_crop"] })} initial="auto" />);
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "center_crop" } });
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "render.layout" }), { key: "Enter" });
+    fireEvent.click(screen.getByRole("option", { name: "Center crop" }));
     expect(value()).toBe('"center_crop"');
-    expect(screen.getByRole("option", { name: "Center crop" })).toBeInTheDocument();
     choice.unmount();
     render(<Controlled field={spec("ai.min_viral_score", "int", { slider: true, minimum: 0, maximum: 10, step: 1 })} initial={6} />);
     fireEvent.change(screen.getByRole("slider"), { target: { value: "8" } });

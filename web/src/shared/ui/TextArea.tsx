@@ -1,6 +1,7 @@
-import { useId, type TextareaHTMLAttributes } from "react";
+import { TextArea as RadixTextArea } from "@radix-ui/themes";
+import { useId, type ComponentProps } from "react";
 
-export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextAreaProps extends Omit<ComponentProps<typeof RadixTextArea>, "id"> {
   label: string;
   /** Shown under the field on the right, e.g. a character counter. */
   hint?: string;
@@ -13,11 +14,7 @@ export function TextArea({ label, hint, className = "", ...rest }: TextAreaProps
       <label htmlFor={id} className="text-meta font-medium text-text-secondary">
         {label}
       </label>
-      <textarea
-        id={id}
-        className={`min-h-28 rounded-sm border border-border-strong bg-surface px-3 py-2 text-body text-text placeholder:text-text-tertiary ${className}`}
-        {...rest}
-      />
+      <RadixTextArea id={id} className={`min-h-28 ${className}`.trim()} {...rest} />
       {hint ? <span className="self-end text-meta tabular-nums text-text-tertiary">{hint}</span> : null}
     </div>
   );

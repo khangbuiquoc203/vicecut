@@ -1,27 +1,32 @@
-import type { SelectHTMLAttributes } from "react";
+import { Select as RadixSelect } from "@radix-ui/themes";
 
 export interface SelectOption {
   value: string;
   label: string;
 }
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "onChange"> {
+export interface SelectProps {
   options: readonly SelectOption[];
+  value: string;
   onChange: (value: string) => void;
+  id?: string;
+  disabled?: boolean;
+  "aria-label"?: string;
+  "aria-describedby"?: string;
 }
 
-export function Select({ options, onChange, className = "", ...rest }: SelectProps) {
+/** A Radix select (a combobox button and a listbox). `id` lets a `<label htmlFor>` name it. */
+export function Select({ options, value, onChange, id, disabled, ...aria }: SelectProps) {
   return (
-    <select
-      onChange={(event) => onChange(event.target.value)}
-      className={`h-10 rounded-sm border border-border-strong bg-surface px-3 text-body text-text ${className}`}
-      {...rest}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+    <RadixSelect.Root value={value} onValueChange={onChange} disabled={disabled}>
+      <RadixSelect.Trigger id={id} {...aria} className="min-w-48" />
+      <RadixSelect.Content position="popper">
+        {options.map((option) => (
+          <RadixSelect.Item key={option.value} value={option.value}>
+            {option.label}
+          </RadixSelect.Item>
+        ))}
+      </RadixSelect.Content>
+    </RadixSelect.Root>
   );
 }

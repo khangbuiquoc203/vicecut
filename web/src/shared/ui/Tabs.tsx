@@ -1,4 +1,4 @@
-import * as RadixTabs from "@radix-ui/react-tabs";
+import { Tabs as RadixTabs } from "@radix-ui/themes";
 
 export interface TabItem {
   value: string;
@@ -19,13 +19,15 @@ export function Tabs({
 }) {
   return (
     <RadixTabs.Root value={value} onValueChange={onValueChange}>
-      <RadixTabs.List aria-label={label} className="flex gap-6 border-b border-border">
+      <RadixTabs.List aria-label={label}>
         {items.map((item) => (
           <RadixTabs.Trigger
             key={item.value}
             value={item.value}
             aria-controls={undefined} // the caller renders the panel outside this component
-            className="-mb-px border-b-2 border-transparent pb-2 text-body text-text-secondary transition-colors duration-fast hover:text-text data-[state=active]:border-accent data-[state=active]:font-medium data-[state=active]:text-text"
+            // Radix prints the label twice (one copy hidden by CSS, to keep the width when it
+            // turns bold); the explicit name keeps it single where CSS is not applied.
+            aria-label={item.label}
           >
             {item.label}
           </RadixTabs.Trigger>
