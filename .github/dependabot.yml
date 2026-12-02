@@ -1,24 +1,51 @@
 version: 2
+# One pull request per ecosystem a month, minor and patch updates only. A new major version
+# (React, Tailwind, TypeScript, a base image) is a planned upgrade done by hand, not a bot PR.
 updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       python-dependencies:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # faster-whisper 1.2.x passes metadata_errors=, which PyAV 16 removed (see pyproject.toml)
+      - dependency-name: av
+        versions: [">=16"]
+      # FaceDetectorYN with the bundled YuNet model is only tested on OpenCV 4
+      - dependency-name: opencv-python-headless
+        versions: [">=5"]
+
   - package-ecosystem: npm
     directory: /web
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       web-dependencies:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      # The image follows the supported Python (3.12) and Node LTS lines; moving to a new
+      # line is a decision, not a bot update.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
