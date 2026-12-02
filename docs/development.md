@@ -106,6 +106,12 @@ are. Do not call the real site from CI.
   repository's Settings > General) and the web icons in `web/public/`.
 - `python scripts/make_screenshots.py` regenerates every screenshot and both GIFs in `docs/images/` from
   `vicecut serve --demo` (build the web UI first). Never point it at real data.
+- `npm run test:visual` (in `web/`) compares eight main screens, in dark and light on a desktop and dark on
+  a phone, with the screenshots recorded in `web/e2e/visual.spec.ts-snapshots/`. It runs on its own demo
+  server and covers dates, views per hour and running jobs. Fonts render differently on each system, so the
+  recordings are per platform (Windows ones are committed); where none exist the tests are skipped. After an
+  intended change to a screen, record again with `npm run test:visual -- --update-snapshots`, look at the
+  new images, and commit them with the change.
 
 ## Commits and pull requests
 

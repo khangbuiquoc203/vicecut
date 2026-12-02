@@ -9,6 +9,7 @@ const APP = "http://127.0.0.1:4173";
 const AUTH = "http://127.0.0.1:4174";
 const SETUP = "http://127.0.0.1:4175";
 const STORIES = "http://127.0.0.1:6006";
+const VISUAL = "http://127.0.0.1:4176";
 
 function demoServer(url: string, port: number, extra = "") {
   return {
@@ -43,14 +44,17 @@ export default defineConfig({
     demoServer(APP, 4173),
     demoServer(AUTH, 4174),
     demoServer(SETUP, 4175, "--first-run"),
+    demoServer(VISUAL, 4176),
     ...storybookServer(),
   ],
   projects: [
     // The app tests pick the theme through the browser's colour scheme: Studio's own default is
     // dark, so they start with the "same as the system" choice stored (shell.spec checks the default).
-    { name: "app", testIgnore: /(auth|stories|setup)\.spec/, use: { baseURL: APP, storageState: "e2e/appearance.json" } },
+    { name: "app", testIgnore: /(auth|stories|setup|visual)\.spec/, use: { baseURL: APP, storageState: "e2e/appearance.json" } },
     { name: "auth", testMatch: /auth\.spec/, use: { baseURL: AUTH } },
     { name: "setup", testMatch: /setup\.spec/, use: { baseURL: SETUP } },
     { name: "stories", testMatch: /stories\.spec/, use: { baseURL: STORIES } },
+    // Screenshots compared with recorded ones, on a demo server no other test changes.
+    { name: "visual", testMatch: /visual\.spec/, use: { baseURL: VISUAL, storageState: "e2e/appearance.json" } },
   ],
 });

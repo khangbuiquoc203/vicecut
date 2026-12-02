@@ -83,6 +83,7 @@
   --accent-subtle: var(--orange-a3);
   --shadow-float: 0 8px 24px var(--black-a4);
   /* The logo's sunset: yellow, orange, Vice City pink. The signature; use it nowhere else. */
+  /* unslop-anything-ignore slop-gradient: the logo's own colours, the agreed signature (ADR 0014) */
   --sunset: linear-gradient(90deg, #f8c808, #f87838 55%, #f848a8);
 }
 

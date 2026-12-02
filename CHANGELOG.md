@@ -48,6 +48,9 @@ versions follow [Semantic Versioning](https://semver.org/).
   Scan and Follow as quiet buttons instead of an orange one on every card; Publishing uses the same
   table as the clip library. A page that breaks shows what went wrong with Reload and the way back,
   inside the app, and an unknown address shows the logo and the way home.
+- Dashboard to-dos are whole-row links. Screenshots of eight main screens are compared with recorded
+  ones (`npm run test:visual`), so a change that breaks a layout is caught; the README images show the
+  new look.
 
 ### Security
 

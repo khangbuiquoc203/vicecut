@@ -41,8 +41,9 @@ themed through CSS custom properties, which is how `tokens.css` already works.
 
 ## Consequences
 
-- The stylesheet grows from about 7 kB to about 50 kB gzipped, in exchange for every component and
-  state the plan needs. It is measured again when the migration ends.
+- Measured when the migration ended (gzipped, `vite build`): the stylesheet grew from 6.4 kB to
+  49.6 kB and the script from 170.6 kB to 214.9 kB, about 88 kB in all, for the full component set,
+  the command palette and the theme. Studio is served from the same machine, so this costs little.
 - A Radix `Select` is a combobox, not a native `<select>`, so end-to-end tests that pick options
   change when a screen moves to it; jsdom needs the pointer polyfills Radix expects.
 - The migration runs in phases (theme, shared components, app shell, main screens, the rest, visual

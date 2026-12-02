@@ -3,7 +3,21 @@
   "origins": [
     {
       "origin": "http://127.0.0.1:4173",
-      "localStorage": [{ "name": "vicecut.appearance", "value": "system" }]
+      "localStorage": [
+        {
+          "name": "vicecut.appearance",
+          "value": "system"
+        }
+      ]
+    },
+    {
+      "origin": "http://127.0.0.1:4176",
+      "localStorage": [
+        {
+          "name": "vicecut.appearance",
+          "value": "system"
+        }
+      ]
     }
   ]
 }

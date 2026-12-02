@@ -13,6 +13,7 @@
     "test": "vitest run",
     "gen:api": "openapi-typescript openapi.json -o src/shared/api/schema.d.ts",
     "test:e2e": "playwright test",
+    "test:visual": "playwright test --project=visual",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:stories": "playwright test --project=stories",

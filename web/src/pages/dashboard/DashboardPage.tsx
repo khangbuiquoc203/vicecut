@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { ClipCard, useClips } from "@/entities/clip";
@@ -92,23 +93,29 @@ function TodoList({ pending, failed, loaded }: { pending: number; failed: number
   return (
     <Card aria-labelledby="dashboard-todo">
       <h2 id="dashboard-todo" className="font-serif text-h2 font-medium">{t("dashboard.todo")}</h2>
-      <ul className="mt-3 flex flex-col divide-y divide-border text-body">
-        {pending > 0 ? <Todo text={t("dashboard.todoPending", { count: pending })} link={<Link to="/clips" className={LINK}>{t("dashboard.review")}</Link>} /> : null}
-        {failed > 0 ? <Todo text={t("dashboard.todoFailed", { count: failed })} link={<Link to="/queue" className={LINK}>{t("dashboard.openQueue")}</Link>} /> : null}
-        {paused ? <Todo text={t("dashboard.todoPaused")} link={<Link to="/queue" className={LINK}>{t("dashboard.openQueue")}</Link>} /> : null}
+      <ul className="mt-2 flex flex-col text-body">
+        {pending > 0 ? <Todo to="/clips" text={t("dashboard.todoPending", { count: pending })} action={t("dashboard.review")} /> : null}
+        {failed > 0 ? <Todo to="/queue" text={t("dashboard.todoFailed", { count: failed })} action={t("dashboard.openQueue")} /> : null}
+        {paused ? <Todo to="/queue" text={t("dashboard.todoPaused")} action={t("dashboard.openQueue")} /> : null}
         <StorageTodo />
-        {newVideos > 0 ? <Todo text={t("dashboard.todoVideos", { count: newVideos })} link={<Link to="/discover" className={LINK}>{t("dashboard.openDiscover")}</Link>} /> : null}
+        {newVideos > 0 ? <Todo to="/discover" text={t("dashboard.todoVideos", { count: newVideos })} action={t("dashboard.openDiscover")} /> : null}
         {nothing ? <li className="py-3 text-text-secondary">{t("dashboard.todoNone")}</li> : null}
       </ul>
     </Card>
   );
 }
 
-function Todo({ text, link }: { text: string; link: ReactNode }) {
+/** One thing waiting, the whole row a link to where it is done. */
+function Todo({ to, text, action }: { to: "/clips" | "/queue" | "/discover"; text: string; action: string }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
-      <span>{text}</span>
-      {link}
+    <li>
+      <Link to={to} className="group -mx-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-md px-3 py-3 hover:bg-surface-muted">
+        <span>{text}</span>
+        <span className="inline-flex items-center gap-1 font-medium text-accent-strong">
+          {action}
+          <ChevronRight aria-hidden size={16} className="transition-transform duration-fast group-hover:translate-x-0.5" />
+        </span>
+      </Link>
     </li>
   );
 }
