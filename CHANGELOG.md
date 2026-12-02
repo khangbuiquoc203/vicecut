@@ -35,6 +35,11 @@ versions follow [Semantic Versioning](https://semver.org/).
   set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter. Dark mode is the main
   theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs, tabs, selects,
   switches and text fields are now Radix components.
+- **A quicker app shell.** The sidebar groups the daily pages apart from the setup pages; on a phone
+  the bottom bar keeps four pages and puts the rest under More. Ctrl/Cmd+K opens a command palette
+  that jumps to any page and scans a pasted YouTube link straight away; `?` lists every shortcut and
+  `g` then a letter changes page. A theme menu picks dark (the default), light or the system's
+  setting, and each page names itself in the browser tab.
 
 ### Security
 

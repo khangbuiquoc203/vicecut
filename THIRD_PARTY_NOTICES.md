@@ -71,7 +71,7 @@ production dependencies of the web bundle.
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | 2026.11.23 | Unlicense |
 | [yt-dlp-ejs](https://github.com/yt-dlp/ejs) | 0.8.0 | Unlicense AND MIT AND ISC |
 
-## Web UI production dependencies (108)
+## Web UI production dependencies (109)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -156,6 +156,7 @@ production dependencies of the web bundle.
 | [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.7 | MIT |
 | [aria-hidden](https://github.com/theKashey/aria-hidden) | 1.2.6 | MIT |
 | [classnames](https://github.com/JedWatson/classnames) | 2.5.1 | MIT |
+| [cmdk](https://github.com/pacocoursey/cmdk) | 1.1.1 | MIT |
 | [cookie-es](https://github.com/unjs/cookie-es) | 3.1.1 | MIT |
 | [csstype](https://github.com/frenic/csstype) | 3.2.4 | MIT |
 | [detect-node-es](https://github.com/thekashey/detect-node) | 1.1.0 | MIT |

@@ -207,9 +207,9 @@ function Data() {
           <Progress value={41} aria-label="Scan progress" />
         </Card>
         <Card size="2" className="flex flex-col gap-2">
-          <Skeleton height="16px" width="60%" />
-          <Skeleton height="12px" width="90%" />
-          <Skeleton height="12px" width="75%" />
+          <Skeleton className="h-4 w-3/5" />
+          <Skeleton className="h-3 w-[90%]" />
+          <Skeleton className="h-3 w-3/4" />
         </Card>
       </div>
     </Section>

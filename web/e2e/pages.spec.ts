@@ -59,8 +59,8 @@ test("the phone layout keeps every page reachable from the bottom bar", async ({
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  await nav.getByRole("link", { name: "TikTok accounts" }).scrollIntoViewIfNeeded();
-  await nav.getByRole("link", { name: "TikTok accounts" }).click();
+  await nav.getByRole("button", { name: "More" }).click();
+  await page.getByRole("menuitem", { name: "TikTok accounts" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "TikTok accounts" })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

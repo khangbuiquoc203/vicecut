@@ -104,7 +104,7 @@ test("the dashboard and a corner card show what a running job is doing", async (
 
 test("the Live page shows chat speed and buffer size", async ({ page }) => {
   await page.goto("/live");
-  const first = page.getByRole("listitem").first();
+  const first = page.getByRole("main").getByRole("listitem").first();
   await expect(first.getByText("Chat / min")).toBeVisible();
   await expect(first.getByText("Buffer")).toBeVisible();
   await expect(first.getByText(/\d+\.\d MB/)).toBeVisible();

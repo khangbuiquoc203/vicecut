@@ -30,8 +30,8 @@ themed through CSS custom properties, which is how `tokens.css` already works.
   - Be Vietnam Pro for text (made for Vietnamese, replaces Inter), Source Serif 4 for headings;
   - one signature: the logo's sunset gradient (yellow, orange, pink), on progress only.
 - **Dark is the main theme** of a studio for watching video; light stays complete and both are checked
-  by the accessibility tests. Until the appearance switch arrives with the app shell, Studio follows
-  the system setting.
+  by the accessibility tests. Studio opens dark; the theme menu in the top bar switches to light or
+  to the system's setting, and the browser remembers the pick.
 - **Tailwind and Radix:** Tailwind does layout and spacing, Radix does components. CSS order is
   Tailwind's reset, Radix tokens and components, ViceCut tokens, Tailwind components and utilities.
   Only the colour scales in use are loaded, and neither Radix's `layout.css` nor `utilities.css`, so

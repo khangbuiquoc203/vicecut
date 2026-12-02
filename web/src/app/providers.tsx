@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { authKeys, useAuthSession } from "@/entities/auth";
 import { LoginPage } from "@/pages/login";
 import { setUnauthorizedHandler } from "@/shared/api";
-import { usePrefersDark } from "@/shared/lib";
+import { useAppearance } from "@/shared/lib";
 import { Skeleton, ThemeRoot } from "@/shared/ui";
 
 import { startRealtime } from "./realtime";
@@ -20,7 +20,7 @@ export function Providers() {
     setUnauthorizedHandler(() => void client.invalidateQueries({ queryKey: authKeys.session }));
     return () => setUnauthorizedHandler(null);
   }, [client]);
-  const appearance = usePrefersDark() ? "dark" : "light";
+  const appearance = useAppearance();
   return (
     <ThemeRoot appearance={appearance}>
       <QueryClientProvider client={client}>

@@ -13,8 +13,8 @@ export function Dialog({ open, onOpenChange, title, description, children }: Dia
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       {/* Without a description Radix wants aria-describedby set to undefined on purpose. */}
-      <RadixDialog.Content maxWidth="520px" {...(description ? {} : { "aria-describedby": undefined })}>
-        <RadixDialog.Title>{title}</RadixDialog.Title>
+      <RadixDialog.Content className="max-w-[520px]" {...(description ? {} : { "aria-describedby": undefined })}>
+        <RadixDialog.Title className="mb-2">{title}</RadixDialog.Title>
         {description ? (
           <RadixDialog.Description size="2" color="gray">
             {description}

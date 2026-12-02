@@ -46,7 +46,9 @@ export default defineConfig({
     ...storybookServer(),
   ],
   projects: [
-    { name: "app", testIgnore: /(auth|stories|setup)\.spec/, use: { baseURL: APP } },
+    // The app tests pick the theme through the browser's colour scheme: Studio's own default is
+    // dark, so they start with the "same as the system" choice stored (shell.spec checks the default).
+    { name: "app", testIgnore: /(auth|stories|setup)\.spec/, use: { baseURL: APP, storageState: "e2e/appearance.json" } },
     { name: "auth", testMatch: /auth\.spec/, use: { baseURL: AUTH } },
     { name: "setup", testMatch: /setup\.spec/, use: { baseURL: SETUP } },
     { name: "stories", testMatch: /stories\.spec/, use: { baseURL: STORIES } },

@@ -15,7 +15,44 @@
     "settings": "Settings",
     "live": "Live",
     "discover": "Discover",
-    "accounts": "TikTok accounts"
+    "accounts": "TikTok accounts",
+    "groups": {
+      "daily": "Daily",
+      "setup": "Setup"
+    },
+    "more": "More"
+  },
+  "appearance": {
+    "label": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "Same as the system"
+  },
+  "palette": {
+    "open": "Search",
+    "title": "Search and jump",
+    "placeholder": "Go to a page, or paste a YouTube link to scan it",
+    "empty": "Nothing matches. Try a page name, or paste a YouTube link.",
+    "pages": "Pages",
+    "actions": "Actions",
+    "scan": "Scan this video",
+    "scanFailed": "The scan could not start: {{detail}}",
+    "toLight": "Switch to the light theme",
+    "toDark": "Switch to the dark theme",
+    "shortcuts": "Keyboard shortcuts"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Single keys work when you are not typing in a field.",
+    "everywhere": "Everywhere",
+    "palette": "Search and jump to a page",
+    "help": "Show this list",
+    "goTo": "Go to {{page}}",
+    "then": "then",
+    "onClip": "On a clip",
+    "approve": "Approve the clip",
+    "reject": "Reject the clip",
+    "edit": "Edit the caption"
   },
   "engine": {
     "label": "Engine",

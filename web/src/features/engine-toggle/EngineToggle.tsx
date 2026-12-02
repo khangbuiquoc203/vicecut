@@ -29,7 +29,7 @@ export function EngineToggle() {
   });
   return (
     <div className="flex items-center gap-3">
-      <span className="flex items-center gap-2 text-meta font-medium text-text-secondary" aria-live="polite">
+      <span className="flex items-center gap-2 text-meta font-medium text-text-secondary max-sm:sr-only" aria-live="polite">
         {/* unslop-anything-ignore status-dot: a real state (running, stopped, error), always next to its words */}
         <span aria-hidden className={`h-2 w-2 rounded-full ${DOT[state] ?? DOT.stopped}`} />
         {t("engine.label")}: {t(`engine.state.${state}`)}
