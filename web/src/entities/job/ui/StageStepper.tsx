@@ -79,7 +79,7 @@ function StageBody({ stage, current }: { stage: Stage; current: boolean }) {
   );
 }
 
-function metricText(t: (key: string, values?: Record<string, unknown>) => string, part: MetricPart): string {
+function metricText(t: ReturnType<typeof useTranslation>["t"], part: MetricPart): string {
   switch (part.kind) {
     case "bytes":
       return part.total === null

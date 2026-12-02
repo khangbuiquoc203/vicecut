@@ -77,7 +77,29 @@ def python_packages() -> list[Package]:
                "--packages", *names]  # fmt: skip
     out = subprocess.run(command, capture_output=True, text=True, check=True, cwd=ROOT).stdout
     rows = json.loads(out)
-    return [Package(r["Name"], r["Version"], r["License"], r.get("URL", "")) for r in rows]
+    return [
+        Package(r["Name"], r["Version"], licence_name(r["Name"], r["License"]), r.get("URL", ""))
+        for r in rows
+    ]
+
+
+def licence_name(name: str, reported: str) -> str:
+    """The licence as a name. Some wheels put the whole licence text in the License field, with
+    the texts of bundled libraries appended (SciPy's Linux wheel adds libgfortran: GPL with the
+    GCC runtime library exception). Matching the policy against that prose finds "GPL" where no
+    GPL code is linked, so a multi-line field is replaced by the SPDX expression or the licence
+    classifiers the package declares."""
+    if "\n" not in reported:
+        return reported
+    meta = metadata.distribution(name).metadata
+    if meta.get("License-Expression"):
+        return str(meta["License-Expression"])
+    classifiers = [
+        c.rsplit(" :: ", 1)[-1]
+        for c in meta.get_all("Classifier") or []
+        if c.startswith("License ::")
+    ]
+    return "; ".join(classifiers) or reported
 
 
 def npm_packages() -> list[Package]:
