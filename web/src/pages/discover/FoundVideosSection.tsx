@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import {
   arrangeVideos,
-  FoundVideoCard,
+  FoundVideoRow,
   isVideoKind,
   isVideoSort,
   useFoundVideos,
@@ -74,10 +74,10 @@ export function FoundVideosSection() {
       ) : null}
       {videos.isPending ? <Skeleton className="h-32" /> : null}
       {!videos.isPending && rows.length === 0 && !videos.isError ? <EmptyState message={t("discover.videos.empty")} /> : null}
-      <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      <ul className={rows.length > 0 ? "divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface" : "hidden"}>
         {rows.slice(0, shown).map((video) => (
           <li key={video.video_id}>
-            <FoundVideoCard video={video} now={now} actions={<FoundVideoActions video={video} onScanned={(v, jobId) => setStarted({ title: v.title, jobId })} />} />
+            <FoundVideoRow video={video} now={now} actions={<FoundVideoActions video={video} onScanned={(v, jobId) => setStarted({ title: v.title, jobId })} />} />
           </li>
         ))}
       </ul>

@@ -44,6 +44,10 @@ versions follow [Semantic Versioning](https://semver.org/).
   through it, N opens the next clip, and the Approve and Reject buttons show their keys. The AI's
   reasons sit in one list (reason, chat score, source). The clip library switches between stills
   and a table (hook, channel, score, length, date), kept in the URL.
+- **Calmer lists and clear dead ends.** Discover lists this week's videos as rows in one panel, with
+  Scan and Follow as quiet buttons instead of an orange one on every card; Publishing uses the same
+  table as the clip library. A page that breaks shows what went wrong with Reload and the way back,
+  inside the app, and an unknown address shows the logo and the way home.
 
 ### Security
 

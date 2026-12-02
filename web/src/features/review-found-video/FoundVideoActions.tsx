@@ -6,7 +6,7 @@ import { useFoundVideoActions } from "./useFoundVideoActions";
 
 interface FoundVideoActionsProps {
   video: FoundVideo;
-  /** Told once the scan job exists: the card leaves the list, the page says where the scan is. */
+  /** Told once the scan job exists: the video leaves the list, the page says where the scan is. */
   onScanned?: (video: FoundVideo, jobId: string) => void;
 }
 
@@ -22,7 +22,7 @@ export function FoundVideoActions({ video, onScanned }: FoundVideoActionsProps) 
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="primary" disabled={action.isPending} onClick={scan}>
+        <Button size="sm" disabled={action.isPending} onClick={scan}>
           {t("discover.videos.scan")}
         </Button>
         <Button size="sm" variant="ghost" disabled={action.isPending} onClick={() => action.mutate("dismiss")}>

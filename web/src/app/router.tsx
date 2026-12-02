@@ -8,6 +8,7 @@ import { DashboardPage } from "@/pages/dashboard";
 import { DiscoverPage } from "@/pages/discover";
 import { JobsPage } from "@/pages/jobs";
 import { LivePage } from "@/pages/live";
+import { ErrorPage } from "@/pages/error";
 import { NotFoundPage } from "@/pages/not-found";
 import { QueuePage } from "@/pages/queue";
 import { SetupPage } from "@/pages/setup";
@@ -81,7 +82,8 @@ const routeTree = rootRoute.addChildren([
   jobsRoute,
 ]);
 
-export const router = createRouter({ routeTree, defaultPreload: "intent" });
+// A page that throws shows ErrorPage inside the shell, instead of the router's bare default.
+export const router = createRouter({ routeTree, defaultPreload: "intent", defaultErrorComponent: ErrorPage });
 
 declare module "@tanstack/react-router" {
   interface Register {

@@ -10,7 +10,7 @@ export function SuggestionActions({ channel }: { channel: Channel }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="primary" disabled={review.isPending} onClick={() => review.mutate("follow")}>
+        <Button size="sm" disabled={review.isPending} onClick={() => review.mutate("follow")}>
           {t("discover.actions.follow")}
         </Button>
         <Button size="sm" disabled={review.isPending} onClick={() => review.mutate("ignore")}>

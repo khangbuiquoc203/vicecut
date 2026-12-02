@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "@/shared/ui";
 
 import type { FoundVideo } from "./api";
-import { FoundVideoCard } from "./FoundVideoCard";
+import { FoundVideoRow } from "./FoundVideoRow";
 
 const NOW = Date.parse("2026-11-26T12:00:00Z");
 const base: FoundVideo = {
@@ -32,11 +32,17 @@ const actions = (
 );
 
 const meta = {
-  title: "Entities/FoundVideoCard",
-  component: FoundVideoCard,
+  title: "Entities/FoundVideoRow",
+  component: FoundVideoRow,
   args: { video: base, now: NOW, actions },
-  decorators: [(Story) => <div className="max-w-md">{Story()}</div>],
-} satisfies Meta<typeof FoundVideoCard>;
+  decorators: [
+    (Story) => (
+      <ul className="max-w-3xl divide-y divide-border rounded-lg border border-border bg-surface">
+        <li>{Story()}</li>
+      </ul>
+    ),
+  ],
+} satisfies Meta<typeof FoundVideoRow>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

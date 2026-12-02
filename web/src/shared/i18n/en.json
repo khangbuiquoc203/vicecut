@@ -358,7 +358,14 @@
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page you are looking for does not exist.",
+    "body": "There is no page at this address. It may have moved, or the link has a typo.",
+    "home": "Back to Dashboard"
+  },
+  "errorPage": {
+    "title": "This page stopped working",
+    "body": "Something went wrong while showing it. Your clips and settings are safe; reloading usually fixes it.",
+    "detail": "What went wrong: {{message}}",
+    "reload": "Reload the page",
     "home": "Back to Dashboard"
   },
   "channels": {

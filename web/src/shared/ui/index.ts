@@ -33,3 +33,4 @@ export { DataTable } from "./DataTable";
 export type { Column, Row } from "./DataTable";
 export { DetailList } from "./DetailList";
 export type { Detail } from "./DetailList";
+export { ProblemState } from "./ProblemState";
