@@ -2,11 +2,13 @@ name: release
 
 # Pushing a tag such as v0.1.0 builds the wheel and sdist (with the web UI inside), publishes them to
 # PyPI through trusted publishing, pushes a multi-architecture image to GHCR and creates the GitHub
-# Release from CHANGELOG.md. Nothing here runs until a `v*` tag is pushed.
+# Release from CHANGELOG.md. Nothing is published until a `v*` tag is pushed. Run by hand (Actions >
+# release > Run workflow) it is a dry run: the checks, the wheel and the image are built, nothing leaves.
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,8 +20,8 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - id: version
@@ -32,6 +34,7 @@ jobs:
           print(f"version={py}")
           PY
       - name: The tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
         run: test "v${{ steps.version.outputs.version }}" = "${GITHUB_REF_NAME}"
       - name: The changelog has notes for it
         run: python scripts/changelog_notes.py "${{ steps.version.outputs.version }}" > /dev/null
@@ -40,8 +43,8 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - uses: actions/setup-node@v7
@@ -59,6 +62,7 @@ jobs:
 
   pypi:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: pypi # configure the trusted publisher for this environment on pypi.org
     permissions:
@@ -77,10 +81,11 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -93,11 +98,11 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
-          push: true
+          push: ${{ startsWith(github.ref, 'refs/tags/v') }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -105,12 +110,13 @@ jobs:
 
   github-release:
     needs: [verify, pypi, docker]
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python scripts/changelog_notes.py "${{ needs.verify.outputs.version }}" > release-notes.md
