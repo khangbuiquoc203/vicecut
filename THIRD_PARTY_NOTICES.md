@@ -71,7 +71,7 @@ production dependencies of the web bundle.
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | 2026.11.23 | Unlicense |
 | [yt-dlp-ejs](https://github.com/yt-dlp/ejs) | 0.8.0 | Unlicense AND MIT AND ISC |
 
-## Web UI production dependencies (109)
+## Web UI production dependencies (104)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -151,14 +151,10 @@ production dependencies of the web bundle.
 | [@tanstack/react-store](https://github.com/TanStack/store) | 0.11.4 | MIT |
 | [@tanstack/router-core](https://github.com/TanStack/router) | 1.171.39 | MIT |
 | [@tanstack/store](https://github.com/TanStack/store) | 0.11.3 | MIT |
-| [@types/prop-types](https://github.com/DefinitelyTyped/DefinitelyTyped) | 15.7.15 | MIT |
-| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.32 | MIT |
-| [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped) | 18.3.7 | MIT |
 | [aria-hidden](https://github.com/theKashey/aria-hidden) | 1.2.6 | MIT |
 | [classnames](https://github.com/JedWatson/classnames) | 2.5.1 | MIT |
 | [cmdk](https://github.com/pacocoursey/cmdk) | 1.1.1 | MIT |
 | [cookie-es](https://github.com/unjs/cookie-es) | 3.1.1 | MIT |
-| [csstype](https://github.com/frenic/csstype) | 3.2.4 | MIT |
 | [detect-node-es](https://github.com/thekashey/detect-node) | 1.1.0 | MIT |
 | [get-nonce](https://github.com/theKashey/get-nonce) | 1.0.1 | MIT |
 | [html-parse-stringify](https://github.com/i18next/html-parse-stringify) | 4.0.1 | MIT |
@@ -180,7 +176,6 @@ production dependencies of the web bundle.
 | [seroval](https://github.com/lxsmnsyc/seroval) | 1.8.3 | MIT |
 | [seroval-plugins](https://github.com/lxsmnsyc/seroval) | 1.8.1 | MIT |
 | [tslib](https://github.com/Microsoft/tslib) | 2.9.1 | 0BSD |
-| [typescript](https://github.com/microsoft/TypeScript) | 5.9.3 | Apache-2.0 |
 | [use-callback-ref](https://github.com/theKashey/use-callback-ref) | 1.3.3 | MIT |
 | [use-sidecar](https://github.com/theKashey/use-sidecar) | 1.1.3 | MIT |
 | [use-sync-external-store](https://github.com/react/react) | 1.7.0 | MIT |

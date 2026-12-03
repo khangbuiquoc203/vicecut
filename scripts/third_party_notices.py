@@ -5,7 +5,7 @@
 
 Python side: ``pip-licenses`` over the runtime dependency closure of ``vicecut`` (optional extras
 such as ``gpu`` and ``quality`` are not part of the wheel's required dependencies and are noted
-separately). Web side: ``license-checker-rseidelsohn`` over the production dependencies of ``web/``.
+separately). Web side: the production packages listed in ``web/package-lock.json``.
 Needs: ``pip install pip-licenses`` and ``cd web && npm ci``.
 """
 
@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -103,24 +102,32 @@ def licence_name(name: str, reported: str) -> str:
 
 
 def npm_packages() -> list[Package]:
-    npx = shutil.which("npx")
-    if npx is None:
-        raise SystemExit("npx not found: install Node.js and run `npm ci` in web/")
-    command = [
-        npx,
-        "license-checker-rseidelsohn",
-        "--production",
-        "--json",
-        "--excludePrivatePackages",
-    ]
-    out = subprocess.run(command, capture_output=True, text=True, check=True, cwd=WEB).stdout
+    """The production packages of the web UI, read from package-lock.json: npm marks every
+    package only the tooling needs with ``dev``, and records each package's licence."""
+    lock = json.loads((WEB / "package-lock.json").read_text(encoding="utf-8"))
     packages = []
-    for key, info in json.loads(out).items():
-        name, _, version = key.rpartition("@")
-        licence = info.get("licenses", "UNKNOWN")
-        licence = " AND ".join(licence) if isinstance(licence, list) else str(licence)
-        packages.append(Package(name, version, licence, info.get("repository", "")))
+    for path, info in lock["packages"].items():
+        if not path or info.get("dev") or info.get("devOptional"):
+            continue  # "" is the web UI itself
+        name = path.rpartition("node_modules/")[2]
+        licence = str(info.get("license", "UNKNOWN"))
+        packages.append(Package(name, str(info.get("version", "")), licence, repository(path)))
     return sorted(packages, key=lambda p: p.name.lower())
+
+
+def repository(path: str) -> str:
+    """The package's repository as a web link, from its package.json (empty when not installed)."""
+    manifest = WEB / path / "package.json"
+    if not manifest.exists():
+        return ""
+    repo = json.loads(manifest.read_text(encoding="utf-8")).get("repository", "")
+    url = str(repo.get("url", "") if isinstance(repo, dict) else repo)
+    url = re.sub(r"^git\+|\.git$|/$", "", url).replace("git://", "https://")
+    url = re.sub(r"^(ssh://)?git@([^:/]+)[:/]", r"https://\2/", url)  # git@github.com:owner/repo
+    url = re.sub(r"^github:", "", url)
+    if url.startswith("http"):
+        return url
+    return f"https://github.com/{url}" if url.count("/") == 1 else ""  # "owner/repo" shorthand
 
 
 def violations(packages: list[Package], where: str) -> list[str]:
