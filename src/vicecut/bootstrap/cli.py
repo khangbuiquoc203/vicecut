@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import urlparse
 
+from vicecut import __version__
 from vicecut.adapters.tiktok.oauth_callback import code_from_redirect_url, wait_for_code
 from vicecut.adapters.tiktok.official import PkcePair
 from vicecut.bootstrap.config import load_config
@@ -169,6 +170,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog=Path(sys.argv[0]).stem or "vicecut", description=__doc__)
     parser.add_argument("-c", "--config", default="config.toml", help="đường dẫn file config")
     parser.add_argument("-v", "--verbose", action="store_true")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     _add(sub, "init", cmd_init, "tạo config.toml, thư mục dữ liệu và database")
     _add(sub, "discover", cmd_discover, "liệt kê livestream GTA 6 đang phát")
