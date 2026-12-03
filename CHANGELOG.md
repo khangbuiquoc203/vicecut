@@ -5,72 +5,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-
-- **Pause posting.** A switch on the Publishing page (and `publishing.paused` under Settings >
-  Publishing) holds every post back; approved clips wait in the queue and go out in order on resume.
-- **Storage limit.** Settings > Storage sets how much disk the data folder may use (`storage.max_gb`,
-  50 GB) and how long finished clips keep their files (`storage.keep_days`, 30 days). Over the limit,
-  the oldest published or rejected clips lose their files first (clips waiting for review or posting
-  are never touched); footage a cut-short scan left behind goes after a day. If that is not enough,
-  new scans wait with a clear message. The panel shows what fills the folder and has "Clean up now".
-- Retry a failed post and release a held one from the Publishing page; undo a rejection; "Next clip"
-  and "Will be posted as" on the clip page; a link to the source moment on YouTube; a Hidden list on
-  Discover to restore dismissed videos and channels put aside; older jobs on the Jobs page.
-- **Videos behind a YouTube sign-in are set aside.** When a scan fails because YouTube asks for a
-  signed-in session (age restriction, bot check), the video is no longer scanned again on its own (the
-  autopilot and the retry of unfinished scans skip it). It is listed under Discover > Hidden, where it
-  can be restored once your own cookies are added in Settings > Live.
-
-### Changed
-
-- **Calmer Studio screens.** The dashboard opens with what needs you, then running jobs and the latest
-  clips; the totals sit in one quiet row at the bottom instead of six boxes at the top. Status labels
-  lost their decorative dot, a clip card no longer repeats the status of the tab it is listed under,
-  and settings only label the fields whose change waits for something (a restart, the next live
-  session). The tag field shows a focus ring for keyboard users.
-
-- **A new look on Radix Themes (ADR 0014).** Studio uses Radix's own colours, unchanged: amber,
-  the sun of the logo, as the accent with sand greys, and the logo's sunset (amber, orange, crimson)
-  on progress bars. Text is set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter.
-  Dark mode is the main theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs,
-  tabs, selects, switches and text fields are Radix components.
-- **A quicker app shell.** The sidebar groups the daily pages apart from the setup pages; on a phone
-  the bottom bar keeps four pages and puts the rest under More. Ctrl/Cmd+K opens a command palette
-  that jumps to any page and scans a pasted YouTube link straight away; `?` lists every shortcut and
-  `g` then a letter changes page. A theme menu picks dark (the default), light or the system's
-  setting, and each page names itself in the browser tab.
-- **Faster review.** The clip page keeps the video in view while you read and edit; J, K and L move
-  through it, N opens the next clip, and the Approve and Reject buttons show their keys. The AI's
-  reasons sit in one list (reason, chat score, source). The clip library switches between stills
-  and a table (hook, channel, score, length, date), kept in the URL.
-- **Calmer lists and clear dead ends.** Discover lists this week's videos as rows in one panel, with
-  Scan and Follow as quiet buttons instead of an orange one on every card; Publishing uses the same
-  table as the clip library. A page that breaks shows what went wrong with Reload and the way back,
-  inside the app, and an unknown address shows the logo and the way home.
-- Dashboard to-dos are whole-row links. Screenshots of eight main screens are compared with recorded
-  ones (`npm run test:visual`), so a change that breaks a layout is caught; the README images show the
-  new look.
-- **Demo clips that look like ViceCut's output.** Demo mode no longer shows ffmpeg test patterns: each
-  clip is an invented sunset scene in the logo's colours (a banded retro sun, a lit skyline, a passing
-  car) with the hook on top, Vietnamese subtitles with the shouted word in yellow and the streamer
-  credit, drawn by ffmpeg in Be Vietnam Pro. No game footage or stream is used. Demo clips also carry
-  the reasons the AI would give instead of "Sample data".
-
-### Security
-
-- i18next 27 (and react-i18next 18) for GHSA-6jcc-5g8w-32mx; the other web packages updated within
-  their major versions. `npm audit` reports no vulnerabilities.
-
-### Fixed
-
-- Approved clips were only posted while the engine (the live recorder) ran; Studio now posts on its
-  own, and a clip follows its post to Published or Failed.
-- A missing clip file crashed the publishing round and blocked the queue; that post now fails alone.
-- `A`/`R` shortcuts fired with Ctrl/Cmd (Ctrl+R rejected the clip); the same video could be scanned
-  twice at once; a scan from a link left the video in Discover; long scans held up every other job.
-
-## [0.1.0] - 2026-12-01
+## [0.1.0] - 2026-12-03
 
 First public release: **ViceCut**, clips of Vietnamese GTA 6 (GTA VI) streamers and YouTubers, and
 **ViceCut Studio**, its web UI. The command is `vicecut`.
@@ -128,6 +63,52 @@ First public release: **ViceCut**, clips of Vietnamese GTA 6 (GTA VI) streamers 
   GHCR.
 - Legal and community files: MIT licence, `NOTICE.md`, `THIRD_PARTY_NOTICES.md`, `DISCLAIMER.md`,
   `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`.
+- **Pause posting.** A switch on the Publishing page (and `publishing.paused` under Settings >
+  Publishing) holds every post back; approved clips wait in the queue and go out in order on resume.
+- **Storage limit.** Settings > Storage sets how much disk the data folder may use (`storage.max_gb`,
+  50 GB) and how long finished clips keep their files (`storage.keep_days`, 30 days). Over the limit,
+  the oldest published or rejected clips lose their files first (clips waiting for review or posting
+  are never touched); footage a cut-short scan left behind goes after a day. If that is not enough,
+  new scans wait with a clear message. The panel shows what fills the folder and has "Clean up now".
+- Retry a failed post and release a held one from the Publishing page; undo a rejection; "Next clip"
+  and "Will be posted as" on the clip page; a link to the source moment on YouTube; a Hidden list on
+  Discover to restore dismissed videos and channels put aside; older jobs on the Jobs page.
+- **Videos behind a YouTube sign-in are set aside.** When a scan fails because YouTube asks for a
+  signed-in session (age restriction, bot check), the video is no longer scanned again on its own (the
+  autopilot and the retry of unfinished scans skip it). It is listed under Discover > Hidden, where it
+  can be restored once your own cookies are added in Settings > Live.
+- **Calmer Studio screens.** The dashboard opens with what needs you, then running jobs and the latest
+  clips; the totals sit in one quiet row at the bottom instead of six boxes at the top. Status labels
+  lost their decorative dot, a clip card no longer repeats the status of the tab it is listed under,
+  and settings only label the fields whose change waits for something (a restart, the next live
+  session). The tag field shows a focus ring for keyboard users.
+
+- **A new look on Radix Themes (ADR 0014).** Studio uses Radix's own colours, unchanged: amber,
+  the sun of the logo, as the accent with sand greys, and the logo's sunset (amber, orange, crimson)
+  on progress bars. Text is set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter.
+  Dark mode is the main theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs,
+  tabs, selects, switches and text fields are Radix components.
+- **A quicker app shell.** The sidebar groups the daily pages apart from the setup pages; on a phone
+  the bottom bar keeps four pages and puts the rest under More. Ctrl/Cmd+K opens a command palette
+  that jumps to any page and scans a pasted YouTube link straight away; `?` lists every shortcut and
+  `g` then a letter changes page. A theme menu picks dark (the default), light or the system's
+  setting, and each page names itself in the browser tab.
+- **Faster review.** The clip page keeps the video in view while you read and edit; J, K and L move
+  through it, N opens the next clip, and the Approve and Reject buttons show their keys. The AI's
+  reasons sit in one list (reason, chat score, source). The clip library switches between stills
+  and a table (hook, channel, score, length, date), kept in the URL.
+- **Calmer lists and clear dead ends.** Discover lists this week's videos as rows in one panel, with
+  Scan and Follow as quiet buttons instead of an orange one on every card; Publishing uses the same
+  table as the clip library. A page that breaks shows what went wrong with Reload and the way back,
+  inside the app, and an unknown address shows the logo and the way home.
+- Dashboard to-dos are whole-row links. Screenshots of eight main screens are compared with recorded
+  ones (`npm run test:visual`), so a change that breaks a layout is caught; the README images show the
+  new look.
+- **Demo clips that look like ViceCut's output.** Demo mode no longer shows ffmpeg test patterns: each
+  clip is an invented sunset scene in the logo's colours (a banded retro sun, a lit skyline, a passing
+  car) with the hook on top, Vietnamese subtitles with the shouted word in yellow and the streamer
+  credit, drawn by ffmpeg in Be Vietnam Pro. No game footage or stream is used. Demo clips also carry
+  the reasons the AI would give instead of "Sample data".
 
 ### Notes
 
