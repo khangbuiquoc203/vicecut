@@ -7,7 +7,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.1.1] - 2026-12-04
 
-A maintenance release: no change to how ViceCut works.
+A maintenance release: no change to how clips are found, made or posted.
+
+### Added
+
+- **`vicecut --version`** prints the installed version (handy in bug reports).
 
 ### Fixed
 

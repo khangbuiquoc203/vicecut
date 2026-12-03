@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from vicecut import __version__
 from vicecut.bootstrap.cli import build_parser, main
 from vicecut.bootstrap.config import load_config
 from vicecut.bootstrap.container import Container
@@ -70,6 +71,13 @@ def test_parser_knows_every_command() -> None:
         ["init"],
     ):
         assert parser.parse_args(argv).handler is not None
+
+
+def test_version_prints_the_installed_version(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stop:
+        build_parser().parse_args(["--version"])
+    assert stop.value.code == 0
+    assert capsys.readouterr().out.strip().endswith(__version__)
 
 
 def test_studio_imports_the_config_watchlist_and_the_engine_watches_the_database(
