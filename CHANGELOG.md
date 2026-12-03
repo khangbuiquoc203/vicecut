@@ -5,6 +5,33 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
+A maintenance release: no change to how ViceCut works.
+
+### Fixed
+
+- **A cleaner source package.** The 0.1.0 source archive on PyPI carried a test cache committed by
+  mistake (compiled test files, no secrets). It is gone from the repository, `node_modules/` is ignored
+  anywhere, and the source archive now excludes tool caches.
+- **No personal email in the package metadata.** Security reports and code-of-conduct reports go
+  through GitHub's private vulnerability reporting (Security tab).
+
+### Security
+
+- **Development dependencies with known vulnerabilities removed** (19 Dependabot alerts, none in what
+  ViceCut ships). The licence check reads `web/package-lock.json` instead of running
+  `license-checker-rseidelsohn`, and Storybook's docgen plugin is pinned to a release without
+  `glob`/`minimatch`. `npm audit` reports nothing.
+- **Supply-chain checks.** Every GitHub Action is pinned to a commit, CodeQL scans the Python and
+  TypeScript code, and OpenSSF Scorecard rates the repository (badge in the README).
+
+### Changed
+
+- **README:** install with `pipx install vicecut`, the ready-made Docker image
+  (`ghcr.io/khangbuiquoc203/vicecut:0.1`), PyPI, release and Scorecard badges, and a new social
+  preview made by `scripts/make_social_preview.py`.
+
 ## [0.1.0] - 2026-12-03
 
 First public release: **ViceCut**, clips of Vietnamese GTA 6 (GTA VI) streamers and YouTubers, and

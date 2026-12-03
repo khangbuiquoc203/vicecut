@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/khangbuiquoc203/vicecut"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/khangbuiquoc203/vicecut/badge"></a>
   <a href="https://pypi.org/project/vicecut/"><img alt="PyPI" src="https://img.shields.io/pypi/v/vicecut.svg?logo=pypi&logoColor=white"></a>
   <a href="https://github.com/khangbuiquoc203/vicecut/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/khangbuiquoc203/vicecut.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
@@ -111,8 +112,8 @@ downloads the AI models with a progress bar, and ends with a test clip). The com
 container too; for an NVIDIA GPU uncomment the `deploy` block in `docker-compose.yml`. Your data lives in
 `./workspace`.
 
-The image is also published ready-made for amd64 and arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1.0`
-(or `:latest`). To use it instead of building, set `image: ghcr.io/khangbuiquoc203/vicecut:0.1.0` on the
+The image is also published ready-made for amd64 and arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1`
+(or `:latest`). To use it instead of building, set `image: ghcr.io/khangbuiquoc203/vicecut:0.1` on the
 `vicecut` service in `docker-compose.yml` and remove its `build` line.
 
 ### Try it without installing anything real
