@@ -59,6 +59,10 @@ packages = ["src/vicecut"]
 # The built web UI (copied here by scripts/build_release.py) is gitignored but ships in the wheel.
 artifacts = ["src/vicecut/_spa/**"]
 
+[tool.hatch.build.targets.sdist]
+# Tool caches never belong in the source release, even if one is ever tracked by mistake.
+exclude = ["**/node_modules", "**/.vite", "**/.vitest-cache"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

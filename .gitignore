@@ -41,7 +41,7 @@ build/
 src/vicecut/_spa/
 
 # --- web ----------------------------------------------------------------------------------------
-web/node_modules/
+node_modules/
 web/dist/
 web/coverage/
 web/test-results/
