@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/khangbuiquoc203/vicecut"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/khangbuiquoc203/vicecut/badge"></a>
   <a href="https://pypi.org/project/vicecut/"><img alt="PyPI" src="https://img.shields.io/pypi/v/vicecut.svg?logo=pypi&logoColor=white"></a>
   <a href="https://github.com/khangbuiquoc203/vicecut/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/khangbuiquoc203/vicecut.svg"></a>
   <a href="LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
@@ -223,8 +224,8 @@ clip thử đầu tiên). Dữ liệu nằm trong `./workspace`. Compose chỉ m
 và giữ `VICECUT_PASSWORD`. Chế độ trình duyệt trong Docker cần `headless = true`; chạy `tiktok-login` trên máy có màn hình
 trước rồi chép `data/browser-profiles/<tài khoản>` vào `workspace/data/browser-profiles/`.
 
-Image dựng sẵn cho amd64 và arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1.0` (hoặc `:latest`). Muốn dùng nó
-thay vì tự build, trong `docker-compose.yml` đặt `image: ghcr.io/khangbuiquoc203/vicecut:0.1.0` cho service `vicecut`
+Image dựng sẵn cho amd64 và arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1` (hoặc `:latest`). Muốn dùng nó
+thay vì tự build, trong `docker-compose.yml` đặt `image: ghcr.io/khangbuiquoc203/vicecut:0.1` cho service `vicecut`
 và bỏ dòng `build`.
 
 ## Cấu hình quan trọng (`config.toml`)
