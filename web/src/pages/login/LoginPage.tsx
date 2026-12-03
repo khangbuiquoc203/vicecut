@@ -8,8 +8,8 @@ export function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-bg px-4">
       <div className="w-full max-w-sm">
-        <p className="mb-6 flex items-center justify-center gap-2 font-serif text-h2 font-medium">
-          <span aria-hidden className="text-accent">◆</span>
+        <p className="mb-6 flex flex-col items-center gap-3 font-serif text-h2 font-medium">
+          <img src="/brand-mark.png" alt="" width={64} height={64} className="h-16 w-16" />
           {t("app.name")}
         </p>
         <Card>
