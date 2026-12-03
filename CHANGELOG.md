@@ -30,11 +30,11 @@ versions follow [Semantic Versioning](https://semver.org/).
   and settings only label the fields whose change waits for something (a restart, the next live
   session). The tag field shows a focus ring for keyboard users.
 
-- **A new look on Radix Themes (ADR 0014), first step.** Studio takes its colours from the logo:
-  mauve night greys, the sunset orange as the accent, and the sunset gradient on progress bars. Text is
-  set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter. Dark mode is the main
-  theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs, tabs, selects,
-  switches and text fields are now Radix components.
+- **A new look on Radix Themes (ADR 0014).** Studio uses Radix's own colours, unchanged: amber,
+  the sun of the logo, as the accent with sand greys, and the logo's sunset (amber, orange, crimson)
+  on progress bars. Text is set in Be Vietnam Pro, the font of the clips' subtitles, instead of Inter.
+  Dark mode is the main theme and both themes meet WCAG AA. Buttons, cards, alerts, badges, dialogs,
+  tabs, selects, switches and text fields are Radix components.
 - **A quicker app shell.** The sidebar groups the daily pages apart from the setup pages; on a phone
   the bottom bar keeps four pages and puts the rest under More. Ctrl/Cmd+K opens a command palette
   that jumps to any page and scans a pasted YouTube link straight away; `?` lists every shortcut and

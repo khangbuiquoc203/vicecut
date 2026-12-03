@@ -26,6 +26,7 @@ export function Button({ variant = "secondary", size = "md", loading = false, di
       type={type}
       variant={look.variant}
       color={look.color}
+      highContrast={variant === "danger"} // red text on its tint reads at 4.5:1 only at step 12
       size={size === "sm" ? "2" : "3"}
       loading={loading}
       disabled={disabled === true || loading}

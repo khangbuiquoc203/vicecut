@@ -22,13 +22,17 @@ themed through CSS custom properties, which is how `tokens.css` already works.
   features and pages keep importing ViceCut components from `@/shared/ui`, whose insides move to Radix
   one by one. Toasts come from `@radix-ui/react-toast` and the command palette from `cmdk`, both MIT and
   built on the same primitives, when those phases arrive.
-- **ViceCut's theme, not Radix's defaults:**
-  - mauve greys (the night of the logo's outline);
-  - the accent is the logo's sunset orange (#f87838 in dark mode), overriding Radix's orange scale at
-    the steps components use; in light mode it is deeper (#b0430f) so white text keeps 4.5:1;
-  - deeper reds, greens and ambers where Radix's fall short of WCAG AA on soft backgrounds;
+- **Radix's own colours, not invented ones** (decision of the project owner: the preset scales are
+  designed to work together):
+  - amber as the accent, the sun of the logo, with sand, the grey Radix pairs with amber. Of Radix's
+    warm accents only amber and yellow take dark text on their solid step, so only they give buttons
+    4.5:1; orange, tomato, crimson and pink stay near 3:1 under white text;
+  - each step used as Radix intends: 9 for solid fills, 11 for coloured text (links), and the
+    `highContrast` prop (step 12 text) on badges, callouts and the destructive button, where step 11
+    on a tint falls short of 4.5:1; a link inside a callout takes the callout's text, underlined;
   - Be Vietnam Pro for text (made for Vietnamese, replaces Inter), Source Serif 4 for headings;
-  - one signature: the logo's sunset gradient (yellow, orange, pink), on progress only.
+  - one signature: the logo's sunset as a gradient of Radix's amber, orange and crimson, on progress
+    only.
 - **Dark is the main theme** of a studio for watching video; light stays complete and both are checked
   by the accessibility tests. Studio opens dark; the theme menu in the top bar switches to light or
   to the system's setting, and the browser remembers the pick.

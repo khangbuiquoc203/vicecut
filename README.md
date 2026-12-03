@@ -65,8 +65,11 @@ Everything runs on your own machine with local AI models. The name nods at Vice 
   word-by-word subtitles, the hook, streamer credit, −14 LUFS loudness. NVENC when the GPU allows it.
 - ✅ **You stay in control:** every clip waits for your review (keyboard shortcuts, undo, "next clip"), you
   see the exact post before approving, and posting can be paused at any time. Failed posts can be retried.
-- 🖥️ **Studio:** guided first-run setup, system health with fixes for your OS, jobs with live progress and
-  logs, streamer and account management, every setting editable live.
+- 🖥️ **Studio:** dark and light themes, a command palette (Ctrl/Cmd+K) that jumps to any page or scans
+  a pasted YouTube link, keyboard shortcuts for reviewing (A approve, R reject, J/K/L to move through
+  the clip, N for the next one), the clip library as stills or a table, guided first-run setup, system
+  health with fixes for your OS, jobs with live progress and logs, streamer and account management,
+  every setting editable live.
 - 💾 **Keeps your disk in check:** a storage limit for the data folder (50 GB by default). The oldest finished
   clips give their files back first; clips still waiting for you are never touched.
 - 🎥 **Live recording (off by default):** live streams can still be recorded into a ring buffer and cut from

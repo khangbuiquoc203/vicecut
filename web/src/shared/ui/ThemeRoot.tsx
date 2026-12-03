@@ -13,7 +13,7 @@ export function ThemeRoot({ appearance, children }: { appearance: Appearance; ch
     root.classList.toggle("light", appearance === "light");
   }, [appearance]);
   return (
-    <Theme appearance={appearance} accentColor="orange" grayColor="mauve" radius="medium" hasBackground={false}>
+    <Theme appearance={appearance} accentColor="amber" grayColor="sand" radius="medium" hasBackground={false}>
       {children}
     </Theme>
   );

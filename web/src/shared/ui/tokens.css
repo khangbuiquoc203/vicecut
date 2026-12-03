@@ -1,65 +1,22 @@
 /* Design tokens of ViceCut Studio (ADR 0014).
  *
- * Radix Themes supplies the colour scales (mauve greys, the status colours) and switches them
- * between light and dark with the `.light` / `.dark` class. Two things are ViceCut's own:
- *   - the accent is the sunset orange of the logo (#f87838), not Radix's orange: the Radix
- *     orange scale is overridden at the steps components use, darker in light mode so white
- *     text on a button keeps 4.5:1;
- *   - the sunset gradient of the logo, used in one place only (progress), as the signature.
- * The Tailwind tokens below are names for those scales, so existing screens and Radix
- * components share one palette. Every value here was checked for WCAG AA in both themes. */
+ * Every colour comes from Radix's own scales, unchanged: amber as the accent (the sun of the logo)
+ * with sand, the grey Radix pairs with it. Radix switches the scales between light and dark with
+ * the `.light` / `.dark` class. Steps are used for what Radix made them for: 9 for solid fills
+ * (amber 9 takes dark text, so buttons keep their contrast), 11 for coloured text, 12 for text
+ * on tinted backgrounds. The Tailwind tokens below only name those steps, so existing screens and
+ * Radix components share one palette. No colour here is invented. */
 
 :root,
 .light,
 .light-theme {
-  --orange-9: #b0430f;
-  --orange-10: #9c3a0c;
-  --orange-11: #a63f0e;
-  --orange-a11: #a63f0e;
-  --orange-contrast: #ffffff;
-  --orange-indicator: var(--orange-9);
-  --orange-track: var(--orange-9);
-  /* Radix's red 9 (#e5484d) under white text is 3.9:1: the destructive button gets a deeper red. */
-  --red-9: #c4282d;
-  --red-10: #ad2328;
-  /* Soft badges and callouts write step a11 on step a3; Radix's green, amber, blue and red fall short of
-   * 4.5:1 there in light mode, so they take the same deeper shades as --success and --warning. */
-  --green-11: #1a7049;
-  --green-a11: #1a7049;
-  --amber-11: #8a5300;
-  --amber-a11: #8a5300;
-  --blue-11: #0b63b0;
-  --blue-a11: #0b63b0;
-  --red-11: #b8242b;
-  --red-a11: #b8242b;
-
-  --bg: var(--mauve-1);
-  --surface: #ffffff;
-  --success: #1a7049;
-  --warning: #8a5300;
-  --danger: #b8242b;
-  --info: #0b63b0;
+  --surface: #ffffff; /* Radix's light panels are plain white */
   color-scheme: light;
 }
 
 .dark,
 .dark-theme {
-  --orange-9: #f87838;
-  --orange-10: #ff8a4f;
-  --orange-11: #ffa36b;
-  --orange-a11: #ffa36b;
-  --orange-contrast: #1f1210;
-  --orange-indicator: var(--orange-9);
-  --orange-track: var(--orange-9);
-  --red-9: #c4282d;
-  --red-10: #d23a3f;
-
-  --bg: var(--mauve-1);
-  --surface: var(--mauve-2);
-  --success: var(--green-11);
-  --warning: var(--amber-11);
-  --danger: var(--red-11);
-  --info: var(--blue-11);
+  --surface: var(--sand-2);
   color-scheme: dark;
 }
 
@@ -70,21 +27,33 @@
 .light-theme,
 .dark,
 .dark-theme {
-  --surface-muted: var(--mauve-3);
-  --border: var(--mauve-6);
-  --border-strong: var(--mauve-8);
-  --text: var(--mauve-12);
-  --text-secondary: var(--mauve-11);
-  --text-tertiary: var(--mauve-11);
-  --accent: var(--orange-9);
-  --accent-strong: var(--orange-9);
-  --accent-strong-hover: var(--orange-10);
-  --on-accent: var(--orange-contrast);
-  --accent-subtle: var(--orange-a3);
+  --bg: var(--sand-1);
+  --surface-muted: var(--sand-3);
+  --border: var(--sand-6);
+  --border-strong: var(--sand-8);
+  --text: var(--sand-12);
+  --text-secondary: var(--sand-11);
+  --text-tertiary: var(--sand-11);
+  --accent: var(--amber-9);
+  --accent-strong: var(--amber-11); /* links and focus rings: amber's text step */
+  --accent-strong-hover: var(--amber-12);
+  --on-accent: var(--amber-contrast);
+  --accent-subtle: var(--amber-a3);
+  --success: var(--green-11);
+  --warning: var(--amber-11);
+  --danger: var(--red-11);
+  --info: var(--blue-11);
   --shadow-float: 0 8px 24px var(--black-a4);
-  /* The logo's sunset: yellow, orange, Vice City pink. The signature; use it nowhere else. */
-  /* unslop-anything-ignore slop-gradient: the logo's own colours, the agreed signature (ADR 0014) */
-  --sunset: linear-gradient(90deg, #f8c808, #f87838 55%, #f848a8);
+  /* The logo's sunset in Radix's own colours: the one signature, used on progress only. */
+  /* unslop-anything-ignore slop-gradient: the logo's sunset, from Radix's preset scales (ADR 0014) */
+  --sunset: linear-gradient(90deg, var(--amber-9), var(--orange-9) 55%, var(--crimson-9));
+}
+
+/* A link inside a callout takes the callout's own high-contrast text, underlined: the accent's
+ * text step on another colour's tint falls short of 4.5:1. */
+.rt-CalloutRoot a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* Radix Themes reads its fonts from here; Tailwind's font-sans and font-serif name the same. */

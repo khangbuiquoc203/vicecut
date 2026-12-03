@@ -29,7 +29,7 @@ function DesignSystem() {
     <div className="mx-auto flex max-w-content flex-col gap-10">
       <header className="flex flex-col gap-2">
         <Heading size="8">ViceCut design system</Heading>
-        <Text color="gray">Mauve night greys, the sunset orange of the logo, Be Vietnam Pro and Source Serif.</Text>
+        <Text color="gray">Radix's amber (the sun of the logo) with sand greys, Be Vietnam Pro and Source Serif.</Text>
       </header>
       <Palette />
       <Type />
@@ -55,10 +55,10 @@ const STEPS = Array.from({ length: 12 }, (_, i) => i + 1);
 function Palette() {
   return (
     <Section title="Colour">
-      {["orange", "mauve"].map((scale) => (
+      {["amber", "sand"].map((scale) => (
         <div key={scale} className="flex flex-col gap-1">
           <Text size="1" color="gray">
-            {scale === "orange" ? "Accent: sunset orange (steps 1–12)" : "Greys: mauve (steps 1–12)"}
+            {scale === "amber" ? "Accent: Radix amber (steps 1–12)" : "Greys: Radix sand (steps 1–12)"}
           </Text>
           <div className="grid grid-cols-12 overflow-hidden rounded-md border border-border">
             {STEPS.map((step) => (
@@ -99,22 +99,34 @@ function Controls() {
     <Section title="Controls">
       <div className="flex flex-wrap items-center gap-3">
         <Button>Approve clip</Button>
-        <Button variant="soft">Rewrite hook</Button>
+        <Button variant="soft" highContrast>
+          Rewrite hook
+        </Button>
         <Button variant="outline" color="gray">
           Reject
         </Button>
         <Button variant="ghost" color="gray">
           Cancel
         </Button>
-        <Button color="red">Delete files</Button>
+        <Button variant="soft" color="red">
+          Delete files
+        </Button>
         <Button disabled>Posting…</Button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Badge>Awaiting review</Badge>
-        <Badge color="green">Published</Badge>
-        <Badge color="amber">Paused</Badge>
-        <Badge color="red">Failed</Badge>
-        <Badge color="gray">Upload</Badge>
+        <Badge highContrast>Awaiting review</Badge>
+        <Badge color="green" highContrast>
+          Published
+        </Badge>
+        <Badge color="orange" highContrast>
+          Paused
+        </Badge>
+        <Badge color="red" highContrast>
+          Failed
+        </Badge>
+        <Badge color="gray" highContrast>
+          Upload
+        </Badge>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <label className="flex flex-col gap-1">
@@ -144,7 +156,7 @@ function Controls() {
         <SegmentedControl.Item value="live">Live replays</SegmentedControl.Item>
         <SegmentedControl.Item value="uploads">Uploads</SegmentedControl.Item>
       </SegmentedControl.Root>
-      <Callout.Root color="amber">
+      <Callout.Root color="amber" highContrast>
         <Callout.Text>Posting is paused. Approved clips wait here and go out in order when you resume.</Callout.Text>
       </Callout.Root>
     </Section>

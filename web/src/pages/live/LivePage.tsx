@@ -33,7 +33,7 @@ export function LivePage() {
         <InlineAlert
           tone="info"
           action={
-            <Link to="/settings/$section" params={{ section: "live" }} className="font-medium text-accent-strong hover:underline">
+            <Link to="/settings/$section" params={{ section: "live" }} className="font-medium underline">
               {t("live.turnOn")}
             </Link>
           }

@@ -53,6 +53,7 @@ ViceCut gợi Vice City.
 - 🧠 **AI chọn, cắt và viết**: Whisper chép lời, LLM local (Ollama) cắt đúng khoảnh khắc, chấm 0–10, viết hook, caption, hashtag giọng meme Việt; model nhìn hình kiểm tra clip đúng là GTA. Mặc định khoảng 5 clip dài 30–45 giây cho mỗi giờ video.
 - 📱 **Render 9:16 tự động**: khung webcam ở trên khi video có webcam, gameplay ở dưới hoặc nền mờ; phụ đề tô từng chữ, hook, ghi nguồn streamer, chuẩn hoá âm lượng −14 LUFS. Dùng NVENC khi GPU hỗ trợ.
 - ✅ **Bạn luôn kiểm soát**: mọi clip chờ bạn duyệt (phím tắt, hoàn tác, "clip tiếp theo"), bạn xem đúng bài sẽ đăng trước khi duyệt, có thể tạm dừng đăng bất cứ lúc nào, bài đăng lỗi thì thử lại được.
+- 🖥️ **Studio nhanh tay**: giao diện sáng và tối, bảng lệnh Ctrl/Cmd+K để nhảy tới bất kỳ trang nào hoặc dán link YouTube là quét ngay, phím tắt khi duyệt (A duyệt, R loại, J/K/L tua clip, N sang clip tiếp), thư viện clip xem dạng ảnh hoặc dạng bảng.
 - 💾 **Giữ ổ cứng gọn**: giới hạn dung lượng cho thư mục dữ liệu (mặc định 50 GB). Clip đã xong cũ nhất được xoá file trước; clip đang chờ bạn không bao giờ bị đụng tới.
 - 🎥 **Ghi livestream (mặc định tắt)**: vẫn có thể ghi live vào ring buffer và cắt theo chat ngay khi đang live (`live.enabled`).
 - 📤 **Đăng TikTok (thử nghiệm)** bằng 1 trong 3 chế độ: trình duyệt (Playwright, tài khoản bạn tự đăng nhập), API chính thức, hoặc dry-run (mặc định, chỉ ghi file).
