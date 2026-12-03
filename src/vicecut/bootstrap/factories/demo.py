@@ -5,7 +5,6 @@ used for UI work, Storybook, E2E and screenshots."""
 from __future__ import annotations
 
 import tempfile
-from datetime import datetime
 from functools import cached_property
 from pathlib import Path
 
@@ -42,23 +41,16 @@ from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings_tools import SettingsTools, SettingsToolsDeps
 from vicecut.bootstrap.engine_runtime import IdleEngineRuntime
 from vicecut.bootstrap.factories.demo_jobs import DemoRehookJob, DemoScanJob
-from vicecut.bootstrap.factories.demo_media import make_demo_clip
-from vicecut.bootstrap.factories.demo_samples import HASHTAGS, LIVE_NOW, REASONS, SAMPLES, SUGGESTED
+from vicecut.bootstrap.factories.demo_samples import LIVE_NOW, seed_channels, seed_clips
 from vicecut.bootstrap.factories.demo_setup import DemoWorld, demo_setup_parts
 from vicecut.bootstrap.factories.demo_videos import DemoVideoSearch, seed_found_videos
 from vicecut.bootstrap.factories.live_parts import publish_settings
 from vicecut.bootstrap.factories.setup_parts import SetupParts
 from vicecut.domain.accounts import AccountMethod, AccountStatus
 from vicecut.domain.app_settings import AppSettings
-from vicecut.domain.channels import ChannelStatus, FollowedChannel
 from vicecut.domain.models import (
     Channel,
-    LayoutKind,
     LiveStream,
-    MomentCandidate,
-    RenderedClip,
-    TimeWindow,
-    Verdict,
 )
 
 _STEP_S = 0.6
@@ -94,7 +86,7 @@ class DemoStudioAdapters:
     @cached_property
     def store(self) -> SqliteStore:
         store = SqliteStore(self._dir / "demo.db", self.clock)
-        _seed(store, self._dir / "clips" if self._with_media else None)
+        seed_clips(store, self._dir / "clips" if self._with_media else None)
         return store
 
     @cached_property
@@ -171,7 +163,7 @@ class DemoStudioAdapters:
     @cached_property
     def channel_repository(self) -> SqliteChannelRepository:
         repository = SqliteChannelRepository(self.database, self.clock)
-        _seed_channels(repository, self.clock.now(), self.ids)
+        seed_channels(repository, self.clock.now(), self.ids)
         return repository
 
     @cached_property
@@ -255,32 +247,3 @@ class _NoEnvironment:
 
     def get(self, name: str) -> str:
         return ""
-
-
-def _seed_channels(repository: SqliteChannelRepository, now: datetime, ids: UuidFactory) -> None:
-    followed = dict.fromkeys(name for name, *_ in SAMPLES)  # unique, in order
-    for i, name in enumerate(followed):
-        channel = Channel(f"UCdemo{i}", f"@demo{i}", name)
-        repository.save(FollowedChannel(ids.new_id(), channel, ChannelStatus.FOLLOWING, now))
-    for i, (name, note) in enumerate(SUGGESTED):
-        channel = Channel(f"UCsuggest{i}", f"@suggest{i}", name, auto_discovered=True)
-        status = ChannelStatus.SUGGESTED
-        repository.save(FollowedChannel(ids.new_id(), channel, status, now, note=note))
-
-
-def _seed(store: SqliteStore, clips_dir: Path | None) -> None:
-    """``clips_dir``: where to write placeholder videos (None = clips without a video file)."""
-    for i, (channel, hook, score, caption) in enumerate(SAMPLES):
-        stream = LiveStream(
-            f"demo{i}", Channel(f"UCdemo{i}", f"@demo{i}", channel), "Demo live", False
-        )
-        moment = MomentCandidate(
-            f"demo-clip-{i + 1}", stream, TimeWindow(60.0 * i, 60.0 * i + 45), 0.6 + i * 0.05
-        )
-        store.save_moment(moment)
-        video = (clips_dir or Path()) / f"demo-clip-{i + 1}.mp4"
-        if clips_dir is not None:
-            make_demo_clip(video, i, hook, channel)
-        clip = RenderedClip(moment.id, video, 45.0, LayoutKind.BLUR_BACKGROUND)
-        verdict = Verdict(score, hook, caption, HASHTAGS, "funny", REASONS[i])
-        store.save_clip(clip, verdict)
