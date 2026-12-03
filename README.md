@@ -44,8 +44,13 @@ Everything runs on your own machine with local AI models. The name nods at Vice 
 </p>
 <p align="center"><em>Paste a YouTube link and follow the scan stage by stage, from the first signal to the rendered clips.</em></p>
 
+<p align="center">
+  <img src="docs/images/keyboard.gif" alt="ViceCut Studio from the keyboard: the command palette, the clip table, a clip played with J, K and L, N for the next clip, A to approve, and the shortcut list" width="800">
+</p>
+<p align="center"><em>Keyboard first: Ctrl/Cmd+K to jump anywhere, J/K/L to scrub, N for the next clip, A to approve, ? for every shortcut.</em></p>
+
 > Every screenshot and recording here comes from the built-in demo mode (`vicecut serve --demo`): invented
-> streamers and clips, test-pattern videos, no real service called. The web UI is in English; everything the
+> streamers and clips, demo videos drawn by ffmpeg (no game footage), no real service called. The web UI is in English; everything the
 > audience sees (hooks, subtitles, captions, hashtags) is in Vietnamese.
 
 ## What it does
@@ -81,10 +86,13 @@ Everything runs on your own machine with local AI models. The name nods at Vice 
 
 | | |
 |---|---|
-| ![Dashboard: what needs you today, the latest clips and running jobs](docs/images/dashboard.png) | ![Discover: this week's GTA VI videos, sorted by how fast they are watched](docs/images/discover.png) |
-| ![A clip under review, with the post exactly as it will go out](docs/images/clip-review.png) | ![A scan on the Jobs page, stage by stage](docs/images/jobs.png) |
+| ![Dashboard: what needs you today, the latest clips and running jobs](docs/images/dashboard.png) | ![A clip under review: the video, the AI's reasons and the post exactly as it will go out](docs/images/clip-review.png) |
+| ![Clips: everything ViceCut made, by status, as stills](docs/images/clips.png) | ![The clip library as a table: hook, channel, score, length, date](docs/images/clips-table.png) |
+| ![The command palette: jump to a page or scan a pasted YouTube link](docs/images/palette.png) | ![Every keyboard shortcut, opened with ?](docs/images/shortcuts.png) |
+| ![Discover: this week's GTA VI videos as one list, sorted by how fast they are watched](docs/images/discover.png) | ![A scan on the Jobs page, stage by stage](docs/images/jobs.png) |
 | ![Publishing: the queue, with retry and a pause switch](docs/images/publishing.png) | ![Settings > Storage: the data folder against its limit](docs/images/storage.png) |
-| ![The setup wizard checks your system and suggests fixes](docs/images/wizard-system.png) | ![Clips: everything ViceCut made, by status](docs/images/clips.png) |
+| ![The light theme: the dashboard](docs/images/dashboard-light.png) | ![The light theme: a clip under review](docs/images/clip-review-light.png) |
+| ![On a phone: the dashboard with More open, and a clip under review](docs/images/phone.png) | ![The setup wizard checks your system and suggests fixes](docs/images/wizard-system.png) |
 
 ## Quick start
 

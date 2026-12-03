@@ -42,8 +42,13 @@ ViceCut gợi Vice City.
 </p>
 <p align="center"><em>Dán link YouTube và theo dõi từng bước quét, từ tín hiệu đầu tiên đến clip đã render.</em></p>
 
-> Mọi ảnh và video ở đây lấy từ chế độ demo có sẵn (`vicecut serve --demo`): streamer và clip giả, video mẫu,
-> không gọi dịch vụ thật nào. Giao diện web bằng tiếng Anh; những gì khán giả thấy (hook, phụ đề, caption,
+<p align="center">
+  <img src="docs/images/keyboard.gif" alt="Dùng ViceCut Studio bằng bàn phím: bảng lệnh, bảng clip, tua clip bằng J, K, L, N sang clip tiếp, A để duyệt và danh sách phím tắt" width="800">
+</p>
+<p align="center"><em>Bàn phím là chính: Ctrl/Cmd+K để nhảy tới bất kỳ đâu, J/K/L để tua, N sang clip tiếp, A để duyệt, ? xem mọi phím tắt.</em></p>
+
+> Mọi ảnh và video ở đây lấy từ chế độ demo có sẵn (`vicecut serve --demo`): streamer và clip giả, video demo do
+> ffmpeg vẽ (không dùng hình game), không gọi dịch vụ thật nào. Giao diện web bằng tiếng Anh; những gì khán giả thấy (hook, phụ đề, caption,
 > hashtag) bằng tiếng Việt.
 
 ## Tính năng
@@ -63,9 +68,13 @@ ViceCut gợi Vice City.
 
 | | |
 |---|---|
-| ![Dashboard](docs/images/dashboard.png) | ![Discover: video GTA VI trong tuần](docs/images/discover.png) |
-| ![Duyệt clip, kèm bài đăng thật](docs/images/clip-review.png) | ![Một lượt quét trên trang Jobs](docs/images/jobs.png) |
+| ![Dashboard: việc cần làm, clip mới nhất, tác vụ đang chạy](docs/images/dashboard.png) | ![Duyệt clip: video, lý do AI chọn và đúng bài sẽ đăng](docs/images/clip-review.png) |
+| ![Thư viện clip dạng ảnh, theo trạng thái](docs/images/clips.png) | ![Thư viện clip dạng bảng: hook, kênh, điểm, độ dài, ngày](docs/images/clips-table.png) |
+| ![Bảng lệnh: nhảy tới trang hoặc quét link YouTube vừa dán](docs/images/palette.png) | ![Mọi phím tắt, mở bằng phím ?](docs/images/shortcuts.png) |
+| ![Discover: video GTA VI trong tuần, xếp theo tốc độ được xem](docs/images/discover.png) | ![Một lượt quét trên trang Jobs](docs/images/jobs.png) |
 | ![Publishing: hàng đợi, thử lại và tạm dừng](docs/images/publishing.png) | ![Settings > Storage: dung lượng so với giới hạn](docs/images/storage.png) |
+| ![Giao diện sáng: Dashboard](docs/images/dashboard-light.png) | ![Giao diện sáng: duyệt clip](docs/images/clip-review-light.png) |
+| ![Trên điện thoại: Dashboard có menu More, và trang duyệt clip](docs/images/phone.png) | ![Trình cài đặt kiểm tra máy và gợi ý cách sửa](docs/images/wizard-system.png) |
 
 ## Cài đặt (máy local)
 

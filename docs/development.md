@@ -104,7 +104,7 @@ are. Do not call the real site from CI.
   `uv run --with pillow --with numpy python scripts/make_brand_assets.py` writes `docs/brand/logo.png`,
   the README logo, the GitHub social preview (`docs/brand/social-preview.png`, uploaded by hand under the
   repository's Settings > General) and the web icons in `web/public/`.
-- `python scripts/make_screenshots.py` regenerates every screenshot and both GIFs in `docs/images/` from
+- `python scripts/make_screenshots.py` regenerates every screenshot and GIF in `docs/images/` from
   `vicecut serve --demo` (build the web UI first). Never point it at real data.
 - `npm run test:visual` (in `web/`) compares eight main screens, in dark and light on a desktop and dark on
   a phone, with the screenshots recorded in `web/e2e/visual.spec.ts-snapshots/`. It runs on its own demo

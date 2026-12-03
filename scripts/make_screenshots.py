@@ -1,4 +1,4 @@
-"""Regenerate the screenshots and the demo GIF in docs/images from `vicecut serve --demo`.
+"""Regenerate the screenshots and the demo GIFs in docs/images from `vicecut serve --demo`.
 
     python scripts/make_screenshots.py
 
@@ -19,11 +19,11 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Page, ViewportSize, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "images"
-SIZE = {"width": 1280, "height": 800}
+SIZE: ViewportSize = {"width": 1280, "height": 800}
 PORT_APP, PORT_NEW = 8190, 8191
 
 
@@ -68,15 +68,7 @@ def app_screens(base: str) -> None:
         page.goto(base + "/clips")
         page.get_by_role("link", name="AI score").first.click()
         page.get_by_role("button", name="Approve clip").wait_for()
-        # The player shows a spinner until it has data: seek into the clip and wait for that frame.
-        page.evaluate(
-            """() => new Promise((done) => {
-                const video = document.querySelector('video');
-                video.addEventListener('seeked', () => done(), { once: true });
-                video.currentTime = 1.5;
-            })"""
-        )
-        page.wait_for_timeout(2000)  # the spinner fades out
+        settle_player(page)
         shot(page, "clip-review")
         page.goto(base + "/settings/ai")
         shot(page, "settings")
@@ -127,6 +119,117 @@ def wizard_screens(base: str) -> None:
         page.get_by_text("This computer:").wait_for()
         shot(page, "wizard-models")
         browser.close()
+
+
+def shell_screens(base: str) -> None:
+    """The command palette, the shortcut list and the clip library as a table."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport=SIZE)
+        page.goto(base + "/clips?view=table")
+        shot(page, "clips-table")
+        page.keyboard.press("Control+k")
+        page.get_by_role("combobox").fill("https://www.youtube.com/watch?v=demoGTA6vid")
+        page.get_by_role("option", name="Scan this video").wait_for()
+        shot(page, "palette")
+        page.keyboard.press("Escape")
+        page.get_by_role("dialog").wait_for(state="hidden")
+        page.keyboard.press("Shift+?")
+        page.get_by_role("dialog", name="Keyboard shortcuts").wait_for()
+        shot(page, "shortcuts")
+        browser.close()
+
+
+def light_screens(base: str) -> None:
+    """The light theme, picked in the theme menu (Studio opens dark)."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport=SIZE)
+        page.add_init_script("localStorage.setItem('vicecut.appearance', 'light')")
+        page.goto(base + "/")
+        shot(page, "dashboard-light")
+        page.goto(base + "/clips")
+        page.get_by_role("link", name="AI score").first.click()
+        page.get_by_role("button", name="Approve clip").wait_for()
+        settle_player(page)
+        shot(page, "clip-review-light")
+        browser.close()
+
+
+def phone_screens(base: str) -> None:
+    """Two phone screens side by side: the dashboard with More open, and a clip under review."""
+    ffmpeg = shutil.which("ffmpeg")
+    with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        page.goto(base + "/clips")
+        page.get_by_role("link", name="AI score").first.click()
+        page.get_by_role("button", name="Approve clip").wait_for()
+        settle_player(page)
+        page.screenshot(path=f"{tmp}/clip.png")
+        page.goto(base + "/")
+        page.wait_for_load_state("networkidle")
+        page.get_by_role("button", name="More").click()
+        page.get_by_role("menuitem", name="Settings").wait_for()
+        page.screenshot(path=f"{tmp}/home.png")
+        browser.close()
+        if ffmpeg is None:
+            print("ffmpeg not found: skipping phone.png")
+            return
+        side_by_side = (
+            "[0]pad=iw+48:ih:0:0:color=0x111110[a];[a][1]hstack,scale=iw/2:-1:flags=lanczos"
+        )
+        subprocess.run(
+            [ffmpeg, "-y", "-loglevel", "error", "-i", f"{tmp}/home.png", "-i", f"{tmp}/clip.png",
+             "-filter_complex", side_by_side, str(OUT / "phone.png")],
+            check=True,
+        )  # fmt: skip
+        print("wrote docs/images/phone.png")
+
+
+def settle_player(page: Page) -> None:
+    """The player shows a spinner until it has data: seek into the clip and let it fade."""
+    page.evaluate(
+        """() => new Promise((done) => {
+            const video = document.querySelector('video');
+            video.addEventListener('seeked', () => done(), { once: true });
+            video.currentTime = 1.5;
+        })"""
+    )
+    page.wait_for_timeout(2000)
+
+
+def keyboard_gif(base: str) -> None:
+    """Studio from the keyboard: the palette, the table, a clip, J/K/L, N, A and the shortcut list."""
+
+    def act(page: Page) -> None:
+        page.goto(base + "/")
+        page.wait_for_load_state("networkidle")
+        page.wait_for_timeout(900)
+        page.keyboard.press("Control+k")
+        page.get_by_role("combobox").press_sequentially("clips", delay=120)
+        page.wait_for_timeout(500)
+        page.keyboard.press("Enter")
+        page.get_by_role("radio", name="Table").click()
+        page.wait_for_timeout(1000)
+        page.get_by_role("table", name="Clips").get_by_role("rowheader").first.get_by_role(
+            "link"
+        ).click()
+        page.get_by_role("button", name="Approve clip").wait_for()
+        page.wait_for_timeout(900)
+        for key in ("k", "l", "l", "j"):
+            page.keyboard.press(key)
+            page.wait_for_timeout(500)
+        page.keyboard.press("n")
+        page.get_by_role("button", name="Approve clip").wait_for()
+        page.wait_for_timeout(900)
+        page.keyboard.press("a")
+        page.get_by_text("Approved.").wait_for()
+        page.wait_for_timeout(1000)
+        page.keyboard.press("Shift+?")
+        page.wait_for_timeout(1600)
+
+    record_gif(act, "keyboard.gif")
 
 
 def review_gif(base: str) -> None:
@@ -203,6 +306,11 @@ def record_gif(act: Callable[[Page], None], name: str) -> None:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    with demo_server(PORT_APP) as base:
+        shell_screens(base)
+        light_screens(base)
+        phone_screens(base)
+        keyboard_gif(base)  # approves a clip: before the screens that show the review queue
     with demo_server(PORT_APP) as base:
         app_screens(base)
         review_gif(base)
