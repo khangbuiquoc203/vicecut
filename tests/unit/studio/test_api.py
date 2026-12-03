@@ -54,7 +54,7 @@ def test_clip_list_detail_and_pagination(api: TestClient) -> None:
     rest = api.get("/api/v1/clips", params={"limit": 4, "cursor": page["next_cursor"]}).json()
     assert len(rest["items"]) == 2 and rest["next_cursor"] is None
     detail = api.get(f"/api/v1/clips/{page['items'][0]['id']}").json()
-    assert detail["hashtags"] == ["#demo", "#gaming"] and detail["media_url"] is None
+    assert detail["hashtags"] == ["#vicecity", "#streamerviet"] and detail["media_url"] is None
     assert all(item["media_url"] is None for item in page["items"])
 
 

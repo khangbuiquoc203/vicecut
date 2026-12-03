@@ -51,6 +51,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Dashboard to-dos are whole-row links. Screenshots of eight main screens are compared with recorded
   ones (`npm run test:visual`), so a change that breaks a layout is caught; the README images show the
   new look.
+- **Demo clips that look like ViceCut's output.** Demo mode no longer shows ffmpeg test patterns: each
+  clip is an invented sunset scene in the logo's colours (a banded retro sun, a lit skyline, a passing
+  car) with the hook on top, Vietnamese subtitles with the shouted word in yellow and the streamer
+  credit, drawn by ffmpeg in Be Vietnam Pro. No game footage or stream is used. Demo clips also carry
+  the reasons the AI would give instead of "Sample data".
 
 ### Security
 

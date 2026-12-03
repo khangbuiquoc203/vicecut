@@ -43,6 +43,7 @@ from vicecut.application.use_cases.settings_tools import SettingsTools, Settings
 from vicecut.bootstrap.engine_runtime import IdleEngineRuntime
 from vicecut.bootstrap.factories.demo_jobs import DemoRehookJob, DemoScanJob
 from vicecut.bootstrap.factories.demo_media import make_demo_clip
+from vicecut.bootstrap.factories.demo_samples import HASHTAGS, LIVE_NOW, REASONS, SAMPLES, SUGGESTED
 from vicecut.bootstrap.factories.demo_setup import DemoWorld, demo_setup_parts
 from vicecut.bootstrap.factories.demo_videos import DemoVideoSearch, seed_found_videos
 from vicecut.bootstrap.factories.live_parts import publish_settings
@@ -60,24 +61,7 @@ from vicecut.domain.models import (
     Verdict,
 )
 
-# Invented streamers and moments (no real person or channel).
-_SAMPLES = (
-    ("Mèo Lười Gaming", '"Ủa xe tôi đâu rồi"', 8, "Xe bay lên trời giữa phố =)))"),
-    ("Tí Tởn TV", "POV: 10 năm lái xe chưa đâm ai", 7, "Nói một đằng làm một nẻo 🤣"),
-    ("Bé Dâu Chơi Game", '"Tôi bấm nhầm nút nhảy anh em ạ"', 9, "Pha tự sát để đời"),
-    ("Anh Ba Gaming", '"Người yêu tôi là cái bàn phím"', 6, "FA lâu năm tâm sự"),
-    ("Mèo Lười Gaming", "Khi donate 50 đồng mà streamer cảm động", 7, "Tình cảm vô giá 😭"),
-    ("Tí Tởn TV", '"Tui hông sợ đâu mà"', 8, "Game kinh dị lúc nửa đêm"),
-)
 _STEP_S = 0.6
-_LIVE_NOW = (
-    ("Mèo Lười Gaming", "Hôm nay leo rank, ai vào xem đi", 2400),
-    ("Cô Ba Review", "Hỏi đáp cùng chị Ba", 860),
-)
-_SUGGESTED = (
-    ("Sóc Nâu Plays", "Live with 1,250 viewers: Đêm khuya chơi game kinh dị"),
-    ("Chú Tư Bình Luận", "Live with 640 viewers: Bình luận trận chung kết"),
-)
 
 
 class DemoStudioAdapters:
@@ -222,11 +206,11 @@ class DemoStudioAdapters:
     @cached_property
     def live_board(self) -> LiveBoard:
         board = LiveBoard(self.clock)
-        for i, (name, title, viewers) in enumerate(_LIVE_NOW):
+        for i, (name, title, viewers) in enumerate(LIVE_NOW):
             channel = Channel(f"UClive{i}", f"@live{i}", name, auto_discovered=i > 0)
             board.started(LiveStream(f"live{i}", channel, title, True, viewers))
         board.moment_detected("live0")
-        for i in range(len(_LIVE_NOW)):
+        for i in range(len(LIVE_NOW)):
             board.buffer_measured(f"live{i}", (4 - i) * 310_000_000)
             for _ in range(int(240 / (i + 1))):
                 board.chat_message(f"live{i}")
@@ -274,11 +258,11 @@ class _NoEnvironment:
 
 
 def _seed_channels(repository: SqliteChannelRepository, now: datetime, ids: UuidFactory) -> None:
-    followed = dict.fromkeys(name for name, *_ in _SAMPLES)  # unique, in order
+    followed = dict.fromkeys(name for name, *_ in SAMPLES)  # unique, in order
     for i, name in enumerate(followed):
         channel = Channel(f"UCdemo{i}", f"@demo{i}", name)
         repository.save(FollowedChannel(ids.new_id(), channel, ChannelStatus.FOLLOWING, now))
-    for i, (name, note) in enumerate(_SUGGESTED):
+    for i, (name, note) in enumerate(SUGGESTED):
         channel = Channel(f"UCsuggest{i}", f"@suggest{i}", name, auto_discovered=True)
         status = ChannelStatus.SUGGESTED
         repository.save(FollowedChannel(ids.new_id(), channel, status, now, note=note))
@@ -286,7 +270,7 @@ def _seed_channels(repository: SqliteChannelRepository, now: datetime, ids: Uuid
 
 def _seed(store: SqliteStore, clips_dir: Path | None) -> None:
     """``clips_dir``: where to write placeholder videos (None = clips without a video file)."""
-    for i, (channel, hook, score, caption) in enumerate(_SAMPLES):
+    for i, (channel, hook, score, caption) in enumerate(SAMPLES):
         stream = LiveStream(
             f"demo{i}", Channel(f"UCdemo{i}", f"@demo{i}", channel), "Demo live", False
         )
@@ -296,7 +280,7 @@ def _seed(store: SqliteStore, clips_dir: Path | None) -> None:
         store.save_moment(moment)
         video = (clips_dir or Path()) / f"demo-clip-{i + 1}.mp4"
         if clips_dir is not None:
-            make_demo_clip(video, i)
+            make_demo_clip(video, i, hook, channel)
         clip = RenderedClip(moment.id, video, 45.0, LayoutKind.BLUR_BACKGROUND)
-        verdict = Verdict(score, hook, caption, ("#demo", "#gaming"), "funny", "Sample data")
+        verdict = Verdict(score, hook, caption, HASHTAGS, "funny", REASONS[i])
         store.save_clip(clip, verdict)

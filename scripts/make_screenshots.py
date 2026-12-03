@@ -68,6 +68,15 @@ def app_screens(base: str) -> None:
         page.goto(base + "/clips")
         page.get_by_role("link", name="AI score").first.click()
         page.get_by_role("button", name="Approve clip").wait_for()
+        # The player shows a spinner until it has data: seek into the clip and wait for that frame.
+        page.evaluate(
+            """() => new Promise((done) => {
+                const video = document.querySelector('video');
+                video.addEventListener('seeked', () => done(), { once: true });
+                video.currentTime = 1.5;
+            })"""
+        )
+        page.wait_for_timeout(2000)  # the spinner fades out
         shot(page, "clip-review")
         page.goto(base + "/settings/ai")
         shot(page, "settings")
