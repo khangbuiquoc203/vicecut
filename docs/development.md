@@ -102,8 +102,10 @@ are. Do not call the real site from CI.
 
 - The logo has one source picture, `docs/brand/logo-source.png`. Every other size comes from it:
   `uv run --with pillow --with numpy python scripts/make_brand_assets.py` writes `docs/brand/logo.png`,
-  the README logo, the GitHub social preview (`docs/brand/social-preview.png`, uploaded by hand under the
-  repository's Settings > General) and the web icons in `web/public/`.
+  the README logo and the web icons in `web/public/`.
+- `python scripts/make_social_preview.py` writes the GitHub social preview (`docs/brand/social-preview.png`,
+  uploaded by hand under the repository's Settings > General) from the dashboard screenshot and a demo clip;
+  run it after `make_screenshots.py` (it reads the fonts and colours from `web/node_modules`).
 - `python scripts/make_screenshots.py` regenerates every screenshot and GIF in `docs/images/` from
   `vicecut serve --demo` (build the web UI first). Never point it at real data.
 - `npm run test:visual` (in `web/`) compares eight main screens, in dark and light on a desktop and dark on

@@ -13,7 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "brand" / "logo-source.png"
@@ -22,7 +22,7 @@ PUBLIC = ROOT / "web" / "public"
 OUTLINE_ABOVE = 150  # brightness (0-255) of the sticker's white outline
 SEAL = 6  # pixels the outline is thickened by to close its gaps (3 still leaks)
 EMBLEM_BOTTOM = 0.62  # the sun, palm and hat end about here; the word mark starts below
-INK = (16, 10, 26)  # the dark of the social card, a deep night purple
+INK = (16, 10, 26)  # the dark behind the Apple touch icon, a deep night purple
 
 
 def transparent(source: Image.Image) -> Image.Image:
@@ -79,42 +79,12 @@ def on_ink(image: Image.Image, size: int, margin: float) -> Image.Image:
     return canvas
 
 
-def social_card(logo: Image.Image) -> Image.Image:
-    """1280x640, GitHub's social preview: the logo on a night gradient with the tagline."""
-    width, height = 1280, 640
-    y = np.linspace(0, 1, height)[:, None]
-    top, bottom = np.array([34, 14, 52]), np.array(INK)
-    gradient = (top + (bottom - top) * y[..., None]).repeat(width, axis=1).astype(np.uint8)
-    card = Image.fromarray(gradient, "RGB").convert("RGBA")
-    mark = fit(logo, 470)
-    card.paste(mark, (90, (height - mark.height) // 2), mark)
-    draw = ImageDraw.Draw(card)
-    title, body = _font(64, bold=True), _font(32)
-    draw.text((620, 210), "ViceCut", font=title, fill=(255, 255, 255))
-    lines = ("GTA VI moments, found by AI,", "cut into 9:16 clips with", "Vietnamese subtitles.")
-    for i, line in enumerate(lines):
-        draw.text((620, 310 + i * 46), line, font=body, fill=(236, 214, 240))
-    draw.text((620, 470), "Self-hosted · open source · MIT", font=_font(24), fill=(255, 170, 120))
-    return card.convert("RGB")
-
-
-def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    names = ("segoeuib.ttf", "DejaVuSans-Bold.ttf") if bold else ("segoeui.ttf", "DejaVuSans.ttf")
-    for name in names:
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default(size)
-
-
 def main() -> int:
     logo = transparent(Image.open(SOURCE))
     mark = emblem(logo)
     outputs = {
         BRAND / "logo.png": fit(logo, 1024),
         BRAND / "logo-readme.png": fit(logo, 360),
-        BRAND / "social-preview.png": social_card(logo),
         PUBLIC / "favicon-32.png": fit(mark, 32),
         PUBLIC / "icon-192.png": fit(mark, 192),
         PUBLIC / "icon-512.png": fit(mark, 512),
