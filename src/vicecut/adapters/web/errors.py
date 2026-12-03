@@ -41,6 +41,9 @@ _STATUS: tuple[tuple[type[ViceCutError], int, str], ...] = (
     (ExternalServiceError, 502, "external_service"),
     (ViceCutError, 500, "internal"),
 )
+# An unexpected error's message was written for the log, not for the browser: it can carry paths or
+# a library's raw text. The details stay in the server log (and the Jobs page for a failed job).
+INTERNAL_DETAIL = "Something went wrong on the server. The details are in its log."
 
 
 def problem(
@@ -66,7 +69,8 @@ def problem_for(exc: ViceCutError, where: str = "") -> JSONResponse:
         if isinstance(exc, kind):
             if status >= 500:
                 log.warning("%s failed: %s", where, exc)
-            response = problem(status, type(exc).__name__, str(exc), code, _field_errors(exc))
+            detail = INTERNAL_DETAIL if code == "internal" else str(exc)
+            response = problem(status, type(exc).__name__, detail, code, _field_errors(exc))
             if isinstance(exc, RateLimitedError):
                 response.headers["Retry-After"] = str(exc.retry_after_s)
             return response
