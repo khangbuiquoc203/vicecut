@@ -50,7 +50,7 @@ online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders
 responsible for enforcement through GitHub's private vulnerability reporting on this repository (the
-"Security" tab) or by email to khangbuiquoc203@gmail.com. All complaints will be reviewed and investigated
+"Security" tab > "Report a vulnerability"; only the maintainers see it). All complaints will be reviewed and investigated
 promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.

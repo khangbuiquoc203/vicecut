@@ -3,8 +3,8 @@
 ## Reporting a vulnerability
 
 Please do not open a public issue for security problems. Use GitHub's private vulnerability reporting
-("Security" tab > "Report a vulnerability") on this repository. If private advisories are not enabled
-yet, email khangbuiquoc203@gmail.com and wait for a reply before disclosing the details. Include what
+("Security" tab > "Report a vulnerability") on this repository: only the maintainers see the report,
+and please wait for a reply before disclosing the details anywhere else. Include what
 you found, how to reproduce it, and which version or commit you tested. We aim to acknowledge a report
 within 7 days.
 
