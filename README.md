@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://pypi.org/project/vicecut/"><img alt="PyPI" src="https://img.shields.io/pypi/v/vicecut.svg?logo=pypi&logoColor=white"></a>
+  <a href="https://github.com/khangbuiquoc203/vicecut/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/khangbuiquoc203/vicecut.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555.svg">
@@ -109,6 +111,10 @@ downloads the AI models with a progress bar, and ends with a test clip). The com
 container too; for an NVIDIA GPU uncomment the `deploy` block in `docker-compose.yml`. Your data lives in
 `./workspace`.
 
+The image is also published ready-made for amd64 and arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1.0`
+(or `:latest`). To use it instead of building, set `image: ghcr.io/khangbuiquoc203/vicecut:0.1.0` on the
+`vicecut` service in `docker-compose.yml` and remove its `build` line.
+
 ### Try it without installing anything real
 
 ```bash
@@ -133,14 +139,13 @@ vicecut serve                                           # → http://127.0.0.1:8
 ```
 
 A wheel with the UI built in (no Node.js needed to install it) comes from `python scripts/build_release.py`
-or from the GitHub Release. Everything after that happens in the setup wizard. The full walkthrough is in
+or from the [GitHub Release](https://github.com/khangbuiquoc203/vicecut/releases/latest). Everything after that happens in the setup wizard. The full walkthrough is in
 [docs/getting-started.md](docs/getting-started.md).
 
 ### With pipx (no Node.js, no clone)
 
 ```bash
-pipx install vicecut                                   # once 0.1.0 is on PyPI
-pipx install ./vicecut-0.1.0-py3-none-any.whl          # or the wheel from a GitHub Release (UI included)
+pipx install vicecut                                   # from PyPI, web UI included
 vicecut serve
 ```
 

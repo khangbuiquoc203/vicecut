@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/khangbuiquoc203/vicecut/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://pypi.org/project/vicecut/"><img alt="PyPI" src="https://img.shields.io/pypi/v/vicecut.svg?logo=pypi&logoColor=white"></a>
+  <a href="https://github.com/khangbuiquoc203/vicecut/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/khangbuiquoc203/vicecut.svg"></a>
   <a href="LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB.svg?logo=python&logoColor=white">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-555.svg">
@@ -176,7 +178,7 @@ Lưu ý: **app chưa qua audit của TikTok chỉ đăng được ở chế đ�
 Giao diện web bằng tiếng Anh; nội dung clip (hook, phụ đề, caption, hashtag) vẫn là tiếng Việt.
 
 ```bash
-# bản wheel build bằng `python scripts/build_release.py` đã kèm sẵn giao diện (không cần Node.js để cài)
+pipx install vicecut           # cài từ PyPI, đã kèm sẵn giao diện (không cần Node.js, không cần clone)
 vicecut serve                  # dữ liệu thật → http://127.0.0.1:8080
 vicecut serve --demo           # dữ liệu giả lập, không gọi YouTube/Ollama/TikTok
 ```
@@ -220,6 +222,10 @@ Mở Studio, đăng nhập bằng mật khẩu đó rồi làm theo trình hư�
 clip thử đầu tiên). Dữ liệu nằm trong `./workspace`. Compose chỉ mở cổng trên máy này; muốn mở ra mạng LAN, sửa `ports`
 và giữ `VICECUT_PASSWORD`. Chế độ trình duyệt trong Docker cần `headless = true`; chạy `tiktok-login` trên máy có màn hình
 trước rồi chép `data/browser-profiles/<tài khoản>` vào `workspace/data/browser-profiles/`.
+
+Image dựng sẵn cho amd64 và arm64: `docker pull ghcr.io/khangbuiquoc203/vicecut:0.1.0` (hoặc `:latest`). Muốn dùng nó
+thay vì tự build, trong `docker-compose.yml` đặt `image: ghcr.io/khangbuiquoc203/vicecut:0.1.0` cho service `vicecut`
+và bỏ dòng `build`.
 
 ## Cấu hình quan trọng (`config.toml`)
 
