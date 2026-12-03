@@ -26,7 +26,8 @@ test("Ctrl+K jumps to a page and the tab title follows", async ({ page }) => {
   await expect(palette).toBeVisible();
   const found = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(found.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
-  await page.keyboard.type("publish");
+  await palette.getByRole("combobox").fill("publish");
+  await expect(palette.getByRole("option", { name: /Publishing/ })).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/queue$/);
   await expect(page).toHaveTitle("Publishing · ViceCut");

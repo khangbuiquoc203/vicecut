@@ -56,7 +56,9 @@ for (const look of LOOKS) {
       test(screen.name, async ({ page }, testInfo) => {
         const file = `${screen.name}-${look.name}.png`;
         const recorded = existsSync(testInfo.snapshotPath(file));
-        test.skip(!recorded && testInfo.config.updateSnapshots === "none", `no recorded screenshot for ${process.platform}`);
+        // Recorded only when asked (--update-snapshots); otherwise a platform without them skips.
+        const recording = testInfo.config.updateSnapshots === "all" || testInfo.config.updateSnapshots === "changed";
+        test.skip(!recorded && !recording, `no recorded screenshot for ${process.platform}`);
         await open(page, screen.path);
         await expect(page).toHaveScreenshot(file, { mask: moving(page), maxDiffPixelRatio: 0.02, animations: "disabled" });
       });
