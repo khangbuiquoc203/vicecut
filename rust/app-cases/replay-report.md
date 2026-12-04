@@ -1,9 +1,9 @@
 # App replay
 
-Build: `vicecut serve --demo --replayable --port '{port}'`
+Build: `'D:\GitHub\ViceCut\rust/app\target\debug\vicecut.exe'`
 
 Passed: 408/408
 
-Fallback rate: not reported by this build
+Fallback rate: 100.0% (408/408 cases answered by the original)
 
 Every case matches.

@@ -3,7 +3,7 @@
 The plan and the claims. Measured state comes from `rust-anything status`; this file says what is
 planned, who works on it, and where to read more.
 
-- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-018)
+- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-019)
 - Terms: [GLOSSARY.md](GLOSSARY.md)
 - Research: [research/](research/) (one file per heavy dependency)
 - Hand-off between sessions: `HANDOFF.md` (written at each checkpoint)
@@ -15,7 +15,7 @@ planned, who works on it, and where to read more.
 | 1. Decisions (rounds 1-2) | done |
 | 2. Research of heavy dependencies | done (claims re-checked against code and crates.io) |
 | 3. Record the app (`app record --http` on `vicecut serve --demo --replayable`), `app replay` 100 % | 408/408; jobs, SSE and media still to record |
-| 4. Front door (`app front-door`) | open |
+| 4. Front door (`app front-door`) | done: 408/408, fallback 100 % |
 | 5. Units by wave | open |
 | 6. Lift, shadow, cutover (ADR-009) | open |
 
