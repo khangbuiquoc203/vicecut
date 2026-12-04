@@ -10,9 +10,10 @@ import json
 import threading
 import urllib.error
 import urllib.request
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from http.client import HTTPMessage
+from typing import IO, Any, Protocol
 from urllib.parse import urlparse
 
 from vicecut.domain.errors import ExternalServiceError
@@ -67,11 +68,33 @@ class HostNotAllowedError(ExternalServiceError):
     """Raised when a request targets a host outside the allowlist."""
 
 
+class _AllowlistRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only to an allowed host: a redirect must not escape the allowlist."""
+
+    def __init__(self, check_host: Callable[[str], None]) -> None:
+        self._check_host = check_host
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: IO[bytes],
+        code: int,
+        msg: str,
+        headers: HTTPMessage,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        self._check_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class UrllibHttpClient:
-    """``HttpClient`` on urllib. Hosts match exactly or as a suffix (``.tiktokapis.com``)."""
+    """``HttpClient`` on urllib. Hosts match exactly or as a suffix (``.tiktokapis.com``).
+
+    Redirects are followed only to allowed hosts too."""
 
     def __init__(self, allowed_hosts: frozenset[str]) -> None:
         self._allowed = allowed_hosts
+        self._opener = urllib.request.build_opener(_AllowlistRedirects(self._check_host))
 
     def send(self, request: HttpRequest) -> HttpResponse:
         """One request with a hard deadline of ``DEADLINE_FACTOR`` x ``timeout_s`` in all.
@@ -106,7 +129,7 @@ class UrllibHttpClient:
             request.url, data=request.body, headers=dict(request.headers), method=request.method
         )
         try:
-            with urllib.request.urlopen(raw, timeout=request.timeout_s) as resp:  # noqa: S310
+            with self._opener.open(raw, timeout=request.timeout_s) as resp:
                 return HttpResponse(resp.status, resp.read(), dict(resp.headers.items()))
         except urllib.error.HTTPError as exc:
             body = exc.read()[:500]
@@ -123,7 +146,7 @@ class UrllibHttpClient:
             request.url, data=request.body, headers=dict(request.headers), method=request.method
         )
         try:
-            with urllib.request.urlopen(raw, timeout=request.timeout_s) as resp:  # noqa: S310
+            with self._opener.open(raw, timeout=request.timeout_s) as resp:
                 for line in resp:
                     text = line.decode("utf-8", errors="replace").strip()
                     if text:

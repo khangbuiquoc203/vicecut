@@ -5,6 +5,17 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **`vicecut serve --demo --replayable`**: the demo with a stopped clock and counting IDs, so it answers
+  the same way on every start. The Rust port records the API against it.
+
+### Security
+
+- **Redirects stay inside the allowlist.** The HTTP client followed a redirect to any host, so a server on
+  the allowlist could send a request (with its body) somewhere else. Every redirect is now checked against
+  the allowlist like the first request ([ADR 0016](docs/adr/0016-redirects-inside-the-allowlist.md)).
+
 ## [0.1.1] - 2026-12-04
 
 A maintenance release: no change to how clips are found, made or posted.
