@@ -31,7 +31,7 @@ from vicecut.adapters.storage.sqlite.studio_store import (
 from vicecut.adapters.system import SystemClock, UuidFactory
 from vicecut.adapters.tiktok.dry_run import DryRunPublisher
 from vicecut.application.live_board import LiveBoard
-from vicecut.application.ports import LlmProbeResult
+from vicecut.application.ports import Clock, IdFactory, LlmProbeResult
 from vicecut.application.publish import PublishService
 from vicecut.application.publish_router import UniformPublishers
 from vicecut.application.settings_runtime import SettingsHolder
@@ -72,11 +72,11 @@ class DemoStudioAdapters:
         self._holder = SettingsHolder()
 
     @cached_property
-    def clock(self) -> SystemClock:
+    def clock(self) -> Clock:
         return SystemClock()
 
     @cached_property
-    def ids(self) -> UuidFactory:
+    def ids(self) -> IdFactory:
         return UuidFactory()
 
     @cached_property
