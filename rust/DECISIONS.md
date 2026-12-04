@@ -190,6 +190,9 @@ ahead of the proxy, and `app replay` must stay at 100 % while the fallback rate 
 switch is `RUST_ANYTHING_UNIT_WEB=original`. Times use `chrono` (UTC `DateTime` and `TimeDelta`,
 like Python's aware `datetime` and `timedelta`). A value the Python settings already refuse may be
 refused by the Rust type instead (e.g. `NonZeroU32` for `publishing.max_per_day`, 1 to 50).
+Pure functions and value objects are also pinned by fixtures that `rust/tools/record_fixtures.py`
+records from the Python code on hard inputs (Vietnamese text, look-alike Unicode, edge numbers);
+CI fails when a fixture no longer matches the Python code.
 Consequences: `app wire` is not used, since it needs a crate made by `bridge`; `units.rs` stays as
 generated. CI (`.github/workflows/rust.yml`) runs fmt, clippy, tests on three systems,
 cargo-deny, and the replay through the front door.

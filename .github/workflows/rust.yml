@@ -69,6 +69,8 @@ jobs:
         with:
           workspaces: rust
       - run: pip install -e ..
+      - name: Rust test fixtures match what the Python domain answers
+        run: python tools/record_fixtures.py --check
       - run: cargo build -p vicecut --locked
       - name: Replay every recorded case through the front door
         working-directory: .

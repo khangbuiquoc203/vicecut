@@ -33,3 +33,5 @@ bring them. Naming rules first, so most terms need no row:
 | `PasswordHash` | The scrypt hash of the Studio password | `PasswordHash` |
 | `HardwareProfile` / `HardwareTier` | The machine's GPU and RAM, and the model tier picked from them | `HardwareProfile`, `HardwareTier` |
 | `CadencePolicy` | At most N posts in any rolling 24 h, spaced a minimum apart | `vicecut_domain::cadence::CadencePolicy` |
+| `SpeedEstimate` | Remaining-time estimate from a moving average of progress speed | `vicecut_domain::eta::SpeedEstimate` |
+| `mentions_gta6` | Whether a title or channel name is about GTA 6 | `vicecut_domain::topics::mentions_gta6` |

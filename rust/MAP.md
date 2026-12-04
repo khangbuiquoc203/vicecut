@@ -26,7 +26,7 @@ planned, who works on it, and where to read more.
 
 | Wave | Units | Lines | Checkpoint | State |
 | ---: | --- | ---: | --- | --- |
-| 0 | `domain/{cadence,errors,eta,language,settings_schema,topics}`, `application/queries/`, `application/use_cases/job_pools` | 370 | A (waves 0-3) | `domain/cadence` ported |
+| 0 | `domain/{cadence,errors,eta,language,settings_schema,topics}`, `application/queries/`, `application/use_cases/job_pools` | 370 | A (waves 0-3) | `domain/{cadence,errors,eta,topics}` ported |
 | 1 | `domain/{accounts,clip_appeal,clip_budget,engine,health,hooks,models,passwords,progress,retry,scanned_videos,screen,settings_validation,signals,storage_policy}`, `adapters/` (root) | 1,160 | A | open |
 | 2 | `domain/{clip_trim,clips,comment_signals,found_videos,heatmap,hook_policy,jobs,loudness,post_text,profanity,progress_codec,region_model,spike,subtitles,transcript_lines,video}`, `application/ports/{auth,health,screen}` | 1,560 | A | open |
 | 3 | `domain/{audience_evidence,clip_publishing,hook_heuristics,region_merge,scoring,settings_videos,speech_moments}`, `application/ports/videos` | 410 | A | open |
