@@ -176,3 +176,20 @@ file is deleted at the lift (ADR-009). Everything else in `rust/` follows ADR-00
 still passes `cargo fmt --check` and `cargo clippy -- -D warnings`.
 Consequences: The proxy is not shipped in a release. Cookie `expires=` values written by the web
 framework from the wall clock are normalized in the recording (`cookie-expires`).
+
+## ADR-020: How a ported layer is proved
+Status: accepted (2026-12-04)
+Context: `rust-anything bridge` proves one unit through PyO3 bindings, but it refuses every export
+that must stay in Python, and every `@dataclass` class is one: `bridge` on `domain/cadence.py`
+answers "CadencePolicy (class: decorated with `@dataclass`...) must stay in Python". Nearly the whole
+domain is dataclasses. The whole-app guide covers this case: record the app instead.
+Decision: A module is proved twice. (1) Its Python tests are translated into Rust tests, written
+before the code, in the matching crate of ADR-006 (`vicecut-domain`, `vicecut-application`,
+`vicecut-adapters`). (2) Once a route only needs ported code, it is routed in `rust/app/src/ported.rs`
+ahead of the proxy, and `app replay` must stay at 100 % while the fallback rate goes down. The kill
+switch is `RUST_ANYTHING_UNIT_WEB=original`. Times use `chrono` (UTC `DateTime` and `TimeDelta`,
+like Python's aware `datetime` and `timedelta`). A value the Python settings already refuse may be
+refused by the Rust type instead (e.g. `NonZeroU32` for `publishing.max_per_day`, 1 to 50).
+Consequences: `app wire` is not used, since it needs a crate made by `bridge`; `units.rs` stays as
+generated. CI (`.github/workflows/rust.yml`) runs fmt, clippy, tests on three systems,
+cargo-deny, and the replay through the front door.

@@ -12,7 +12,8 @@
     "{port}"
   ],
   "normalizers": {
-    "cookie-expires": "expires=[A-Za-z]{3}, \\d{2} [A-Za-z]{3} \\d{4} \\d{2}:\\d{2}:\\d{2} GMT"
+    "cookie-expires": "expires=[A-Za-z]{3}, \\d{2} [A-Za-z]{3} \\d{4} \\d{2}:\\d{2}:\\d{2} GMT",
+    "demo-data-dir": "\"key\":\"data_dir\",\"value\":\"[^\"]*\""
   },
   "timeout_secs": 60,
   "http": {

@@ -57,3 +57,4 @@ Thumbs.db
 
 # Rust build output
 target/
+rust/app-cases/replay-report.md

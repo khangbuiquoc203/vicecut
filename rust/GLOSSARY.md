@@ -32,3 +32,4 @@ bring them. Naming rules first, so most terms need no row:
 | `SecretName` | The name of a value in the Fernet vault; values are never returned | `SecretName` |
 | `PasswordHash` | The scrypt hash of the Studio password | `PasswordHash` |
 | `HardwareProfile` / `HardwareTier` | The machine's GPU and RAM, and the model tier picked from them | `HardwareProfile`, `HardwareTier` |
+| `CadencePolicy` | At most N posts in any rolling 24 h, spaced a minimum apart | `vicecut_domain::cadence::CadencePolicy` |

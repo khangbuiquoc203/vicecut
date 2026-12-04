@@ -1,0 +1,15 @@
+[package]
+name = "vicecut-domain"
+version = "0.0.0"
+description = "ViceCut's business rules: pure, no I/O, no clock, no logging"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+
+[lints]
+workspace = true
