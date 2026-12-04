@@ -1,6 +1,6 @@
 too-many-arguments-threshold = 4
 too-many-lines-threshold = 25
-doc-valid-idents = ["ViceCut", "TikTok", "YouTube", ".."]
+doc-valid-idents = ["ViceCut", "TikTok", "YouTube", "YouTubers", ".."]
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-panic-in-tests = true
