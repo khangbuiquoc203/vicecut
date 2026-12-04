@@ -17,6 +17,7 @@ from vicecut.bootstrap.config import load_config
 from vicecut.bootstrap.container import Container
 from vicecut.bootstrap.factories import StudioAdapters
 from vicecut.bootstrap.factories.demo import DemoStudioAdapters
+from vicecut.bootstrap.factories.demo_replayable import ReplayableDemoAdapters
 from vicecut.bootstrap.factories.real import RealStudioAdapters
 from vicecut.bootstrap.init_config import ensure_config
 from vicecut.bootstrap.studio import Studio, build_studio, check_bind
@@ -78,6 +79,11 @@ def add_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> No
         action="store_true",
         help="with --demo: behave like a new installation, so the setup wizard can be tried",
     )
+    serve.add_argument(
+        "--replayable",
+        action="store_true",
+        help="with --demo: a stopped clock and counting IDs, the same answers on every start",
+    )
     serve.set_defaults(handler=cmd_serve)
     password = sub.add_parser("set-password", help="protect Studio with a password")
     password.set_defaults(handler=cmd_set_password)
@@ -90,8 +96,14 @@ def _studio(args: argparse.Namespace) -> Studio:
     if not args.demo and ensure_config(Path(args.config), os.environ):
         print(f"Created {args.config} with the default settings (change them in Studio).")
     adapters: StudioAdapters = (
-        DemoStudioAdapters(first_run=args.first_run, with_media=True)
+        demo_adapters(args)
         if args.demo
         else RealStudioAdapters(Container(load_config(Path(args.config))))
     )
     return build_studio(adapters, demo=args.demo, bind=f"{args.host}:{args.port}")
+
+
+def demo_adapters(args: argparse.Namespace) -> DemoStudioAdapters:
+    if args.replayable:
+        return ReplayableDemoAdapters()
+    return DemoStudioAdapters(first_run=args.first_run, with_media=True)

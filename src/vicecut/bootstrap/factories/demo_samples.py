@@ -8,7 +8,7 @@ from pathlib import Path
 
 from vicecut.adapters.storage.sqlite import SqliteStore
 from vicecut.adapters.storage.sqlite.channel_store import SqliteChannelRepository
-from vicecut.adapters.system import UuidFactory
+from vicecut.application.ports import IdFactory
 from vicecut.bootstrap.factories.demo_media import make_demo_clip
 from vicecut.domain.channels import ChannelStatus, FollowedChannel
 from vicecut.domain.models import (
@@ -50,7 +50,7 @@ SUGGESTED = (
 )
 
 
-def seed_channels(repository: SqliteChannelRepository, now: datetime, ids: UuidFactory) -> None:
+def seed_channels(repository: SqliteChannelRepository, now: datetime, ids: IdFactory) -> None:
     followed = dict.fromkeys(name for name, *_ in SAMPLES)  # unique, in order
     for i, name in enumerate(followed):
         channel = Channel(f"UCdemo{i}", f"@demo{i}", name)
