@@ -3,7 +3,7 @@
 The plan and the claims. Measured state comes from `rust-anything status`; this file says what is
 planned, who works on it, and where to read more.
 
-- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-019)
+- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-020)
 - Terms: [GLOSSARY.md](GLOSSARY.md)
 - Research: [research/](research/) (one file per heavy dependency)
 - Hand-off between sessions: `HANDOFF.md` (written at each checkpoint)
@@ -16,7 +16,7 @@ planned, who works on it, and where to read more.
 | 2. Research of heavy dependencies | done (claims re-checked against code and crates.io) |
 | 3. Record the app (`app record --http` on `vicecut serve --demo --replayable`), `app replay` 100 % | 408/408; jobs, SSE and media still to record |
 | 4. Front door (`app front-door`) | done: 408/408, fallback 100 % |
-| 5. Units by wave | open |
+| 5. Units by wave | in progress: fallback 99.8 % (407/408) |
 | 6. Lift, shadow, cutover (ADR-009) | open |
 
 ## Units
@@ -26,7 +26,7 @@ planned, who works on it, and where to read more.
 
 | Wave | Units | Lines | Checkpoint | State |
 | ---: | --- | ---: | --- | --- |
-| 0 | `domain/{cadence,errors,eta,language,settings_schema,topics}`, `application/queries/`, `application/use_cases/job_pools` | 370 | A (waves 0-3) | open |
+| 0 | `domain/{cadence,errors,eta,language,settings_schema,topics}`, `application/queries/`, `application/use_cases/job_pools` | 370 | A (waves 0-3) | `domain/cadence` ported |
 | 1 | `domain/{accounts,clip_appeal,clip_budget,engine,health,hooks,models,passwords,progress,retry,scanned_videos,screen,settings_validation,signals,storage_policy}`, `adapters/` (root) | 1,160 | A | open |
 | 2 | `domain/{clip_trim,clips,comment_signals,found_videos,heatmap,hook_policy,jobs,loudness,post_text,profanity,progress_codec,region_model,spike,subtitles,transcript_lines,video}`, `application/ports/{auth,health,screen}` | 1,560 | A | open |
 | 3 | `domain/{audience_evidence,clip_publishing,hook_heuristics,region_merge,scoring,settings_videos,speech_moments}`, `application/ports/videos` | 410 | A | open |
@@ -40,3 +40,9 @@ planned, who works on it, and where to read more.
 | 11 | `adapters/{health,llm}`, `adapters/web` + routers (tangled) | 2,736 | I | open |
 | 12 | `bootstrap/` + factories (tangled) | 3,481 | J | open |
 | 13 | `scripts/` | 845 | - | kept in Python (ADR-001) |
+
+## Routes answered by Rust
+
+| Route | Crate | Since |
+| --- | --- | --- |
+| `GET /api/v1/healthz` (with the security headers layer) | `vicecut-adapters::web` | wave 0 |
