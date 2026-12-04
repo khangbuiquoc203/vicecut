@@ -27,10 +27,11 @@ A maintenance release: no change to how clips are found, made or posted.
   ViceCut ships). The licence check reads `web/package-lock.json` instead of running
   `license-checker-rseidelsohn`, and Storybook's docgen plugin is pinned to a release without
   `glob`/`minimatch`. `npm audit` reports nothing.
-- **Unexpected server errors no longer reach the browser verbatim** (found by CodeQL). An API answer
-  with status 500 says that something went wrong and points to the server log; the message itself,
-  which can carry file paths or a library's raw text, stays in the log. Errors from an outside
-  service (502) still say which service failed.
+- **Error messages stay in the server log where they could leak** (found by CodeQL). Before sign-in,
+  the API answers with fixed text per kind of failure ("Sign in to continue.", a missing security
+  token, too many attempts) instead of the error's own message. For a signed-in user, an unexpected
+  error (500) says that something went wrong and points to the log; errors from an outside service
+  (502) still say which service failed.
 - **Supply-chain checks.** Every GitHub Action is pinned to a commit and the Docker base images to a
   digest, CodeQL scans the Python and TypeScript code, and OpenSSF Scorecard rates the repository
   (badge in the README).
