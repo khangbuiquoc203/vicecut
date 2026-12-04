@@ -7,7 +7,7 @@ from collections.abc import Awaitable, Callable
 from fastapi import Request, Response
 
 from vicecut.adapters.web.deps import WebDeps
-from vicecut.adapters.web.errors import problem_for
+from vicecut.adapters.web.errors import guard_problem
 from vicecut.application.use_cases.auth import SESSION_IDLE, SessionTicket
 from vicecut.domain.errors import ViceCutError
 
@@ -36,7 +36,7 @@ def auth_guard(
                     mutating=request.method not in SAFE_METHODS,
                 )
             except ViceCutError as exc:
-                return problem_for(exc, f"{request.method} {path}")
+                return guard_problem(exc, f"{request.method} {path}")
         return await call_next(request)
 
     return guard

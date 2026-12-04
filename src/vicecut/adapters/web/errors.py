@@ -63,18 +63,43 @@ def _field_errors(exc: Exception) -> list[dict[str, str]] | None:
     return [{"path": e.path, "code": e.code, "message": e.message} for e in exc.errors]
 
 
-def problem_for(exc: ViceCutError, where: str = "") -> JSONResponse:
-    """The RFC 9457 response for a domain/application error (shared with the auth middleware)."""
+def _status_of(exc: ViceCutError) -> tuple[int, str]:
     for kind, status, code in _STATUS:
         if isinstance(exc, kind):
-            if status >= 500:
-                log.warning("%s failed: %s", where, exc)
-            detail = INTERNAL_DETAIL if code == "internal" else str(exc)
-            response = problem(status, type(exc).__name__, detail, code, _field_errors(exc))
-            if isinstance(exc, RateLimitedError):
-                response.headers["Retry-After"] = str(exc.retry_after_s)
-            return response
+            return status, code
     raise exc  # pragma: no cover - _STATUS ends with ViceCutError
+
+
+def _with_retry(response: JSONResponse, exc: ViceCutError) -> JSONResponse:
+    if isinstance(exc, RateLimitedError):
+        response.headers["Retry-After"] = str(exc.retry_after_s)
+    return response
+
+
+def problem_for(exc: ViceCutError, where: str = "") -> JSONResponse:
+    """The RFC 9457 response for an error raised while serving a signed-in request."""
+    status, code = _status_of(exc)
+    if status >= 500:
+        log.warning("%s failed: %s", where, exc)
+    detail = INTERNAL_DETAIL if code == "internal" else str(exc)
+    return _with_retry(problem(status, type(exc).__name__, detail, code, _field_errors(exc)), exc)
+
+
+# Before sign-in nobody is known yet, so the answer is fixed text per kind of failure: nothing of
+# the error's own message (which is written for the log) reaches an anonymous caller.
+_GUARD_TEXT = {
+    "unauthenticated": ("Unauthenticated", "Sign in to continue."),
+    "csrf": ("Forbidden", "The request is missing its security token. Reload the page."),
+    "rate_limited": ("Too many attempts", "Too many attempts. Wait a little and try again."),
+}
+
+
+def guard_problem(exc: ViceCutError, where: str = "") -> JSONResponse:
+    """The RFC 9457 response of the auth guard, for a request that is not signed in yet."""
+    status, code = _status_of(exc)
+    log.log(logging.WARNING if status >= 500 else logging.DEBUG, "%s refused: %s", where, exc)
+    title, detail = _GUARD_TEXT.get(code, ("Server error", INTERNAL_DETAIL))
+    return _with_retry(problem(status, title, detail, code), exc)
 
 
 def install_error_handlers(app: FastAPI) -> None:
