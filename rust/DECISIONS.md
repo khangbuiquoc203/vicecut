@@ -162,3 +162,17 @@ Status: accepted (2026-12-04)
 Context: The Python client followed redirects to any host (fixed, project ADR 0016).
 Decision: The Rust client is reqwest 0.13 (rustls) behind a wrapper with the allowlist, a redirect
 policy that checks every hop, a per-read timeout and a hard deadline of twice the timeout.
+
+## ADR-019: The generated fallback is temporary tooling
+Status: accepted (2026-12-04)
+Context: `rust-anything app front-door` scaffolds `rust/app`. Its `src/original.rs` (574 lines)
+starts the Python app and proxies every route no unit answers; it stops the process with `expect`
+and `panic!` when the original cannot start. On Windows the scaffold first ran `vicecut`, which
+resolved to the front door's own `vicecut.exe` and started itself again and again.
+Decision: The original is run as `python -m vicecut serve --demo --replayable --port {port}`, so its
+name never collides with the Rust binary. `original.rs` is exempt from the module-size and no-panic
+rules of ADR-006: it is test tooling, a failure to start the original is fatal by design, and the
+file is deleted at the lift (ADR-009). Everything else in `rust/` follows ADR-006, and `rust/app`
+still passes `cargo fmt --check` and `cargo clippy -- -D warnings`.
+Consequences: The proxy is not shipped in a release. Cookie `expires=` values written by the web
+framework from the wall clock are normalized in the recording (`cookie-expires`).
