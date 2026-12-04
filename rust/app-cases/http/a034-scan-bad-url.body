@@ -1,0 +1,1 @@
+{"detail":[{"type":"string_too_short","loc":["body","url"],"msg":"String should have at least 10 characters","input":"short","ctx":{"min_length":10}},{"type":"less_than_equal","loc":["body","max_clips"],"msg":"Input should be less than or equal to 40","input":99,"ctx":{"le":40}}]}

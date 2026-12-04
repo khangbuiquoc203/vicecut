@@ -1,0 +1,108 @@
+{"name": "a001-healthz", "method": "GET", "path": "/api/v1/healthz", "headers": {}}
+{"name": "a002-version", "method": "GET", "path": "/api/v1/version", "headers": {}}
+{"name": "a003-system-info", "method": "GET", "path": "/api/v1/system/info", "headers": {}}
+{"name": "a004-engine", "method": "GET", "path": "/api/v1/engine", "headers": {}}
+{"name": "a005-moment-sources", "method": "GET", "path": "/api/v1/stats/moment-sources", "headers": {}}
+{"name": "a006-dashboard", "method": "GET", "path": "/api/v1/dashboard/summary", "headers": {}}
+{"name": "a007-auth-session", "method": "GET", "path": "/api/v1/auth/session", "headers": {}}
+{"name": "a008-clips", "method": "GET", "path": "/api/v1/clips", "headers": {}}
+{"name": "a009-clips-page", "method": "GET", "path": "/api/v1/clips?limit=2", "headers": {}}
+{"name": "a010-clips-status", "method": "GET", "path": "/api/v1/clips?status=rendered", "headers": {}}
+{"name": "a011-clip", "method": "GET", "path": "/api/v1/clips/demo-clip-1", "headers": {}}
+{"name": "a012-clip-missing", "method": "GET", "path": "/api/v1/clips/nope", "headers": {}}
+{"name": "a013-clip-preview", "method": "GET", "path": "/api/v1/clips/demo-clip-1/post-preview", "headers": {}}
+{"name": "a014-clip-media-missing", "method": "GET", "path": "/api/v1/clips/demo-clip-1/versions/1/media", "headers": {}}
+{"name": "a015-clip-thumb", "method": "GET", "path": "/api/v1/clips/demo-clip-1/versions/1/thumbnail", "headers": {}}
+{"name": "a016-publications", "method": "GET", "path": "/api/v1/publications", "headers": {}}
+{"name": "a017-channels", "method": "GET", "path": "/api/v1/channels", "headers": {}}
+{"name": "a018-accounts", "method": "GET", "path": "/api/v1/accounts", "headers": {}}
+{"name": "a019-sessions", "method": "GET", "path": "/api/v1/sessions", "headers": {}}
+{"name": "a020-health", "method": "GET", "path": "/api/v1/health", "headers": {}}
+{"name": "a021-setup", "method": "GET", "path": "/api/v1/setup", "headers": {}}
+{"name": "a022-setup-reco", "method": "GET", "path": "/api/v1/setup/recommendation", "headers": {}}
+{"name": "a023-settings", "method": "GET", "path": "/api/v1/settings", "headers": {}}
+{"name": "a024-settings-schema", "method": "GET", "path": "/api/v1/settings/schema", "headers": {}}
+{"name": "a025-settings-presets", "method": "GET", "path": "/api/v1/settings/presets", "headers": {}}
+{"name": "a026-settings-history", "method": "GET", "path": "/api/v1/settings/history", "headers": {}}
+{"name": "a027-settings-system", "method": "GET", "path": "/api/v1/settings/system", "headers": {}}
+{"name": "a028-secrets", "method": "GET", "path": "/api/v1/secrets", "headers": {}}
+{"name": "a029-jobs", "method": "GET", "path": "/api/v1/jobs", "headers": {}}
+{"name": "a030-job-missing", "method": "GET", "path": "/api/v1/jobs/nope", "headers": {}}
+{"name": "a031-videos-found", "method": "GET", "path": "/api/v1/videos/found", "headers": {}}
+{"name": "a032-storage", "method": "GET", "path": "/api/v1/storage", "headers": {}}
+{"name": "a033-unknown-route", "method": "GET", "path": "/api/v1/nope", "headers": {}}
+{"name": "a034-scan-bad-url", "method": "POST", "path": "/api/v1/scans", "headers": {"Content-Type": "application/json"}, "body": "{\"url\": \"short\", \"max_clips\": 99}"}
+{"name": "a035-scan-no-body", "method": "POST", "path": "/api/v1/scans", "headers": {"Content-Type": "application/json"}, "body": "{}"}
+{"name": "a036-account-bad-name", "method": "POST", "path": "/api/v1/accounts", "headers": {"Content-Type": "application/json"}, "body": "{\"name\": \"../evil\", \"method\": \"browser\"}"}
+{"name": "a037-account-bad-method", "method": "POST", "path": "/api/v1/accounts", "headers": {"Content-Type": "application/json"}, "body": "{\"name\": \"ok\", \"method\": \"telepathy\"}"}
+{"name": "a038-account-duplicate", "method": "POST", "path": "/api/v1/accounts", "headers": {"Content-Type": "application/json"}, "body": "{\"name\": \"main\", \"method\": \"browser\"}"}
+{"name": "a039-clip-caption-too-long", "method": "PATCH", "path": "/api/v1/clips/demo-clip-1", "headers": {"Content-Type": "application/json"}, "body": "{\"caption\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"hashtags\": []}"}
+{"name": "a040-clip-patch-missing", "method": "PATCH", "path": "/api/v1/clips/nope", "headers": {"Content-Type": "application/json"}, "body": "{\"caption\": \"a\", \"hashtags\": []}"}
+{"name": "a041-rehook-missing", "method": "POST", "path": "/api/v1/clips/nope:rehook", "headers": {}}
+{"name": "a042-publication-retry-missing", "method": "POST", "path": "/api/v1/publications/nope:retry", "headers": {}}
+{"name": "a043-ollama-bad-model", "method": "POST", "path": "/api/v1/models/ollama:pull", "headers": {"Content-Type": "application/json"}, "body": "{\"model\": \"two words\"}"}
+{"name": "a044-setup-bad-step", "method": "PUT", "path": "/api/v1/setup", "headers": {"Content-Type": "application/json"}, "body": "{\"step\": \"party\"}"}
+{"name": "a045-secret-bad-name", "method": "PUT", "path": "/api/v1/secrets/nope", "headers": {"Content-Type": "application/json"}, "body": "{\"value\": \"x\"}"}
+{"name": "a046-settings-patch-no-ifmatch", "method": "PATCH", "path": "/api/v1/settings", "headers": {"Content-Type": "application/json"}, "body": "{\"detection\": {\"debounce_s\": 50.0}}"}
+{"name": "a047-settings-patch-stale", "method": "PATCH", "path": "/api/v1/settings", "headers": {"If-Match": "\"9\"", "Content-Type": "application/json"}, "body": "{\"detection\": {\"debounce_s\": 50.0}}"}
+{"name": "a048-preset-unknown", "method": "POST", "path": "/api/v1/settings:apply-preset", "headers": {"Content-Type": "application/json"}, "body": "{\"preset\": \"wild\"}"}
+{"name": "a049-password-short", "method": "PUT", "path": "/api/v1/auth/password", "headers": {"Content-Type": "application/json"}, "body": "{\"new_password\": \"short\"}"}
+{"name": "a050-engine-stop-stopped", "method": "POST", "path": "/api/v1/engine:stop", "headers": {}}
+{"name": "a051-json-broken", "method": "POST", "path": "/api/v1/channels", "headers": {"Content-Type": "application/json"}, "body": "{not json"}
+{"name": "a052-engine-start", "method": "POST", "path": "/api/v1/engine:start", "headers": {}}
+{"name": "a053-engine-after-start", "method": "GET", "path": "/api/v1/engine", "headers": {}}
+{"name": "a054-engine-restart", "method": "POST", "path": "/api/v1/engine:restart", "headers": {}}
+{"name": "a055-engine-stop", "method": "POST", "path": "/api/v1/engine:stop", "headers": {}}
+{"name": "a056-clip-patch", "method": "PATCH", "path": "/api/v1/clips/demo-clip-3", "headers": {"Content-Type": "application/json"}, "body": "{\"caption\": \"Pha xử lý đỉnh cao 🔥\", \"hashtags\": [\"gta6\", \"vicecity\"]}"}
+{"name": "a057-clip-approve", "method": "POST", "path": "/api/v1/clips/demo-clip-1:approve", "headers": {}}
+{"name": "a058-clip-reject", "method": "POST", "path": "/api/v1/clips/demo-clip-2:reject", "headers": {}}
+{"name": "a059-clip-reopen", "method": "POST", "path": "/api/v1/clips/demo-clip-2:reopen", "headers": {}}
+{"name": "a060-clip-approve-again", "method": "POST", "path": "/api/v1/clips/demo-clip-1:approve", "headers": {}}
+{"name": "a061-clip-rehook", "method": "POST", "path": "/api/v1/clips/demo-clip-4:rehook", "headers": {}}
+{"name": "a062-publications-after", "method": "GET", "path": "/api/v1/publications", "headers": {}}
+{"name": "a063-channel-add", "method": "POST", "path": "/api/v1/channels", "headers": {"Content-Type": "application/json"}, "body": "{\"ref\": \"@kenhmoi\", \"name\": \"\"}"}
+{"name": "a064-channel-priority", "method": "PATCH", "path": "/api/v1/channels/000000000001", "headers": {"Content-Type": "application/json"}, "body": "{\"priority\": 5}"}
+{"name": "a065-channel-priority-bad", "method": "PATCH", "path": "/api/v1/channels/000000000001", "headers": {"Content-Type": "application/json"}, "body": "{\"priority\": 99}"}
+{"name": "a066-channel-pause", "method": "POST", "path": "/api/v1/channels/000000000002:pause", "headers": {}}
+{"name": "a067-channel-follow", "method": "POST", "path": "/api/v1/channels/000000000005:follow", "headers": {}}
+{"name": "a068-channel-ignore", "method": "POST", "path": "/api/v1/channels/000000000006:ignore", "headers": {}}
+{"name": "a069-channel-block", "method": "POST", "path": "/api/v1/channels/000000000003:block", "headers": {}}
+{"name": "a070-channel-delete", "method": "DELETE", "path": "/api/v1/channels/000000000004", "headers": {}}
+{"name": "a071-channel-delete-missing", "method": "DELETE", "path": "/api/v1/channels/nope", "headers": {}}
+{"name": "a072-channels-after", "method": "GET", "path": "/api/v1/channels", "headers": {}}
+{"name": "a073-account-add", "method": "POST", "path": "/api/v1/accounts", "headers": {"Content-Type": "application/json"}, "body": "{\"name\": \"second\", \"method\": \"official\"}"}
+{"name": "a074-account-verify", "method": "POST", "path": "/api/v1/accounts/000000000007:verify", "headers": {}}
+{"name": "a075-account-delete-missing", "method": "DELETE", "path": "/api/v1/accounts/nope", "headers": {}}
+{"name": "a076-accounts-after", "method": "GET", "path": "/api/v1/accounts", "headers": {}}
+{"name": "a077-video-dismiss", "method": "POST", "path": "/api/v1/videos/found/demoGta6a01:dismiss", "headers": {}}
+{"name": "a078-video-restore", "method": "POST", "path": "/api/v1/videos/found/demoGta6a01:restore", "headers": {}}
+{"name": "a079-video-search", "method": "POST", "path": "/api/v1/videos:search", "headers": {}}
+{"name": "a080-video-scan", "method": "POST", "path": "/api/v1/videos/found/demoGta6a01:scan", "headers": {}}
+{"name": "a081-scan-url", "method": "POST", "path": "/api/v1/scans", "headers": {"Content-Type": "application/json"}, "body": "{\"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\", \"max_clips\": 2}"}
+{"name": "a082-jobs-after", "method": "GET", "path": "/api/v1/jobs", "headers": {}}
+{"name": "a083-health-run", "method": "POST", "path": "/api/v1/health:run", "headers": {}}
+{"name": "a084-setup-step", "method": "PUT", "path": "/api/v1/setup", "headers": {"Content-Type": "application/json"}, "body": "{\"step\": \"models\"}"}
+{"name": "a085-setup-reopen", "method": "POST", "path": "/api/v1/setup:reopen", "headers": {}}
+{"name": "a086-setup-complete", "method": "POST", "path": "/api/v1/setup:complete", "headers": {}}
+{"name": "a087-ollama-pull", "method": "POST", "path": "/api/v1/models/ollama:pull", "headers": {"Content-Type": "application/json"}, "body": "{\"model\": \"qwen2.5:7b-instruct\"}"}
+{"name": "a088-whisper-download", "method": "POST", "path": "/api/v1/models/whisper:download", "headers": {"Content-Type": "application/json"}, "body": "{}"}
+{"name": "a089-settings-patch", "method": "PATCH", "path": "/api/v1/settings", "headers": {"If-Match": "\"1\"", "Content-Type": "application/json"}, "body": "{\"detection\": {\"debounce_s\": 50.0}}"}
+{"name": "a090-preset-apply", "method": "POST", "path": "/api/v1/settings:apply-preset", "headers": {"Content-Type": "application/json"}, "body": "{\"preset\": \"cautious\"}"}
+{"name": "a091-section-reset", "method": "POST", "path": "/api/v1/settings/detection:reset", "headers": {"If-Match": "\"3\""}}
+{"name": "a092-history-after", "method": "GET", "path": "/api/v1/settings/history", "headers": {}}
+{"name": "a093-history-revert", "method": "POST", "path": "/api/v1/settings/history/2:revert", "headers": {}}
+{"name": "a094-ai-test", "method": "POST", "path": "/api/v1/settings/ai:test", "headers": {"Content-Type": "application/json"}, "body": "{\"draft\": {\"ai\": {\"llm_model\": \"gemma3:12b\"}}}"}
+{"name": "a095-notify-test", "method": "POST", "path": "/api/v1/settings/notifications:test", "headers": {"Content-Type": "application/json"}, "body": "{\"draft\": {}}"}
+{"name": "a096-caption-preview", "method": "POST", "path": "/api/v1/settings/publishing:preview-caption", "headers": {"Content-Type": "application/json"}, "body": "{\"draft\": {}}"}
+{"name": "a097-render-preview", "method": "POST", "path": "/api/v1/settings/render:preview", "headers": {"Content-Type": "application/json"}, "body": "{\"draft\": {}}"}
+{"name": "a098-secret-put", "method": "PUT", "path": "/api/v1/secrets/telegram_bot_token", "headers": {"Content-Type": "application/json"}, "body": "{\"value\": \"123456:test-token-not-real\"}"}
+{"name": "a099-secrets-after", "method": "GET", "path": "/api/v1/secrets", "headers": {}}
+{"name": "a100-secret-delete", "method": "DELETE", "path": "/api/v1/secrets/telegram_bot_token", "headers": {}}
+{"name": "a101-storage-clean", "method": "POST", "path": "/api/v1/storage:clean", "headers": {}}
+{"name": "a102-dashboard-after", "method": "GET", "path": "/api/v1/dashboard/summary", "headers": {}}
+{"name": "z01-login-when-off", "method": "POST", "path": "/api/v1/auth/login", "headers": {"Content-Type": "application/json"}, "body": "{\"password\": \"nope\"}"}
+{"name": "z02-password-set", "method": "PUT", "path": "/api/v1/auth/password", "headers": {"Content-Type": "application/json"}, "body": "{\"new_password\": \"replay-pass-123\"}"}
+{"name": "z03-session-anon", "method": "GET", "path": "/api/v1/auth/session", "headers": {}}
+{"name": "z04-clips-anon", "method": "GET", "path": "/api/v1/clips", "headers": {}}
+{"name": "z05-login-wrong", "method": "POST", "path": "/api/v1/auth/login", "headers": {"Content-Type": "application/json"}, "body": "{\"password\": \"nope\"}"}
+{"name": "z06-login-right", "method": "POST", "path": "/api/v1/auth/login", "headers": {"Content-Type": "application/json"}, "body": "{\"password\": \"replay-pass-123\"}"}

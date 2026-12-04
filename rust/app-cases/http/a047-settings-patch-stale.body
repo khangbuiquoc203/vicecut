@@ -1,0 +1,1 @@
+{"type":"about:blank","title":"StaleSettingsError","status":412,"detail":"settings are at version 1, not 9","code":"version_conflict"}

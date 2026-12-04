@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/api/v1/settings:apply-preset"
+body = '{"preset": "cautious"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 428
+optional_headers = []
+
+[response.headers]
+content-security-policy = "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+content-type = "application/problem+json"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"

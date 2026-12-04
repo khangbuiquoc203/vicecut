@@ -1,0 +1,19 @@
+[request]
+method = "PATCH"
+path = "/api/v1/settings"
+body = '{"detection": {"debounce_s": 50.0}}'
+
+[request.headers]
+Content-Type = "application/json"
+If-Match = '"1"'
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+content-security-policy = "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+content-type = "application/json"
+etag = "[..]"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"
