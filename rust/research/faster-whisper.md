@@ -96,3 +96,11 @@ Fallback: the sidecar itself (subprocess, argument list, timeout, tree kill as i
 
 Open question: is a Python sidecar acceptable for the Rust binary at cutover (ADR-001 says every
 runtime entry point is Rust), and what timing tolerance counts as "equal" for transcripts?
+
+## Re-check (2026-12-04)
+
+Checked against the `ct2rs` 0.11.4 source: it does return word timings (`whisper.rs`, `struct Word`,
+`Segment::words`), so word timing need not be ported from faster-whisper. Whether its alignment
+gives the same times as faster-whisper is open, and is measured against recorded cases within
+ADR-012's 0.05 s. The prompt is fixed (`whisper.rs:420`, no initial prompt) and there is no VAD:
+both confirmed.

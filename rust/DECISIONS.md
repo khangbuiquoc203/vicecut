@@ -97,3 +97,68 @@ Consequences: Python is paused: maintenance and security fixes only, until cutov
 Status: accepted (2026-12-04)
 Decision: One branch per wave (`rust/wave-N`), merged through a pull request once CI is green.
 Small Conventional Commits with the `rust` scope, e.g. `feat(rust): port domain/scoring`.
+
+## ADR-011: Speech-to-text with ct2rs, pure Rust before cutover
+Status: accepted (2026-12-04)
+Context: faster-whisper runs CTranslate2 with `word_timestamps`, `vad_filter` and `initial_prompt`
+(`adapters/media/transcriber.py:77-82`). `ct2rs` 0.11.4 (MIT) runs the same engine and model files and
+returns word timings, but builds a fixed prompt (`whisper.rs:420`: no initial prompt) and has no
+voice-activity filter ([research/faster-whisper.md](research/faster-whisper.md)).
+Decision: `ct2rs`, extended for the initial prompt, plus `ort` running the Silero VAD model. While
+other units are ported, the transcriber may stay a Python helper run as a subprocess (argument list,
+timeout, tree kill). Before cutover (v0.2.0) it is pure Rust.
+Consequences: `ort` is still a release candidate (2.0.0-rc.15): pin it exactly.
+
+## ADR-012: Word timings may differ by 0.05 s
+Status: accepted (2026-12-04)
+Context: ADR-003's tolerance of 1e-9 cannot hold for speech recognition across two implementations.
+Decision: Transcript text must be equal; word start and end times may differ by at most 0.05 s,
+compared on CPU int8. This exception covers transcription only.
+
+## ADR-013: yt-dlp stays an external program
+Status: accepted (2026-12-04)
+Context: ViceCut calls yt-dlp as a Python library (`adapters/youtube/audio_track.py:32`,
+`chat.py:114`), past-video chat included (the `live_chat` subtitle). The `yt-dlp` crate is
+GPL-3.0-only.
+Decision: Run the upstream yt-dlp binary as a subprocess (`-J`, `--load-info-json`,
+`--progress-template` with `--newline`); fetch byte ranges with reqwest. The Docker image ships a
+pinned yt-dlp; installed copies need yt-dlp on PATH, and the Health screen warns when it is old.
+Consequences: The option-to-flag table in [research/yt-dlp.md](research/yt-dlp.md) is part of the
+port and is checked by recording the command lines.
+
+## ADR-014: Live chat read natively
+Status: accepted (2026-12-04)
+Context: chat-downloader (last release 2023) reads the chat of a stream on air (`chat.py:128-147`).
+Decision: A Rust polling loop on YouTube's public chat endpoints with continuation tokens, through
+the allowlisted client; no sign-in, no captcha handling. Membership and gift items keep counting as
+chat messages, as now.
+
+## ADR-015: Browser publishing with chromiumoxide
+Status: accepted (2026-12-04)
+Context: TikTok browser publishing uses Playwright; `playwright` on crates.io stopped at 0.0.20
+(2022).
+Decision: `chromiumoxide` 0.9.1 with a small page driver; files attached with
+`DOM.setFileInputFiles`; the existing browser profiles are reused; no stealth or fingerprint tricks.
+Chromium: Playwright's downloaded Chromium when present, else the system Chrome or Edge.
+
+## ADR-016: Webcam and face detection without OpenCV
+Status: accepted (2026-12-04)
+Context: cv2 runs YuNet (`face_detection_yunet_2023mar.onnx`, input fixed at `[1, 3, 640, 640]`) and
+edge and contour steps.
+Decision: `ort` runs YuNet with OpenCV's decoding and overlap removal ported; `imageproc` does Canny,
+dilation and connected components; frames come from ffmpeg. The final verdict (webcam or not, and
+where) must equal the original on recorded videos; intermediate edge maps may differ. If verdicts
+differ, the `opencv` crate is enabled behind a cargo feature.
+
+## ADR-017: Vietnamese word segmentation from pyvi's model
+Status: accepted (2026-12-04)
+Context: pyvi's `pyvi3.pkl` holds a `sklearn_crfsuite` CRF whose embedded model is a plain CRFsuite
+file.
+Decision: Extract the CRFsuite model and `words.txt` once, commit them with pyvi's MIT notice, read
+them with `crfs` 0.4.1 (MIT, pure Rust) and port pyvi's feature code.
+
+## ADR-018: Redirects stay inside the allowlist
+Status: accepted (2026-12-04)
+Context: The Python client followed redirects to any host (fixed, project ADR 0016).
+Decision: The Rust client is reqwest 0.13 (rustls) behind a wrapper with the allowlist, a redirect
+policy that checks every hop, a per-read timeout and a hard deadline of twice the timeout.
