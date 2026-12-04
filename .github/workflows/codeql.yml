@@ -10,6 +10,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 3 * * 1" # weekly, for new queries on unchanged code
+  workflow_dispatch: # run by hand, e.g. when GitHub drops a push event
 
 permissions:
   contents: read

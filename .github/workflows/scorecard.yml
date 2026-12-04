@@ -10,6 +10,7 @@ on:
   schedule:
     - cron: "41 4 * * 1" # weekly
   branch_protection_rule:
+  workflow_dispatch: # run by hand, e.g. when GitHub drops a push event
 
 permissions: read-all
 
