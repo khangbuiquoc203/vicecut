@@ -9,7 +9,7 @@ ignore = []
 
 [licenses]
 # Permissive licences only, the same policy as scripts/third_party_notices.py for Python and npm.
-allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause", "BSL-1.0", "ISC", "Unicode-3.0", "Unlicense", "Zlib"]
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-3-Clause", "BSL-1.0", "Unicode-3.0", "Unlicense"]
 confidence-threshold = 0.9
 
 [licenses.private]
@@ -18,6 +18,8 @@ ignore = true
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
+# Path dependencies between the workspace crates carry no version; none of them is published.
+allow-wildcard-paths = true
 
 [sources]
 unknown-registry = "deny"
