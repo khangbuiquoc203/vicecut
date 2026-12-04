@@ -75,3 +75,9 @@ jobs:
       - name: Replay every recorded case through the front door
         working-directory: .
         run: npx --yes rust-anything@5.1.1 app replay . --build rust/target/debug/vicecut
+      - name: Keep the replay report when cases fail
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: replay-report
+          path: rust/app-cases/replay-report.md

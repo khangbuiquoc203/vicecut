@@ -178,7 +178,7 @@ Consequences: The proxy is not shipped in a release. Cookie `expires=` values wr
 framework from the wall clock are normalized in the recording (`cookie-expires`).
 
 ## ADR-020: How a ported layer is proved
-Status: accepted (2026-12-04)
+Status: accepted (2026-12-04); the time crate is superseded by ADR-021
 Context: `rust-anything bridge` proves one unit through PyO3 bindings, but it refuses every export
 that must stay in Python, and every `@dataclass` class is one: `bridge` on `domain/cadence.py`
 answers "CadencePolicy (class: decorated with `@dataclass`...) must stay in Python". Nearly the whole
@@ -196,3 +196,12 @@ CI fails when a fixture no longer matches the Python code.
 Consequences: `app wire` is not used, since it needs a crate made by `bridge`; `units.rs` stays as
 generated. CI (`.github/workflows/rust.yml`) runs fmt, clippy, tests on three systems,
 cargo-deny, and the replay through the front door.
+
+## ADR-021: Times with jiff, not chrono
+Status: accepted (2026-12-04)
+Context: cargo-deny failed the first Rust CI run on RUSTSEC-2026-0543: "The chrono crate is
+unmaintained; all versions are affected", recommending `jiff`. `jiff` 1.1.0 (MIT OR Unlicense,
+released 2026-12-02) is maintained.
+Decision: Times are `jiff::Timestamp` (Python's aware UTC `datetime`) and `jiff::SignedDuration`
+(Python's `timedelta`; a day is exactly 24 hours, as `timedelta(days=1)` is). `chrono` is not used.
+Consequences: The licence policy in `rust/deny.toml` lists only licences the dependencies use.

@@ -77,3 +77,36 @@ fn speed_estimates_agree_with_python() {
         }
     }
 }
+
+#[derive(Deserialize)]
+struct Language {
+    phrases: Vec<PhraseCase>,
+}
+
+#[derive(Deserialize)]
+struct PhraseCase {
+    text: String,
+    vietnamese: bool,
+    english: bool,
+}
+
+#[test]
+fn language_detection_agrees_with_python() {
+    use vicecut_domain::language::{looks_english, looks_vietnamese};
+    let language: Language =
+        serde_json::from_str(include_str!("fixtures/language.json")).expect("language.json parses");
+    for case in language.phrases {
+        assert_eq!(
+            looks_vietnamese(&case.text),
+            case.vietnamese,
+            "vietnamese {:?}",
+            case.text
+        );
+        assert_eq!(
+            looks_english(&case.text),
+            case.english,
+            "english {:?}",
+            case.text
+        );
+    }
+}

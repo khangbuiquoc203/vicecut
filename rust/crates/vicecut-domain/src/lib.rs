@@ -5,4 +5,6 @@
 pub mod cadence;
 pub mod errors;
 pub mod eta;
+pub mod language;
+pub mod settings_schema;
 pub mod topics;
