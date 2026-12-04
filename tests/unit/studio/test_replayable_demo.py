@@ -6,6 +6,7 @@ import argparse
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from vicecut.adapters.system import CountingIds, FixedClock
@@ -44,3 +45,18 @@ def test_serve_replayable_picks_the_replayable_demo() -> None:
     assert isinstance(demo_adapters(args), ReplayableDemoAdapters)
     plain = demo_adapters(parser.parse_args(["serve", "--demo"]))
     assert not isinstance(plain, ReplayableDemoAdapters)
+
+
+def test_the_render_preview_is_the_same_picture_on_every_machine(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """No ffmpeg involved: its PNG bytes differ between ffmpeg builds, and CI may have none."""
+    monkeypatch.setenv("PATH", str(tmp_path))
+    pictures = []
+    for name in ("a", "b"):
+        studio = build_studio(ReplayableDemoAdapters(tmp_path / name), demo=True, spa_dir=tmp_path)
+        answer = TestClient(studio.app).post("/api/v1/settings/render:preview", json={"draft": {}})
+        studio.shutdown()
+        assert answer.status_code == 200 and answer.headers["content-type"] == "image/png"
+        pictures.append(answer.content)
+    assert pictures[0] == pictures[1] and pictures[0].startswith(b"\x89PNG\r\n\x1a\n")

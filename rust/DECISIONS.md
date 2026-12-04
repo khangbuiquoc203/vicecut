@@ -205,3 +205,15 @@ released 2026-12-02) is maintained.
 Decision: Times are `jiff::Timestamp` (Python's aware UTC `datetime`) and `jiff::SignedDuration`
 (Python's `timedelta`; a day is exactly 24 hours, as `timedelta(days=1)` is). `chrono` is not used.
 Consequences: The licence policy in `rust/deny.toml` lists only licences the dependencies use.
+
+## ADR-022: The recording runs the same on every machine
+Status: accepted (2026-12-04)
+Context: The first replay on Linux CI passed 135 of 408 cases. Without `web/dist`, FastAPI mounts
+no web UI, so unknown paths get its default `{"detail": "Not Found"}` instead of ViceCut's problem
+answer (about 270 cases); without ffmpeg, `settings/render:preview` fails, and with another ffmpeg
+build its PNG bytes differ.
+Decision: `serve --demo --replayable` also answers render previews with a fixed picture (stored
+deflate blocks, so not even the zlib version matters); ffmpeg's command lines are checked as their
+own cases (ADR-013). The replay job builds `web/dist` from source before replaying, as the
+recording does.
+Consequences: Before recording again, build `web/` from the committed source.

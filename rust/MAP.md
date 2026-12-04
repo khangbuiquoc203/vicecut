@@ -3,7 +3,7 @@
 The plan and the claims. Measured state comes from `rust-anything status`; this file says what is
 planned, who works on it, and where to read more.
 
-- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-021)
+- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-022)
 - Terms: [GLOSSARY.md](GLOSSARY.md)
 - Research: [research/](research/) (one file per heavy dependency)
 - Hand-off between sessions: `HANDOFF.md` (written at each checkpoint)

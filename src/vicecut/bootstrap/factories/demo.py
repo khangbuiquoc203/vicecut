@@ -31,17 +31,18 @@ from vicecut.adapters.storage.sqlite.studio_store import (
 from vicecut.adapters.system import SystemClock, UuidFactory
 from vicecut.adapters.tiktok.dry_run import DryRunPublisher
 from vicecut.application.live_board import LiveBoard
-from vicecut.application.ports import Clock, IdFactory, LlmProbeResult
+from vicecut.application.ports import Clock, FramePreviewer, IdFactory
 from vicecut.application.publish import PublishService
 from vicecut.application.publish_router import UniformPublishers
 from vicecut.application.settings_runtime import SettingsHolder
 from vicecut.application.use_cases.job_handlers import REHOOK_CLIP, SCAN_VOD
 from vicecut.application.use_cases.jobs import JobHandler
 from vicecut.application.use_cases.secrets import SecretService
-from vicecut.application.use_cases.settings_tools import SettingsTools, SettingsToolsDeps
+from vicecut.application.use_cases.settings_tools import SettingsTools
 from vicecut.bootstrap.engine_runtime import IdleEngineRuntime
 from vicecut.bootstrap.factories.demo_jobs import DemoRehookJob, DemoScanJob
 from vicecut.bootstrap.factories.demo_samples import LIVE_NOW, seed_channels, seed_clips
+from vicecut.bootstrap.factories.demo_settings_tools import demo_settings_tools
 from vicecut.bootstrap.factories.demo_setup import DemoWorld, demo_setup_parts
 from vicecut.bootstrap.factories.demo_videos import DemoVideoSearch, seed_found_videos
 from vicecut.bootstrap.factories.live_parts import publish_settings
@@ -148,11 +149,10 @@ class DemoStudioAdapters:
         return AppSettings()
 
     def settings_tools(self) -> SettingsTools:
-        previewer = FfmpegFramePreviewer(FfmpegRunner(timeout_s=30), self._dir / "preview", None)
-        deps = SettingsToolsDeps(
-            self._holder, self.secrets, _DemoProbe(), _DemoMessenger(), previewer, lambda: None
-        )
-        return SettingsTools(deps)
+        return demo_settings_tools(self._holder, self.secrets, self.frame_previewer())
+
+    def frame_previewer(self) -> FramePreviewer:
+        return FfmpegFramePreviewer(FfmpegRunner(timeout_s=30), self._dir / "preview", None)
 
     def clip_thumbnails(self) -> ClipThumbnails:
         return ClipThumbnails(FfmpegRunner(timeout_s=30))
@@ -230,16 +230,6 @@ class _DemoReadiness:
 
     def status(self, name: str, method: AccountMethod) -> AccountStatus:
         return AccountStatus.CONNECTED if name == "main" else AccountStatus.NEEDS_LOGIN
-
-
-class _DemoProbe:
-    def probe(self, base_url: str, model: str, api_key: str, timeout_s: float) -> LlmProbeResult:
-        return LlmProbeResult(420, "OK", ("qwen2.5:7b-instruct", "gemma3:12b"))
-
-
-class _DemoMessenger:
-    def send(self, bot_token: str, chat_id: str, text: str) -> None:
-        """Demo: nothing is sent."""
 
 
 class _NoEnvironment:
