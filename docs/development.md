@@ -51,6 +51,17 @@ fresh install), so it never calls YouTube, Ollama or TikTok.
 - Names follow the ubiquitous language (`MomentCandidate`, `FollowedChannel`, `ClipVersion`...). No modules named
   `utils`, `helpers`, `common`, `misc` or `manager`.
 
+**Rust** (the port in `rust/`, see [ADR 0015](adr/0015-rust-port.md))
+- `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` clean; `cargo deny check` for licences
+  and advisories.
+- No `unwrap`, `expect` or `panic!` outside tests: return a `Result` with a specific error. No `unsafe`.
+- The same limits as Python: functions ≤ 25 logic lines, ≤ 4 parameters (more: group them in a struct),
+  modules ≤ 250 lines.
+- Crate boundaries are the layers: `vicecut-domain ← vicecut-application ← vicecut-adapters ←
+  vicecut-bootstrap`. The domain crate has no I/O, no async runtime, no clock and no logging.
+- Value objects have private fields and a constructor that checks their invariants. No boolean flag that
+  changes behaviour. Names follow the ubiquitous language ([rust/GLOSSARY.md](../rust/GLOSSARY.md)).
+
 **TypeScript / React**
 - `strict` + `noUncheckedIndexedAccess`. No `any`, no `as` casts (except `as const`), no non-null `!`.
 - Components ≤ 150 lines, one exported component per file; logic goes into hooks; `shared/ui` components are
