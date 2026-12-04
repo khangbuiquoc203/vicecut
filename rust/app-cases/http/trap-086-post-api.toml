@@ -1,0 +1,14 @@
+[request]
+method = "POST"
+path = "/api/h%C3%A9llo%20w%C3%B6rld/setup:reopen"
+
+[response]
+status = 405
+optional_headers = []
+
+[response.headers]
+allow = "GET"
+content-security-policy = "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+content-type = "application/json"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"

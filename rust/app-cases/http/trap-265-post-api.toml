@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/api/v1/settings:apply-preset"
+body = '{"zebra":1,"apple":2,"10":3,"2":4,"é":5,"Apple":6}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 422
+optional_headers = []
+
+[response.headers]
+content-security-policy = "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'sha256-nzTgYzXYDNe6BAHiiI7NNlfK8n/auuOAhh2t92YvuXo='; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+content-type = "application/json"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"

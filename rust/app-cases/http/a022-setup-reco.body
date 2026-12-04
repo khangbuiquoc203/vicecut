@@ -1,0 +1,1 @@
+{"tier":"gpu_high","cpu_cores":16,"ram_gb":32.0,"gpu_name":"NVIDIA GeForce RTX 4070","gpu_vram_gb":12.0,"ollama_available":true,"whisper":{"model":"large-v3","device":"cuda","compute_type":"float16"},"judge_provider":"llm","llm_model":"qwen2.5:14b-instruct","max_sessions":null,"installed_models":[]}

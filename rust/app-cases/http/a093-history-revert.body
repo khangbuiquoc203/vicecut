@@ -1,0 +1,1 @@
+{"type":"about:blank","title":"PreconditionRequiredError","status":428,"detail":"send If-Match with the ETag of the settings you edited","code":"precondition_required"}

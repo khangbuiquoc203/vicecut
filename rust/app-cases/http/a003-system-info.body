@@ -1,0 +1,1 @@
+{"version":"0.1.1","demo":true,"job_kinds":["download_whisper","find_videos","health_check","pull_model","rehook_clip","scan_vod"]}
