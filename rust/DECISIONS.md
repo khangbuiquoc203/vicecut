@@ -217,3 +217,20 @@ deflate blocks, so not even the zlib version matters); ffmpeg's command lines ar
 own cases (ADR-013). The replay job builds `web/dist` from source before replaying, as the
 recording does.
 Consequences: Before recording again, build `web/` from the committed source.
+
+## ADR-023: Python's text rules, copied on every code point
+Status: accepted (2026-12-05)
+Context: Answers depend on Python's text rules: `str.strip()` and `str.split()` also cut at
+U+001C to U+001F, `re`'s `\w` counts `½` but not combining marks (the `regex` crate does the
+opposite), `re` has look-ahead and `regex` has not, and error messages quote values with `!r`, so
+the API returns Python's `repr` of strings and floats (`"it's"` in double quotes, `'\x1c'`, `1e-05`).
+Decision: One public module, `vicecut_domain::python_text`, holds these rules (`py_isspace`,
+`py_strip`, `py_is_word`, `py_isprintable`, `py_repr`, `py_float_repr`). The character classes use
+the general category from `unicode-general-category` (Apache-2.0, no dependencies, no `unsafe`).
+`tests/fixtures/python_text.json` records Python's answer for every code point and `repr` for
+strings and 530 floats (500 random bit patterns); the tests compare all of them. Patterns that
+need Python's `\w` or look-ahead are written as code, pinned by fixtures.
+Consequences: The crate is on Unicode 16.0, Python 3.12 on 15.0, so the test skips the code points
+15.0 leaves unassigned; on them Rust may treat a new letter as a letter where Python does not. The
+fixtures are recorded with Python 3.12, the version CI and the release image use; moving to
+another Python means recording again.
