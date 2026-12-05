@@ -3,7 +3,7 @@
 The plan and the claims. Measured state comes from `rust-anything status`; this file says what is
 planned, who works on it, and where to read more.
 
-- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-023)
+- Decisions: [DECISIONS.md](DECISIONS.md) (ADR-001 to ADR-024)
 - Terms: [GLOSSARY.md](GLOSSARY.md)
 - Research: [research/](research/) (one file per heavy dependency)
 - Hand-off between sessions: `HANDOFF.md` (written at each checkpoint)
@@ -27,7 +27,7 @@ planned, who works on it, and where to read more.
 | Wave | Units | Lines | Checkpoint | State |
 | ---: | --- | ---: | --- | --- |
 | 0 | `domain/{cadence,errors,eta,language,settings_schema,topics}`, `application/queries/`, `application/use_cases/job_pools` | 370 | A (waves 0-3) | `domain/{cadence,errors,eta,language,settings_schema,topics}` ported; `application/queries`, `use_cases/job_pools` wait for the application crate |
-| 1 | `domain/{accounts,clip_appeal,clip_budget,engine,health,hooks,models,passwords,progress,retry,scanned_videos,screen,settings_validation,signals,storage_policy}`, `adapters/` (root) | 1,160 | A | `domain/{accounts,clip_appeal,clip_budget,engine,scanned_videos}` ported, with Python's text rules (`python_text`, ADR-023); the rest open |
+| 1 | `domain/{accounts,clip_appeal,clip_budget,engine,health,hooks,models,passwords,progress,retry,scanned_videos,screen,settings_validation,signals,storage_policy}`, `adapters/` (root) | 1,160 | A | `domain/{accounts,clip_appeal,clip_budget,engine,passwords,retry,scanned_videos}` ported, with Python's text rules (`python_text`, ADR-023) and float rules (ADR-024); the rest open |
 | 2 | `domain/{clip_trim,clips,comment_signals,found_videos,heatmap,hook_policy,jobs,loudness,post_text,profanity,progress_codec,region_model,spike,subtitles,transcript_lines,video}`, `application/ports/{auth,health,screen}` | 1,560 | A | open |
 | 3 | `domain/{audience_evidence,clip_publishing,hook_heuristics,region_merge,scoring,settings_videos,speech_moments}`, `application/ports/videos` | 410 | A | open |
 | 4 | `domain/{regions,settings_fields}`, `application/ports/moments` | 614 | B | open |

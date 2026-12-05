@@ -234,3 +234,19 @@ Consequences: The crate is on Unicode 16.0, Python 3.12 on 15.0, so the test ski
 15.0 leaves unassigned; on them Rust may treat a new letter as a letter where Python does not. The
 fixtures are recorded with Python 3.12, the version CI and the release image use; moving to
 another Python means recording again.
+
+## ADR-024: Python's float arithmetic, bit for bit
+Status: accepted (2026-12-05)
+Context: Retry delays and clip scores are floats that end up in schedules and in the API. Python's
+`float ** int` is C's `pow`, `math.log(x, b)` is `log(x) / log(b)`, `min(a, b)` keeps `a` unless
+`b < a` (so NaN handling depends on the order), and `timedelta(seconds=x)` rounds to the
+microsecond, half to even. Rust's `powi` is not `pow`: its result changes with the optimisation
+level and the platform (a constant exponent in a release build gives other last bits).
+Decision: Ports call `powf`, `ln` / `ln` and the comparison Python makes, and keep Python's
+checks as written even where a NaN slips through. Fixtures store floats as their 64-bit pattern,
+and tests compare bits, not a tolerance (ADR-003's tolerance stays for values computed through
+library maths that may differ by an ulp). Where Python crashes with `ValueError` or
+`OverflowError` on input it let through, Rust returns a `DomainError` instead, said in the doc
+comment and pinned by a fixture case.
+Consequences: Replacing `powf` with `powi` is not caught by the fixtures on every machine (it
+gives the same bits for a run-time exponent here); review keeps it out.

@@ -18,7 +18,9 @@ from pathlib import Path
 
 from builders.eta import eta
 from builders.language import language
+from builders.passwords import passwords
 from builders.python_text import python_text
+from builders.retry import retry
 from builders.topics import topics
 from builders.wave1 import wave1
 
@@ -30,6 +32,8 @@ BUILDERS: dict[str, Callable[[], dict[str, object]]] = {
     "language": language,
     "python_text": python_text,
     "wave1": wave1,
+    "passwords": passwords,
+    "retry": retry,
 }
 
 
