@@ -1,0 +1,5543 @@
+{
+ "specs": [
+  {
+   "path": "a.int",
+   "kind": "int",
+   "minimum": 1,
+   "maximum": 50,
+   "choices": [],
+   "required": false,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.float",
+   "kind": "float",
+   "minimum": 0.1,
+   "maximum": 3650,
+   "choices": [],
+   "required": false,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.big",
+   "kind": "float",
+   "minimum": 0.0001,
+   "maximum": 1000000.0,
+   "choices": [],
+   "required": false,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.tiny",
+   "kind": "float",
+   "minimum": 1.234e-05,
+   "maximum": 1234567.0,
+   "choices": [],
+   "required": false,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.enum",
+   "kind": "enum",
+   "minimum": null,
+   "maximum": null,
+   "choices": [
+    "dry_run",
+    "live"
+   ],
+   "required": false,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.req",
+   "kind": "str",
+   "minimum": null,
+   "maximum": null,
+   "choices": [],
+   "required": true,
+   "max_length": 5,
+   "max_items": 200,
+   "pattern": null
+  },
+  {
+   "path": "a.tags",
+   "kind": "tags",
+   "minimum": null,
+   "maximum": null,
+   "choices": [],
+   "required": false,
+   "max_length": 4,
+   "max_items": 2,
+   "pattern": null
+  },
+  {
+   "path": "ai.llm_base_url",
+   "kind": "str",
+   "minimum": null,
+   "maximum": null,
+   "choices": [],
+   "required": true,
+   "max_length": 200,
+   "max_items": 200,
+   "pattern": "https?://[^\\s/]+(/\\S*)?"
+  },
+  {
+   "path": "render.primary_colour",
+   "kind": "str",
+   "minimum": null,
+   "maximum": null,
+   "choices": [],
+   "required": false,
+   "max_length": 10,
+   "max_items": 200,
+   "pattern": "&H[0-9A-Fa-f]{8}"
+  },
+  {
+   "path": "notifications.telegram_chat_id",
+   "kind": "str",
+   "minimum": null,
+   "maximum": null,
+   "choices": [],
+   "required": false,
+   "max_length": 40,
+   "max_items": 200,
+   "pattern": "-?\\d*|@\\w+"
+  }
+ ],
+ "cases": [
+  {
+   "spec": 0,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "int": 0
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_small",
+     "must be at least 1"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "int": 51
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_large",
+     "must be at most 50"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "int": -3
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_small",
+     "must be at least 1"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 0.05
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_small",
+     "must be at least 1"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 0.1
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_small",
+     "must be at least 1"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_large",
+     "must be at most 50"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_large",
+     "must be at most 50"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_large",
+     "must be at most 50"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_small",
+     "must be at least 1"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": [
+    [
+     "a.int",
+     "too_large",
+     "must be at most 50"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "  "
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.int",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "http://"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 0,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "int": 0
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_small",
+     "must be at least 0.1"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "int": -3
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_small",
+     "must be at least 0.1"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 0.05
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_small",
+     "must be at least 0.1"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_large",
+     "must be at most 3650"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_large",
+     "must be at most 3650"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_small",
+     "must be at least 0.1"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": [
+    [
+     "a.float",
+     "too_large",
+     "must be at most 3650"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "  "
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.float",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "http://"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 1,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "int": 0
+   },
+   "errors": [
+    [
+     "a.big",
+     "too_small",
+     "must be at least 0.0001"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "int": -3
+   },
+   "errors": [
+    [
+     "a.big",
+     "too_small",
+     "must be at least 0.0001"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": [
+    [
+     "a.big",
+     "too_large",
+     "must be at most 1e+06"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": [
+    [
+     "a.big",
+     "too_small",
+     "must be at least 0.0001"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": [
+    [
+     "a.big",
+     "too_large",
+     "must be at most 1e+06"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "  "
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.big",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "http://"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 2,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "int": 0
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "too_small",
+     "must be at least 1.234e-05"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "int": -3
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "too_small",
+     "must be at least 1.234e-05"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "too_large",
+     "must be at most 1.23457e+06"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "too_small",
+     "must be at least 1.234e-05"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "too_large",
+     "must be at most 1.23457e+06"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "  "
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.tiny",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "http://"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 3,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "Live"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "  "
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.enum",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "-"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@á"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 4,
+   "value": {
+    "str": "@½"
+   },
+   "errors": [
+    [
+     "a.enum",
+     "invalid_choice",
+     "must be one of dry_run, live"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "a.req",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "  "
+   },
+   "errors": [
+    [
+     "a.req",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": [
+    [
+     "a.req",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.req",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "a.req",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": [
+    [
+     "a.req",
+     "too_long",
+     "must be at most 5 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 5,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "Live"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "  "
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_many",
+     "at most 2 items"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "a.tags",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": [
+    [
+     "a.tags",
+     "item_too_long",
+     "each item must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": [
+    [
+     "a.tags",
+     "too_long",
+     "must be at most 4 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@á"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": []
+  },
+  {
+   "spec": 6,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "live"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "Live"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "  "
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": []
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "-"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "required",
+     "is required"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@á"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 7,
+   "value": {
+    "str": "@½"
+   },
+   "errors": [
+    [
+     "ai.llm_base_url",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "live"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "Live"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "  "
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": []
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "-"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": ""
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "too_long",
+     "must be at most 10 characters"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@á"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 8,
+   "value": {
+    "str": "@½"
+   },
+   "errors": [
+    [
+     "render.primary_colour",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "bool": true
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "bool": false
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "int": 0
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "int": 1
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "int": 50
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "int": 51
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "int": -3
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 0.05
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 0.1
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 3650.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 3650.5
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 10000000.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 1e-05
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "float": 1234568.0
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "dry_run"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "live"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "Live"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "  "
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "\u001c"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "abcde"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "abcdef"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "ệệệệệ"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "ệệệệệệ"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": []
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "a"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "ok",
+     " "
+    ]
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "blank_item",
+     "items must not be blank"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "abcd"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "abcde"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "tags": [
+     "ệệệệ"
+    ]
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "http://localhost:11434"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://api.example.com/v1"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "ftp://x"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://a b"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://x/\u001c"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://\u001cx"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://x/　"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "http://"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "https://के/"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "&H00FFFFFF"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "&H00ffffff"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "&H00FFFFF"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "&H00FFFFFFF"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "&H００FFFFFF"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "-1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "1001234"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "-"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": ""
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@vicecut_vn"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@việt"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@á"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "٣٤"
+   },
+   "errors": []
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "-12a"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@a-b"
+   },
+   "errors": [
+    [
+     "notifications.telegram_chat_id",
+     "invalid_format",
+     "has an invalid format"
+    ]
+   ]
+  },
+  {
+   "spec": 9,
+   "value": {
+    "str": "@½"
+   },
+   "errors": []
+  }
+ ]
+}

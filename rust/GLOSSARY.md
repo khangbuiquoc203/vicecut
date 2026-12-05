@@ -42,3 +42,8 @@ bring them. Naming rules first, so most terms need no row:
 | `youtube_video_id` | The 11-character id in a YouTube link | `vicecut_domain::scanned_videos::youtube_video_id` |
 | `repr`, `str.strip`, `\w` | Python's text rules that answers and error messages depend on | `vicecut_domain::python_text` (ADR-023) |
 | `RetryPolicy` / `BackoffState` | How long to wait after the n-th failure in a row, and one key's failures and next try | `vicecut_domain::retry` (`RetryPolicy` is built from `RetryPolicyFields` with `try_from`) |
+| `ScreenArea` / `Webcam` / `SceneReport` | Part of the frame as shares, the streamer's webcam (Python's `box` is `bounds`: `box` is a Rust keyword) and face, and what a vision model says a clip shows | `vicecut_domain::screen` |
+| `SourceName` / `SignalPeak` / `SourceSignal` / `HeatPoint` | A moment source, a peak it found (with `detail` in insertion order), its whole answer, one bucket of the heatmap | `vicecut_domain::signals` |
+| `SettingError` / `InvalidSettingsError` | One broken setting rule (path, code, message), and all of them together | `vicecut_domain::settings_validation::SettingError`, `DomainError::InvalidSettings` |
+| `CheckResult` / `HealthReport` / `FixHints` | One health check's verdict, all of them at a time, and the fix worded per platform | `vicecut_domain::health` |
+| `min`, `max`, `round` | Python's number built-ins, whose NaN and tie rules differ from Rust's | `vicecut_domain::python_math` (ADR-024) |

@@ -6,6 +6,8 @@
 
 use thiserror::Error;
 
+use crate::settings_validation::{SettingError, settings_message};
+
 /// Every error ViceCut raises on purpose.
 #[derive(Clone, Debug, Error, PartialEq, Eq)]
 pub enum ViceCutError {
@@ -51,6 +53,9 @@ pub enum DomainError {
     /// An optimistic-lock version did not match (HTTP 412 at the web edge).
     #[error("{0}")]
     VersionConflict(String),
+    /// Settings that break the schema, every problem listed (`InvalidSettingsError`).
+    #[error("{}", settings_message(.0))]
+    InvalidSettings(Vec<SettingError>),
 }
 
 /// An external system (YouTube, TikTok, LLM, ffmpeg) failed.
