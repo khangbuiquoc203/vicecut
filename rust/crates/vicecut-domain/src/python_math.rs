@@ -25,6 +25,29 @@ pub fn py_round(x: f64) -> Option<i64> {
     fits.then_some(rounded as i64)
 }
 
+/// Python 3.12's `sum()` of floats: the start is the int 0, then Neumaier's compensated sum,
+/// with the compensation left out when it is not finite (so an infinite sum stays infinite).
+#[must_use]
+pub fn py_sum(values: &[f64]) -> f64 {
+    let Some((first, rest)) = values.split_first() else {
+        return 0.0;
+    };
+    let (mut total, mut compensation) = (0.0 + first, 0.0);
+    for &x in rest {
+        let t = total + x;
+        compensation += if total.abs() >= x.abs() {
+            (total - t) + x
+        } else {
+            (x - t) + total
+        };
+        total = t;
+    }
+    if compensation != 0.0 && compensation.is_finite() {
+        total += compensation;
+    }
+    total
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -58,5 +81,19 @@ mod tests {
         );
         assert_eq!(py_round(f64::NAN), None);
         assert_eq!(py_round(1e19), None);
+    }
+
+    #[test]
+    fn sum_compensates_like_python_3_12() {
+        assert_eq!(
+            py_sum(&[0.1; 10]),
+            1.0,
+            "a plain loop gives 0.9999999999999999"
+        );
+        assert_eq!(py_sum(&[1e100, 1.0, -1e100]), 1.0);
+        assert_eq!(py_sum(&[]), 0.0);
+        assert!(py_sum(&[-0.0]).is_sign_positive(), "the start is the int 0");
+        assert_eq!(py_sum(&[f64::INFINITY, 1.0]), f64::INFINITY);
+        assert!(py_sum(&[f64::INFINITY, f64::NEG_INFINITY]).is_nan());
     }
 }

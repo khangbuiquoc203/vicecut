@@ -269,3 +269,19 @@ Consequences: Paths in this folder that point at the Python code now start with 
 install from `python/`, and `tools/ruff.toml` extends `python/pyproject.toml`. ADR-019's lift
 still removes the proxy from release builds; the Python app it pointed at is not retired. A
 schema change is a migration both sides apply, for good (ADR-004).
+
+## ADR-026: Python's `sum` and `dict`, kept
+Status: accepted (2026-12-05)
+Context: Job progress sums stage weights with `sum()`, which Python 3.12 computes with Neumaier's
+compensation (`sum([1e100, 1.0, -1e100])` is `1.0`, `sum([0.1] * 10)` is `1.0`); a plain Rust
+fold gives other last bits. Stage metrics and storage parts are `dict`s: insertion order is the
+order they are stored and sent in, a repeated key keeps its first place and its last value, and
+two dicts are equal whatever their order. Python also prints an `int` passed where a float is
+expected (`TimeWindow(10, 5)`, `humor_score=11`) without the `.0`.
+Decision: `python_math::py_sum` is CPython 3.12's float `sum` (start at the int 0, compensate,
+drop a compensation that is not finite); fixtures compare it to the bit on 400 random lists.
+Dicts become a `Vec` of pairs with the dict rules, and `Metrics` compares without order. Rust
+carries floats where Python accepted both, so its messages always print the `.0`; integer
+weights sum to the same value either way.
+Consequences: Fixtures pass floats where the message prints a number. When Python changes its
+`sum` again, the fixture check in CI fails and this ADR is revisited.
