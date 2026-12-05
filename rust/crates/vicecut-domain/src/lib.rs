@@ -11,6 +11,7 @@ pub mod errors;
 pub mod eta;
 pub mod language;
 pub mod passwords;
+pub mod python_math;
 pub mod python_text;
 pub mod retry;
 pub mod scanned_videos;
