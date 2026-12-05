@@ -4,6 +4,8 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
+use crate::python_text::py_isspace;
+
 /// Letters that exist in Vietnamese but not in plain ASCII English text, in either case.
 static VIETNAMESE_CHARS: LazyLock<Regex> = LazyLock::new(|| {
     #[expect(
@@ -59,10 +61,4 @@ pub fn looks_english(text: &str) -> bool {
     )]
     let ratio = common as f64 / words.len() as f64;
     ratio >= MIN_RATIO
-}
-
-/// Python's `str.isspace`, which `str.split()` splits on: Unicode `White_Space` plus the
-/// separators U+001C to U+001F, which Rust's `char::is_whitespace` leaves out.
-fn py_isspace(c: char) -> bool {
-    c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
 }
