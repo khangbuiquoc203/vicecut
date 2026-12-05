@@ -1,0 +1,9553 @@
+{
+ "candidates": [
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "0000000000000000",
+   "ok": true
+  },
+  {
+   "text": "   ",
+   "kind": "creative",
+   "source": null,
+   "score": "0000000000000000",
+   "error": "hook text is empty"
+  },
+  {
+   "text": "\u001c　",
+   "kind": "creative",
+   "source": null,
+   "score": "3ff0000000000000",
+   "error": "hook text is empty"
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "4024000000000000",
+   "ok": true
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "40240000218def41",
+   "error": "humor_score out of range: 10.000001"
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "8000000000000000",
+   "ok": true
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "be112e0be826d695",
+   "error": "humor_score out of range: -1e-09"
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "7ff8000000000000",
+   "error": "humor_score out of range: nan"
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": null,
+   "score": "7ff0000000000000",
+   "error": "humor_score out of range: inf"
+  },
+  {
+   "text": "\"ủa\"",
+   "kind": "quote",
+   "source": null,
+   "score": "4014000000000000",
+   "error": "a QUOTE hook needs its source_quote"
+  },
+  {
+   "text": "\"ủa\"",
+   "kind": "quote",
+   "source": "  ",
+   "score": "4014000000000000",
+   "error": "a QUOTE hook needs its source_quote"
+  },
+  {
+   "text": "\"ủa\"",
+   "kind": "quote",
+   "source": "ủa",
+   "score": "4014000000000000",
+   "ok": true
+  },
+  {
+   "text": "\"ủa\"",
+   "kind": "quote",
+   "source": " ",
+   "score": "4014000000000000",
+   "error": "a QUOTE hook needs its source_quote"
+  },
+  {
+   "text": "Hay",
+   "kind": "creative",
+   "source": "",
+   "score": "4004000000000000",
+   "ok": true
+  }
+ ],
+ "wraps": [
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 0,
+   "lines": [
+    "Ủa xe",
+    "tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 1,
+   "lines": [
+    "Ủa xe",
+    "tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 5,
+   "lines": [
+    "Ủa xe",
+    "tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 10,
+   "lines": [
+    "Ủa xe",
+    "tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 18,
+   "lines": [
+    "Ủa xe tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 22,
+   "lines": [
+    "Ủa xe tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 28,
+   "lines": [
+    "Ủa xe tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 40,
+   "lines": [
+    "Ủa xe tôi đâu"
+   ]
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "width": 100,
+   "lines": [
+    "Ủa xe tôi đâu"
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 0,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 1,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 5,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 10,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 18,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 22,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 28,
+   "lines": [
+    "Khi xe vừa bay lên trời:",
+    "\"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 40,
+   "lines": [
+    "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "width": 100,
+   "lines": [
+    "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\""
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 0,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 1,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 5,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 10,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 18,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 22,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 28,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 40,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "width": 100,
+   "lines": [
+    "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 0,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 1,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 5,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 10,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 18,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 22,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 28,
+   "lines": [
+    "một hai ba bốn năm",
+    "sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 40,
+   "lines": [
+    "một hai ba bốn năm sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "width": 100,
+   "lines": [
+    "một hai ba bốn năm sáu bảy tám chín mười"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 0,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 1,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 5,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 10,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 18,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 22,
+   "lines": [
+    "Pha này, quá đỉnh!",
+    "Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 28,
+   "lines": [
+    "Pha này, quá đỉnh! Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 40,
+   "lines": [
+    "Pha này, quá đỉnh! Anh em ơi"
+   ]
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "width": 100,
+   "lines": [
+    "Pha này, quá đỉnh! Anh em ơi"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 0,
+   "lines": [
+    "a",
+    "b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 1,
+   "lines": [
+    "a",
+    "b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 5,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 10,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 18,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 22,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 28,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 40,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "a b c",
+   "width": 100,
+   "lines": [
+    "a b c"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 0,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 1,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 5,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 10,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 18,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 22,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 28,
+   "lines": [
+    "khoảng trắng",
+    "lạ giữa các từ"
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 40,
+   "lines": [
+    "  khoảng   trắng\tlạ　giữa\u001ccác  từ  "
+   ]
+  },
+  {
+   "text": "  khoảng   trắng\tlạ　giữa\u001ccác  từ  ",
+   "width": 100,
+   "lines": [
+    "  khoảng   trắng\tlạ　giữa\u001ccác  từ  "
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 0,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 1,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 5,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 10,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 18,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 22,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 28,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ",
+    "tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 40,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Thôi rồi 🚗💥 xe nổ tung luôn anh em",
+   "width": 100,
+   "lines": [
+    "Thôi rồi 🚗💥 xe nổ tung luôn anh em"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 0,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 1,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 5,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 10,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 18,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 22,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 28,
+   "lines": [
+    "Quý khách tự đi",
+    "bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 40,
+   "lines": [
+    "Quý khách tự đi bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "Quý khách tự đi bộ nhé 🚶‍♂️ haha",
+   "width": 100,
+   "lines": [
+    "Quý khách tự đi bộ nhé 🚶‍♂️ haha"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 0,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 1,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 5,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 10,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 18,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 22,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 28,
+   "lines": [
+    "“Ủa” “xe” “đâu”",
+    "“rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 40,
+   "lines": [
+    "“Ủa” “xe” “đâu” “rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "“Ủa” “xe” “đâu” “rồi” “anh” “em”",
+   "width": 100,
+   "lines": [
+    "“Ủa” “xe” “đâu” “rồi” “anh” “em”"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 0,
+   "lines": [
+    "ab… cd:",
+    "ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 1,
+   "lines": [
+    "ab… cd:",
+    "ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 5,
+   "lines": [
+    "ab… cd:",
+    "ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 10,
+   "lines": [
+    "ab… cd:",
+    "ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 18,
+   "lines": [
+    "ab… cd: ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 22,
+   "lines": [
+    "ab… cd: ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 28,
+   "lines": [
+    "ab… cd: ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 40,
+   "lines": [
+    "ab… cd: ef? gh!"
+   ]
+  },
+  {
+   "text": "ab… cd: ef? gh!",
+   "width": 100,
+   "lines": [
+    "ab… cd: ef? gh!"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 0,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 1,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 5,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 10,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 18,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 22,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 28,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 40,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào",
+    "để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng",
+   "width": 100,
+   "lines": [
+    "Một câu rất dài không có dấu câu nào để ngắt dòng cả nên phải cân bằng"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 0,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 1,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 5,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 10,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 18,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 22,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 28,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 40,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "x",
+   "width": 100,
+   "lines": [
+    "x"
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 0,
+   "lines": [
+    "ơi!",
+    "a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 1,
+   "lines": [
+    "ơi!",
+    "a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 5,
+   "lines": [
+    "ơi!",
+    "a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 10,
+   "lines": [
+    "ơi!",
+    "a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 18,
+   "lines": [
+    "ơi!",
+    "a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 22,
+   "lines": [
+    "ơi! a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 28,
+   "lines": [
+    "ơi! a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 40,
+   "lines": [
+    "ơi! a rồi trời? em."
+   ]
+  },
+  {
+   "text": "ơi! a rồi trời? em.",
+   "width": 100,
+   "lines": [
+    "ơi! a rồi trời? em."
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 0,
+   "lines": [
+    "đâu rồi",
+    "dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 1,
+   "lines": [
+    "đâu rồi",
+    "dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 5,
+   "lines": [
+    "đâu rồi",
+    "dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 10,
+   "lines": [
+    "đâu rồi",
+    "dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 18,
+   "lines": [
+    "đâu rồi",
+    "dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 22,
+   "lines": [
+    "đâu rồi dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 28,
+   "lines": [
+    "đâu rồi dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 40,
+   "lines": [
+    "đâu rồi dddd bay… bb"
+   ]
+  },
+  {
+   "text": "đâu rồi dddd bay… bb",
+   "width": 100,
+   "lines": [
+    "đâu rồi dddd bay… bb"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 0,
+   "lines": [
+    "é é é",
+    "é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 1,
+   "lines": [
+    "é é é",
+    "é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 5,
+   "lines": [
+    "é é é",
+    "é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 10,
+   "lines": [
+    "é é é",
+    "é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 18,
+   "lines": [
+    "é é é",
+    "é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 22,
+   "lines": [
+    "é é é é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 28,
+   "lines": [
+    "é é é é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 40,
+   "lines": [
+    "é é é é é é é"
+   ]
+  },
+  {
+   "text": "é é é é é é é",
+   "width": 100,
+   "lines": [
+    "é é é é é é é"
+   ]
+  },
+  {
+   "text": "",
+   "width": 0,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 1,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 5,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 10,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 18,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 22,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 28,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 40,
+   "lines": [
+    ""
+   ]
+  },
+  {
+   "text": "",
+   "width": 100,
+   "lines": [
+    ""
+   ]
+  }
+ ],
+ "display": [
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "3ff4cccccccccccd"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Ủa xe tôi đâu",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4005555555555555"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "4010000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Khi xe vừa bay lên trời: \"ủa xe tôi đâu\"",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "400ccccccccccccd"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee bay",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4005555555555555"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "4010000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "một hai ba bốn năm sáu bảy tám chín mười",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "4006666666666666"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "Pha này, quá đỉnh! Anh em ơi",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "3ff0000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "a b c",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4008000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "4012000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4010000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "3ff0000000000000",
+    "4024000000000000",
+    "4018000000000000"
+   ],
+   "ok": "4018000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4008000000000000",
+    "3fe0000000000000",
+    "4000000000000000"
+   ],
+   "ok": "4000000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "0000000000000000",
+    "4010000000000000"
+   ],
+   "zero_division": true
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "7ff8000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "7ff0000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "4004000000000000",
+    "c024000000000000",
+    "4010000000000000"
+   ],
+   "ok": "4004000000000000"
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "timing": [
+    "7ff8000000000000",
+    "402e000000000000",
+    "4010000000000000"
+   ],
+   "ok": "7ff8000000000000"
+  }
+ ],
+ "quoted": [
+  {
+   "text": "Khi xe bay: \"ủa xe tôi đâu\"",
+   "part": "ủa xe tôi đâu"
+  },
+  {
+   "text": "Khi xe bay: “ủa xe tôi đâu”",
+   "part": "ủa xe tôi đâu"
+  },
+  {
+   "text": "POV: xe bay",
+   "part": ""
+  },
+  {
+   "text": "\"\"",
+   "part": ""
+  },
+  {
+   "text": "\"a\"",
+   "part": "a"
+  },
+  {
+   "text": "\"a\" và \"b\"",
+   "part": "a"
+  },
+  {
+   "text": "“a\"",
+   "part": "a"
+  },
+  {
+   "text": "\"a”",
+   "part": "a"
+  },
+  {
+   "text": "\"dòng\nmới\"",
+   "part": ""
+  },
+  {
+   "text": "\"\" \"x\"",
+   "part": "\" "
+  },
+  {
+   "text": "“”“",
+   "part": ""
+  },
+  {
+   "text": "\"",
+   "part": ""
+  },
+  {
+   "text": "\"a\nb\" \"c\"",
+   "part": " "
+  },
+  {
+   "text": "”a“",
+   "part": ""
+  }
+ ],
+ "choices": [
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     5.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 3
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "creative",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     6.5
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     8.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     7.0
+    ],
+    [
+     "creative",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "creative",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     8.0
+    ],
+    [
+     "creative",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 3
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ],
+    [
+     "quote",
+     6.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     0.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "creative",
+     3.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 2
+    },
+    "quote_first": {
+     "ok": 2
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ],
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.0
+    ],
+    [
+     "quote",
+     7.5
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 4
+    },
+    "quote_first": {
+     "ok": 4
+    },
+    "creative": {
+     "ok": 4
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "creative",
+     10.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     6.0
+    ],
+    [
+     "quote",
+     7.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 1
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     5.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "creative",
+     0.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 0
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     3.0
+    ],
+    [
+     "creative",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ],
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.5
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 1
+    },
+    "quote_first": {
+     "ok": 3
+    },
+    "creative": {
+     "ok": 1
+    }
+   }
+  },
+  {
+   "candidates": [],
+   "picks": {
+    "auto": {
+     "error": "no hook candidate to choose from"
+    },
+    "quote_first": {
+     "error": "no hook candidate to choose from"
+    },
+    "creative": {
+     "error": "no hook candidate to choose from"
+    }
+   }
+  },
+  {
+   "candidates": [
+    [
+     "quote",
+     10.0
+    ],
+    [
+     "quote",
+     6.0
+    ],
+    [
+     "creative",
+     3.0
+    ],
+    [
+     "quote",
+     7.0
+    ]
+   ],
+   "picks": {
+    "auto": {
+     "ok": 0
+    },
+    "quote_first": {
+     "ok": 0
+    },
+    "creative": {
+     "ok": 2
+    }
+   }
+  }
+ ],
+ "windows": [
+  {
+   "start": "0000000000000000",
+   "end": "3ff0000000000000",
+   "ok": "3ff0000000000000"
+  },
+  {
+   "start": "4024000000000000",
+   "end": "4014000000000000",
+   "error": "invalid window [10.0, 5.0]"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "407f400000000000",
+   "error": "window too long: 500.0s"
+  },
+  {
+   "start": "bff0000000000000",
+   "end": "4014000000000000",
+   "error": "invalid window [-1.0, 5.0]"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "4066800000000000",
+   "ok": "4066800000000000"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "406680000035afe5",
+   "error": "window too long: 180.0s"
+  },
+  {
+   "start": "3ff0000000000000",
+   "end": "4066a80000000000",
+   "error": "window too long: 180.2s"
+  },
+  {
+   "start": "3ff0000000000000",
+   "end": "4066ab3333333333",
+   "error": "window too long: 180.3s"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "406681999999999a",
+   "error": "window too long: 180.1s"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "406684cccccccccd",
+   "error": "window too long: 180.2s"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "0000000000000000",
+   "error": "invalid window [0.0, 0.0]"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "7ff8000000000000",
+   "ok": "7ff8000000000000"
+  },
+  {
+   "start": "7ff8000000000000",
+   "end": "4014000000000000",
+   "ok": "7ff8000000000000"
+  },
+  {
+   "start": "0000000000000000",
+   "end": "7ff0000000000000",
+   "error": "window too long: infs"
+  },
+  {
+   "start": "fff0000000000000",
+   "end": "4014000000000000",
+   "error": "invalid window [-inf, 5.0]"
+  },
+  {
+   "start": "40ac210000000000",
+   "end": "40ace88000000000",
+   "ok": "4058f00000000000"
+  },
+  {
+   "start": "3fb999999999999a",
+   "end": "3fd3333333333334",
+   "ok": "3fc999999999999b"
+  },
+  {
+   "start": "8000000000000000",
+   "end": "3ff0000000000000",
+   "ok": "3ff0000000000000"
+  },
+  {
+   "start": "3ff0000000000000",
+   "end": "4000000000000000",
+   "ok": "3ff0000000000000"
+  }
+ ],
+ "overlaps": [
+  [
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false
+  ],
+  [
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  [
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false
+  ],
+  [
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false
+  ],
+  [
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true
+  ]
+ ],
+ "transcripts": [
+  {
+   "words": [
+    " anh ",
+    "em\u001c",
+    "",
+    "ơi"
+   ],
+   "text": "anh em  ơi"
+  },
+  {
+   "words": [],
+   "text": ""
+  },
+  {
+   "words": [
+    "  "
+   ],
+   "text": ""
+  },
+  {
+   "words": [
+    "　x　",
+    "y"
+   ],
+   "text": "x y"
+  },
+  {
+   "words": [
+    "a b",
+    " c"
+   ],
+   "text": "a b c"
+  },
+  {
+   "words": [
+    "",
+    "x",
+    ""
+   ],
+   "text": "x"
+  }
+ ],
+ "verdicts": [
+  {
+   "score": -1,
+   "error": "viral_score out of range: -1"
+  },
+  {
+   "score": 0,
+   "ok": false
+  },
+  {
+   "score": 5,
+   "ok": false
+  },
+  {
+   "score": 10,
+   "ok": true
+  },
+  {
+   "score": 11,
+   "error": "viral_score out of range: 11"
+  }
+ ]
+}

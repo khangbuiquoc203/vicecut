@@ -46,4 +46,9 @@ bring them. Naming rules first, so most terms need no row:
 | `SourceName` / `SignalPeak` / `SourceSignal` / `HeatPoint` | A moment source, a peak it found (with `detail` in insertion order), its whole answer, one bucket of the heatmap | `vicecut_domain::signals` |
 | `SettingError` / `InvalidSettingsError` | One broken setting rule (path, code, message), and all of them together | `vicecut_domain::settings_validation::SettingError`, `DomainError::InvalidSettings` |
 | `CheckResult` / `HealthReport` / `FixHints` | One health check's verdict, all of them at a time, and the fix worded per platform | `vicecut_domain::health` |
-| `min`, `max`, `round` | Python's number built-ins, whose NaN and tie rules differ from Rust's | `vicecut_domain::python_math` (ADR-024) |
+| `min`, `max`, `round`, `sum` | Python's number built-ins, whose NaN, tie and rounding rules differ from Rust's (`sum` is compensated since Python 3.12) | `vicecut_domain::python_math` (ADR-024, ADR-026) |
+| `HookCandidate` / `HookStrategy` / `HookDecision` | A hook title to show (a QUOTE of the streamer or a CREATIVE title), how the best one is picked, and what was considered | `vicecut_domain::hooks` (`HookCandidate` is built from `HookCandidateFields`) |
+| `MomentCandidate` / `TimeWindow` / `Transcript` / `Verdict` | A moment that may become a clip, a checked span of at most 180 s, transcribed words, the judge's score and copy | `vicecut_domain::models` |
+| `JobProgress` / `StageProgress` / `StagePlan` / `ItemProgress` | A job's weighted stages, one stage's state, a stage declared up front, one candidate moment of a multi-clip job | `vicecut_domain::progress` |
+| `Metrics` (a read-only `dict`) | The numbers a stage reports, in insertion order, compared without order | `vicecut_domain::progress::Metrics` (ADR-026) |
+| `StoragePolicy` / `StoredClip` / `RecordingRetention` / `StorageFullError` | Which finished clips and old recordings to delete, and the refusal when nothing more may go | `vicecut_domain::storage_policy`, `DomainError::StorageFull` |

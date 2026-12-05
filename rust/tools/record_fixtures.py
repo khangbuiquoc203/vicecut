@@ -17,12 +17,15 @@ from collections.abc import Callable
 from pathlib import Path
 
 from builders.eta import eta
+from builders.hooks import hooks
 from builders.language import language
 from builders.passwords import passwords
+from builders.progress import progress
 from builders.python_text import python_text
 from builders.retry import retry
 from builders.screen import screen
 from builders.settings_validation import settings_validation
+from builders.storage_policy import storage_policy
 from builders.topics import topics
 from builders.wave1 import wave1
 
@@ -38,6 +41,9 @@ BUILDERS: dict[str, Callable[[], dict[str, object]]] = {
     "retry": retry,
     "screen": screen,
     "settings_validation": settings_validation,
+    "hooks": hooks,
+    "progress": progress,
+    "storage_policy": storage_policy,
 }
 
 

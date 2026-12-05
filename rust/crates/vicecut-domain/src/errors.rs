@@ -53,6 +53,9 @@ pub enum DomainError {
     /// An optimistic-lock version did not match (HTTP 412 at the web edge).
     #[error("{0}")]
     VersionConflict(String),
+    /// The data folder is over the storage limit and nothing more may be deleted.
+    #[error("{0}")]
+    StorageFull(String),
     /// Settings that break the schema, every problem listed (`InvalidSettingsError`).
     #[error("{}", settings_message(.0))]
     InvalidSettings(Vec<SettingError>),

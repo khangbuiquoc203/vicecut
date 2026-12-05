@@ -137,3 +137,10 @@ fn word_boundaries_are_refused() {
     let backslash_b = py_fullmatch_regex(r"a\\b").expect("an escaped backslash, then b");
     assert!(backslash_b.is_match("a\\b"));
 }
+
+#[test]
+fn split_drops_every_python_space_and_empty_pieces() {
+    let pieces: Vec<&str> = py_split("  anh\u{1c}em\t\u{3000}ơi \n").collect();
+    assert_eq!(pieces, ["anh", "em", "ơi"]);
+    assert_eq!(py_split(" \u{85} ").count(), 0);
+}

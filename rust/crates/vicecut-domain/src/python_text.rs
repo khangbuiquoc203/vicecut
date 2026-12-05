@@ -25,6 +25,11 @@ pub fn py_strip(text: &str) -> &str {
     text.trim_matches(py_isspace)
 }
 
+/// `str.split()` with no argument: runs of [`py_isspace`] separate, empty pieces are dropped.
+pub fn py_split(text: &str) -> impl Iterator<Item = &str> {
+    text.split(py_isspace).filter(|piece| !piece.is_empty())
+}
+
 /// A character `re` matches with `\w` in a `str` pattern: `str.isalnum()` or `_`. Unlike Rust's
 /// `regex`, combining marks are not word characters, and numbers such as `½` are.
 #[must_use]
