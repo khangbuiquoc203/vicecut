@@ -20,6 +20,8 @@ thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 tower = { version = "0.5", features = ["util"] }
 jiff = { version = "1", default-features = false, features = ["std"] }
+scrypt = { version = "0.12", default-features = false }
+subtle = { version = "2.6", default-features = false }
 unicode-general-category = "1.1"
 
 [workspace.lints.rust]
@@ -32,3 +34,13 @@ unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
 too_many_arguments = "deny"
+
+# scrypt fills 16 MiB per hash; unoptimized, each password test would take seconds.
+[profile.dev.package.scrypt]
+opt-level = 3
+
+[profile.dev.package.salsa20]
+opt-level = 3
+
+[profile.dev.package.sha2]
+opt-level = 3
