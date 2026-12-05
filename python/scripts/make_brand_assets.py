@@ -1,6 +1,6 @@
 """Make the logo files ViceCut uses from the one source picture (docs/brand/logo-source.png).
 
-    uv run --with pillow --with numpy python scripts/make_brand_assets.py
+    uv run --with pillow --with numpy python python/scripts/make_brand_assets.py
 
 Pillow and numpy are only needed here, so they are not dependencies of ViceCut. The source is a
 sticker on solid black with a white outline: everything outside that outline becomes transparent
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # <repo>/python/scripts/x.py -> <repo>
 SOURCE = ROOT / "docs" / "brand" / "logo-source.png"
 BRAND = ROOT / "docs" / "brand"
 PUBLIC = ROOT / "web" / "public"

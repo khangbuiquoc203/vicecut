@@ -2,7 +2,9 @@
 
 Usage (from the repository root, with Node.js and the ``build`` package available):
 
-    python scripts/build_release.py
+    python python/scripts/build_release.py
+
+The wheel goes to ``dist/`` at the repository root.
 """
 
 from __future__ import annotations
@@ -12,9 +14,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+PYTHON = Path(__file__).resolve().parents[1]  # the Python project: pyproject.toml, src/
+ROOT = PYTHON.parent
 WEB = ROOT / "web"
-EMBEDDED = ROOT / "src" / "vicecut" / "_spa"
+EMBEDDED = PYTHON / "src" / "vicecut" / "_spa"
 
 
 def run(command: list[str], cwd: Path) -> None:
@@ -32,7 +35,7 @@ def main() -> int:
     shutil.rmtree(EMBEDDED, ignore_errors=True)
     shutil.copytree(WEB / "dist", EMBEDDED)
     try:
-        run([sys.executable, "-m", "build", "--wheel", "--outdir", "dist"], ROOT)
+        run([sys.executable, "-m", "build", "--wheel", "--outdir", str(ROOT / "dist")], PYTHON)
     finally:
         shutil.rmtree(EMBEDDED, ignore_errors=True)  # keep the working tree clean
     print("Wheel written to dist/")

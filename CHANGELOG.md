@@ -10,6 +10,15 @@ versions follow [Semantic Versioning](https://semver.org/).
 - **`vicecut serve --demo --replayable`**: the demo with a stopped clock and counting IDs, so it answers
   the same way on every start. The Rust port records the API against it.
 
+### Changed
+
+- **Python and Rust side by side.** The repository now has three folders at the top: `python/` (the Python
+  backend, its tests and maintainer scripts), `rust/` (the Rust backend) and `web/` (Studio, served by both).
+  Neither backend replaces the other; both get every feature and both will be released
+  ([ADR 0017](docs/adr/0017-python-and-rust-side-by-side.md)). From a checkout, install with
+  `pip install -e ./python` and run the Python checks from `python/`. The PyPI package and the
+  `vicecut` command do not change.
+
 ### Security
 
 - **Redirects stay inside the allowlist.** The HTTP client followed a redirect to any host, so a server on

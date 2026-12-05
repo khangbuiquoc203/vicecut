@@ -2,7 +2,7 @@
 
 Almost everything is configured in the web UI (**Settings**), stored in the database and applied while the
 engine runs where possible. This page lists every setting with its default, limits and when a change takes
-effect. It is generated from the code by `python scripts/generate_config_docs.py`; do not edit it by hand.
+effect. It is generated from the code by `python python/scripts/generate_config_docs.py`; do not edit it by hand.
 
 **When a change applies:** *immediately* = the next clip, tick or candidate uses it; *new sessions* = live
 streams started after saving; *engine restart* = needs an engine restart.

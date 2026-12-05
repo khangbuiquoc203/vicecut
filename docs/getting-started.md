@@ -6,7 +6,7 @@ posting on yourself.
 ## 0. Look around first (2 minutes, no setup)
 
 ```bash
-pip install -e .
+pip install -e ./python
 vicecut serve --demo        # http://127.0.0.1:8080, simulated data, calls no real service
 ```
 
@@ -35,13 +35,13 @@ YouTube), and, recommended, [Ollama](https://ollama.com) and a font with Vietnam
 ```bash
 git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
+pip install -e ./python
 cd web && npm ci && npm run build && cd ..               # build the web UI once (Node.js 20+)
 vicecut init                                            # config.toml, data/ and the database
 vicecut serve
 ```
 
-A wheel with the UI already inside comes from `python scripts/build_release.py`, so installing it needs no Node.js.
+A wheel with the UI already inside comes from `python python/scripts/build_release.py`, so installing it needs no Node.js.
 
 Windows with an NVIDIA GPU: see [README.md](../README.md#windows--nvidia-gpu).
 

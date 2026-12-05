@@ -14,11 +14,12 @@ from fastapi.testclient import TestClient
 from vicecut.bootstrap.factories.demo import DemoStudioAdapters
 from vicecut.bootstrap.studio import build_studio
 
-ROOT = Path(__file__).resolve().parents[2]
+PYTHON = Path(__file__).resolve().parents[2]  # pyproject.toml, scripts/
+ROOT = PYTHON.parent  # web/, CHANGELOG.md
 
 
 def load_script(name: str) -> ModuleType:
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, PYTHON / "scripts" / f"{name}.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -26,13 +27,13 @@ def load_script(name: str) -> ModuleType:
 
 
 def test_the_version_is_the_same_in_the_python_and_web_packages() -> None:
-    python = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
+    python = tomllib.loads((PYTHON / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     web = json.loads((ROOT / "web" / "package.json").read_text("utf-8"))["version"]
     assert python == web
 
 
 def test_the_api_reports_that_version(tmp_path: Path) -> None:
-    python = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
+    python = tomllib.loads((PYTHON / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     studio = build_studio(DemoStudioAdapters(tmp_path, step_s=0.0), demo=True, spa_dir=tmp_path)
     try:
         api = TestClient(studio.app)
@@ -44,7 +45,7 @@ def test_the_api_reports_that_version(tmp_path: Path) -> None:
 
 def test_the_changelog_has_a_section_for_the_current_version() -> None:
     notes = load_script("changelog_notes")
-    version = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
+    version = tomllib.loads((PYTHON / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     assert notes.notes_for(version, (ROOT / "CHANGELOG.md").read_text("utf-8"))
 
 

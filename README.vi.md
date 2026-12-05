@@ -81,7 +81,7 @@ Cần Python từ 3.12 trở lên, ffmpeg, và font có dấu tiếng Việt (No
 ```bash
 git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e "./python[dev]"
 playwright install chromium          # chỉ cần khi đăng bằng trình duyệt
 ollama pull qwen2.5:7b-instruct      # LLM local: chấm điểm và viết caption tiếng Việt
 
@@ -97,7 +97,7 @@ uv venv .venv --python 3.12
 uv pip install --python .venv\Scripts\python.exe -e ".[dev,gpu]"   # gpu = cuBLAS/cuDNN cho Whisper
 winget install --id DenoLand.Deno -e --source winget                # yt-dlp cần deno để tải video YouTube
 winget install --id Ollama.Ollama -e --source winget
-. .\scripts\env.ps1      # mỗi terminal mới: bật venv, thêm deno/CUDA vào PATH, ép UTF-8
+. .\python\scripts\env.ps1      # mỗi terminal mới: bật venv, thêm deno/CUDA vào PATH, ép UTF-8
 ```
 
 Trong `config.toml`, mục `[transcribe]`: đặt `device = "cuda"`, `compute_type = "float16"`, và `model = "kiendt/PhoWhisper-large-ct2"`. Đây là PhoWhisper của VinAI. Khi so với `large-v3-turbo` và EraX-WoW-Turbo, nó chép tiếng Việt chính xác nhất. `vocabulary` là danh sách tên riêng và tiếng lóng, để Whisper viết đúng những từ đó.
@@ -198,10 +198,10 @@ Muốn phát triển giao diện từ mã nguồn, xem [CONTRIBUTING.md](CONTRIB
 
 Hook là câu hài nhất của chính clip đó. Có hai kiểu: trích nguyên văn lời streamer ngay trước lúc chat bùng lên, hoặc một câu tự viết. AI tạo 6 phương án, 3 câu trích và 3 câu tự viết. `HookPolicy` loại những câu không đạt: quá dài, có link, có `@` hoặc `#`, quá nhiều emoji, hoặc câu trích không có trong transcript. Sau đó AI chấm độ hài và chọn một câu. Không có AI thì hook lấy câu thoại ngay trước lúc chat tăng đột biến.
 
-Cấu hình nằm ở `[hook]`. Prompt nằm trong `src/vicecut/adapters/llm/prompts/`, và đổi được qua `hook.prompt_dir`, không cần sửa code.
+Cấu hình nằm ở `[hook]`. Prompt nằm trong `python/src/vicecut/adapters/llm/prompts/`, và đổi được qua `hook.prompt_dir`, không cần sửa code.
 
 ```bash
-vicecut hooks-eval --clips 5     # chạy trên tests/fixtures/hooks và 5 clip gần nhất, ra out/hook_eval.html
+vicecut hooks-eval --clips 5     # chạy trên python/tests/fixtures/hooks và 5 clip gần nhất, ra out/hook_eval.html
 vicecut rehook <clip_id>         # viết lại hook và render lại một clip chưa đăng
 vicecut rehook --all-pending     # làm vậy với mọi clip chưa đăng
 ```

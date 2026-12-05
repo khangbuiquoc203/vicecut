@@ -127,7 +127,7 @@ fn to_usize(limit: u32) -> usize {
 
 #[cfg(test)]
 mod tests {
-    //! The cases of `tests/unit/domain/test_app_settings.py` that reach these checks; the rest
+    //! The cases of `python/tests/unit/domain/test_app_settings.py` that reach these checks; the rest
     //! are pinned by `tests/fixtures/settings_validation.json`.
     use super::*;
     use crate::errors::DomainError;

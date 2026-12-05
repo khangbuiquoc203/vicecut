@@ -38,7 +38,7 @@ htmlcov/
 dist/
 build/
 *.egg-info/
-src/vicecut/_spa/
+python/src/vicecut/_spa/
 
 # --- web ----------------------------------------------------------------------------------------
 node_modules/

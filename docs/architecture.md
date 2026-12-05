@@ -36,10 +36,10 @@ instead of the live stream and the ring buffer.
 
 | Layer | Folder | May depend on | Holds |
 |---|---|---|---|
-| Domain | `src/vicecut/domain` | standard library only | models, spike and scoring maths, cadence, caption rules, settings schema and validation, channel/clip/job/account state machines, health results. No I/O, no clock, no logging. |
-| Application | `src/vicecut/application` | domain | use cases (`detect`, `produce`, `publish`, `live`, `vod`, `use_cases/*`) and the ports (`Protocol`s) they need. |
-| Adapters | `src/vicecut/adapters` | application, domain | yt-dlp, chat-downloader, ffmpeg, OpenCV, faster-whisper, LLM, TikTok, SQLite, secrets vault, health checks, and the FastAPI web adapter. |
-| Bootstrap | `src/vicecut/bootstrap` | everything | config, the composition root (`container.py`, `factories/`), CLI, `serve`. The only place adapters are constructed. |
+| Domain | `python/src/vicecut/domain` | standard library only | models, spike and scoring maths, cadence, caption rules, settings schema and validation, channel/clip/job/account state machines, health results. No I/O, no clock, no logging. |
+| Application | `python/src/vicecut/application` | domain | use cases (`detect`, `produce`, `publish`, `live`, `vod`, `use_cases/*`) and the ports (`Protocol`s) they need. |
+| Adapters | `python/src/vicecut/adapters` | application, domain | yt-dlp, chat-downloader, ffmpeg, OpenCV, faster-whisper, LLM, TikTok, SQLite, secrets vault, health checks, and the FastAPI web adapter. |
+| Bootstrap | `python/src/vicecut/bootstrap` | everything | config, the composition root (`container.py`, `factories/`), CLI, `serve`. The only place adapters are constructed. |
 
 External failures are translated to `ExternalServiceError` (or a subclass) at the adapter. The web adapter
 maps errors to RFC 9457 `application/problem+json`.

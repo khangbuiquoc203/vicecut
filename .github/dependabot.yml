@@ -3,7 +3,7 @@ version: 2
 # (React, Tailwind, TypeScript, a base image) is a planned upgrade done by hand, not a bot PR.
 updates:
   - package-ecosystem: pip
-    directory: /
+    directory: /python
     schedule:
       interval: monthly
     groups:
@@ -12,7 +12,7 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-      # faster-whisper 1.2.x passes metadata_errors=, which PyAV 16 removed (see pyproject.toml)
+      # faster-whisper 1.2.x passes metadata_errors=, which PyAV 16 removed (see python/pyproject.toml)
       - dependency-name: av
         versions: [">=16"]
       # FaceDetectorYN with the bundled YuNet model is only tested on OpenCV 4
@@ -25,6 +25,17 @@ updates:
       interval: monthly
     groups:
       web-dependencies:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule:
+      interval: monthly
+    groups:
+      rust-dependencies:
         patterns: ["*"]
     ignore:
       - dependency-name: "*"

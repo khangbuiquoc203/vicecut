@@ -1,6 +1,6 @@
 """Regenerate the screenshots and the demo GIFs in docs/images from `vicecut serve --demo`.
 
-    python scripts/make_screenshots.py
+    python python/scripts/make_screenshots.py
 
 Everything shown comes from the demo adapters (invented streamers, channels and clips, placeholder
 videos): never point this at real data. Needs the built web UI (`cd web && npm run build`), Playwright's
@@ -21,7 +21,7 @@ from pathlib import Path
 
 from playwright.sync_api import Page, ViewportSize, sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # <repo>/python/scripts/x.py -> <repo>
 OUT = ROOT / "docs" / "images"
 SIZE: ViewportSize = {"width": 1280, "height": 800}
 PORT_APP, PORT_NEW = 8190, 8191

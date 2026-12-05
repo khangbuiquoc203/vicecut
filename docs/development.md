@@ -6,7 +6,7 @@ The rules every change is held to. CI enforces most of them; the rest are review
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e "./python[dev]"
 cd web && npm ci && npx playwright install chromium && cd ..
 vicecut serve --demo                                    # backend on :8080, simulated data
 cd web && npm run dev                                    # Vite on :5173, proxies /api to :8080
@@ -15,11 +15,12 @@ cd web && npm run dev                                    # Vite on :5173, proxie
 ## Commands that must be green
 
 ```bash
-ruff check . && ruff format --check . && mypy && lint-imports && pytest
+(cd python && ruff check . && ruff format --check . && mypy && lint-imports && pytest)
+(cd rust && cargo fmt --all --check && cargo clippy --workspace --all-targets && cargo test --workspace)
 cd web && npm run typecheck && npm run lint && npm run depcruise && npm run test:coverage && npm run build
 cd web && npm run build-storybook && npm run test:e2e   # needs `vicecut` on PATH (or VICECUT_BIN)
-python scripts/third_party_notices.py --check            # licence policy
-python scripts/generate_config_docs.py --check           # docs/configuration.md is current
+python python/scripts/third_party_notices.py --check            # licence policy
+python python/scripts/generate_config_docs.py --check           # docs/configuration.md is current
 ```
 
 `npm run test:e2e` starts demo servers itself (`vicecut serve --demo`, one of them with a password, one as a
@@ -112,12 +113,12 @@ are. Do not call the real site from CI.
 ## Logo, screenshots and demo recordings
 
 - The logo has one source picture, `docs/brand/logo-source.png`. Every other size comes from it:
-  `uv run --with pillow --with numpy python scripts/make_brand_assets.py` writes `docs/brand/logo.png`,
+  `uv run --with pillow --with numpy python python/scripts/make_brand_assets.py` writes `docs/brand/logo.png`,
   the README logo and the web icons in `web/public/`.
-- `python scripts/make_social_preview.py` writes the GitHub social preview (`docs/brand/social-preview.png`,
+- `python python/scripts/make_social_preview.py` writes the GitHub social preview (`docs/brand/social-preview.png`,
   uploaded by hand under the repository's Settings > General) from the dashboard screenshot and a demo clip;
   run it after `make_screenshots.py` (it reads the fonts and colours from `web/node_modules`).
-- `python scripts/make_screenshots.py` regenerates every screenshot and GIF in `docs/images/` from
+- `python python/scripts/make_screenshots.py` regenerates every screenshot and GIF in `docs/images/` from
   `vicecut serve --demo` (build the web UI first). Never point it at real data.
 - `npm run test:visual` (in `web/`) compares eight main screens, in dark and light on a desktop and dark on
   a phone, with the screenshots recorded in `web/e2e/visual.spec.ts-snapshots/`. It runs on its own demo

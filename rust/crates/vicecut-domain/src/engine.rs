@@ -77,7 +77,7 @@ pub fn transition(current: EngineState, target: EngineState) -> Result<EngineSta
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/domain/test_engine.py`. The random walk of the Python test
+    //! Translated from `python/tests/unit/domain/test_engine.py`. The random walk of the Python test
     //! becomes a check of all 25 pairs against the table.
     use super::EngineState::{Error, Running, Starting, Stopped, Stopping};
     use super::*;

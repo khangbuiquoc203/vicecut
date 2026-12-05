@@ -101,7 +101,7 @@ fn malformed() -> DomainError {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/studio/test_auth.py::TestPasswordHash`.
+    //! Translated from `python/tests/unit/studio/test_auth.py::TestPasswordHash`.
     use super::*;
 
     const PASSWORD: &str = "correct horse battery";

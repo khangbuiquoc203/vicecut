@@ -139,7 +139,7 @@ impl ScannedVideo {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/domain/test_scanned_videos.py`.
+    //! Translated from `python/tests/unit/domain/test_scanned_videos.py`.
     use super::*;
 
     const ID: &str = "pqUB-DF_9yA";

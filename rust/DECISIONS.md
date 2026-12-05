@@ -86,12 +86,14 @@ Decision: Stop for the owner's go-ahead after each wave of the plan, with units 
 and the front door's fallback rate. Waves 0 to 3 (small, pure domain units) share one checkpoint.
 
 ## ADR-009: Cutover: strangler, then switch at full parity
-Status: accepted (2026-12-04)
+Status: superseded by ADR-025 (2026-12-05)
 Decision: An axum front door serves the routes already ported and proxies the rest to the Python
 app; `app shadow` compares the two. The Python app stays the official one until parity is
 complete: fallback 0, `obligations --check` empty, the 50 E2E tests green against the Rust binary.
 Then v0.2.0 ships with Rust as the main app.
 Consequences: Python is paused: maintenance and security fixes only, until cutover.
+Superseded by ADR-025: there is no cutover; the strangler front door and `app shadow` stay as
+the way each route is proved.
 
 ## ADR-010: Git workflow
 Status: accepted (2026-12-04)
@@ -252,3 +254,18 @@ Consequences: Replacing `powf` with `powi` is not caught by the fixtures on ever
 gives the same bits for a run-time exponent here); review keeps it out.
 serde_json parses floats with its `float_roundtrip` feature: without it, a decimal from the
 fixture may land one ulp off (`380 / 1920` did), and a bit-for-bit test would blame the port.
+
+## ADR-025: No cutover: Python and Rust are both kept
+Status: accepted (2026-12-05); supersedes ADR-009's switch
+Context: The owner decided that the Rust port does not replace the Python app: both stay and both
+are released (docs/adr/0017-python-and-rust-side-by-side.md).
+Decision: The Python app moves from the repository root to `python/`, next to `rust/` and `web/`.
+Parity stays the goal of the port, and the recorded app cases and domain fixtures become a
+permanent contract that CI checks on every change. Python stays paused (bug and security fixes)
+until Rust reaches parity; then every feature lands in both. Release adds a Rust binary on the
+GitHub Release and a Docker tag per backend.
+Consequences: Paths in this folder that point at the Python code now start with `python/`
+(`python/src/vicecut`, `python/tests`). `tools/record_fixtures.py` runs against the editable
+install from `python/`, and `tools/ruff.toml` extends `python/pyproject.toml`. ADR-019's lift
+still removes the proxy from release builds; the Python app it pointed at is not retired. A
+schema change is a migration both sides apply, for good (ADR-004).

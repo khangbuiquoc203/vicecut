@@ -1,7 +1,7 @@
 """Regenerate docs/configuration.md from the settings schema, the defaults and the UI labels.
 
-    python scripts/generate_config_docs.py          # rewrite the file
-    python scripts/generate_config_docs.py --check  # CI: fail when the file is out of date
+    python python/scripts/generate_config_docs.py          # rewrite the file
+    python python/scripts/generate_config_docs.py --check  # CI: fail when the file is out of date
 
 The single sources are ``vicecut.domain.settings_fields.SCHEMA`` (limits, units, choices, when a
 change applies), ``AppSettings`` (defaults) and ``web/src/shared/i18n/en.json`` (labels and help).
@@ -19,7 +19,7 @@ from vicecut.domain.app_settings import AppSettings
 from vicecut.domain.settings_fields import SCHEMA
 from vicecut.domain.settings_schema import FieldKind, FieldSpec
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # <repo>/python/scripts/x.py -> <repo>
 OUTPUT = ROOT / "docs" / "configuration.md"
 LABELS = ROOT / "web" / "src" / "shared" / "i18n" / "en.json"
 SECTION_ORDER = (
@@ -30,7 +30,7 @@ HEADER = """# Configuration
 
 Almost everything is configured in the web UI (**Settings**), stored in the database and applied while the
 engine runs where possible. This page lists every setting with its default, limits and when a change takes
-effect. It is generated from the code by `python scripts/generate_config_docs.py`; do not edit it by hand.
+effect. It is generated from the code by `python python/scripts/generate_config_docs.py`; do not edit it by hand.
 
 **When a change applies:** *immediately* = the next clip, tick or candidate uses it; *new sessions* = live
 streams started after saving; *engine restart* = needs an engine restart.
@@ -114,7 +114,7 @@ def main() -> int:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current.replace("\r\n", "\n") != text:
             print(
-                "docs/configuration.md is out of date: run python scripts/generate_config_docs.py",
+                "docs/configuration.md is out of date: run python python/scripts/generate_config_docs.py",
                 file=sys.stderr,
             )
             return 1

@@ -1,9 +1,9 @@
-# Dot-source trước khi chạy vicecut trên Windows:   . .\scripts\env.ps1
+# Dot-source trước khi chạy vicecut trên Windows:   . .\python\scripts\env.ps1
 # - kích hoạt .venv (Python 3.12)
 # - thêm deno (yt-dlp cần để giải JS challenge của YouTube) và Ollama vào PATH
 # - ép UTF-8 để console in được tiếng Việt/emoji
 
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)  # python\scripts -> repo root
 . (Join-Path $root ".venv\Scripts\Activate.ps1")
 
 $deno = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter "DenoLand.Deno*" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
