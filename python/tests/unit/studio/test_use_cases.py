@@ -55,9 +55,14 @@ class FakeRuntime:
 @dataclass
 class RecordingEvents:
     events: list[IntegrationEvent] = field(default_factory=list)
+    # Set once a job is over: `JobRunner.shutdown` cancels jobs still running, so a test that
+    # wants a job's own outcome waits for this first.
+    finished: threading.Event = field(default_factory=threading.Event)
 
     def publish(self, event: IntegrationEvent) -> None:
         self.events.append(event)
+        if event.name == "job.finished":
+            self.finished.set()
 
 
 class TestEngineController:
@@ -171,13 +176,16 @@ class TestJobRunner:
         repo, events = MemoryJobs(), RecordingEvents()
         jobs = runner(StepJob(), repo, events)
         record = jobs.submit("steps", {"n": "1"})
+        assert events.finished.wait(5)
         jobs.shutdown()
         done = repo.get(record.job.id).job
         assert (done.status, done.result_ref, done.progress) == (JobStatus.SUCCEEDED, "done 1", 1.0)
         names = [e.name for e in events.events]
         assert names == ["job.created", "job.progress", "job.progress", "job.finished"]
-        failing = runner(StepJob(fail=True), MemoryJobs(), RecordingEvents())
+        failing_events = RecordingEvents()
+        failing = runner(StepJob(fail=True), MemoryJobs(), failing_events)
         rec = failing.submit("steps", {"n": "2"})
+        assert failing_events.finished.wait(5)
         failing.shutdown()
         assert failing._deps.repository.get(rec.job.id).job.error == "boom"
 
