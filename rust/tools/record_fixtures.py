@@ -21,6 +21,8 @@ from builders.language import language
 from builders.passwords import passwords
 from builders.python_text import python_text
 from builders.retry import retry
+from builders.screen import screen
+from builders.settings_validation import settings_validation
 from builders.topics import topics
 from builders.wave1 import wave1
 
@@ -34,6 +36,8 @@ BUILDERS: dict[str, Callable[[], dict[str, object]]] = {
     "wave1": wave1,
     "passwords": passwords,
     "retry": retry,
+    "screen": screen,
+    "settings_validation": settings_validation,
 }
 
 
