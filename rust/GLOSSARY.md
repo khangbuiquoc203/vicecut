@@ -35,3 +35,9 @@ bring them. Naming rules first, so most terms need no row:
 | `CadencePolicy` | At most N posts in any rolling 24 h, spaced a minimum apart | `vicecut_domain::cadence::CadencePolicy` |
 | `SpeedEstimate` | Remaining-time estimate from a moving average of progress speed | `vicecut_domain::eta::SpeedEstimate` |
 | `mentions_gta6` | Whether a title or channel name is about GTA 6 | `vicecut_domain::topics::mentions_gta6` |
+| `Account` / `AccountMethod` / `AccountStatus` | A TikTok account Studio posts to, how it signs in, and whether it needs a new login | `vicecut_domain::accounts` (`Account` is built from `AccountFields` with `try_from`) |
+| `EngineState` | Stopped, starting, running, stopping or failed, and the moves allowed between them | `vicecut_domain::engine::EngineState` |
+| `clip_appeal` | How much a clip should stop a fast scroller: the AI rating, and the picture's action when seen | `vicecut_domain::clip_appeal::clip_appeal` |
+| `clips_for` | How many clips a video gives: a set number per hour of video, 1 to 40 | `vicecut_domain::clip_budget::clips_for` |
+| `youtube_video_id` | The 11-character id in a YouTube link | `vicecut_domain::scanned_videos::youtube_video_id` |
+| `repr`, `str.strip`, `\w` | Python's text rules that answers and error messages depend on | `vicecut_domain::python_text` (ADR-023) |

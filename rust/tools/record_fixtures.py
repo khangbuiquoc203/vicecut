@@ -20,6 +20,7 @@ from builders.eta import eta
 from builders.language import language
 from builders.python_text import python_text
 from builders.topics import topics
+from builders.wave1 import wave1
 
 FIXTURES = Path(__file__).resolve().parents[1] / "crates" / "vicecut-domain" / "tests" / "fixtures"
 
@@ -28,6 +29,7 @@ BUILDERS: dict[str, Callable[[], dict[str, object]]] = {
     "eta": eta,
     "language": language,
     "python_text": python_text,
+    "wave1": wave1,
 }
 
 
