@@ -194,14 +194,20 @@ fn every_step_of_every_run_matches_python() {
     assert!(checked > 1000, "only {checked} steps recorded");
 }
 
+/// The same float, or both NaN: the sign of a NaN made by `inf - inf` is the hardware's (x86
+/// sets it, ARM does not), and Python never shows it (`repr` prints `nan`).
+fn same_float(rust: f64, python: f64) -> bool {
+    rust.to_bits() == python.to_bits() || (rust.is_nan() && python.is_nan())
+}
+
 #[test]
 fn sums_match_python_3_12_to_the_bit() {
     for case in fixture().sums {
         let values: Vec<f64> = case.values.iter().map(|b| float(b)).collect();
-        assert_eq!(
-            bits(py_sum(&values)),
-            Value::String(case.sum),
-            "{:?}",
+        let (rust, python) = (py_sum(&values), float(&case.sum));
+        assert!(
+            same_float(rust, python),
+            "{:?}: Rust {rust:e}, Python {python:e}",
             case.values
         );
     }

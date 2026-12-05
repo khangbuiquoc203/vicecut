@@ -283,5 +283,7 @@ drop a compensation that is not finite); fixtures compare it to the bit on 400 r
 Dicts become a `Vec` of pairs with the dict rules, and `Metrics` compares without order. Rust
 carries floats where Python accepted both, so its messages always print the `.0`; integer
 weights sum to the same value either way.
-Consequences: Fixtures pass floats where the message prints a number. When Python changes its
+Consequences: Fixtures pass floats where the message prints a number. A NaN that `inf - inf`
+creates has the hardware's sign (x86 sets it, ARM does not), so tests accept any NaN for a
+NaN; every other float is compared to the bit. When Python changes its
 `sum` again, the fixture check in CI fails and this ADR is revisited.
