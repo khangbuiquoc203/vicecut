@@ -1,0 +1,514 @@
+{
+ "account_names": [
+  {
+   "name": "main",
+   "ok": "main"
+  },
+  {
+   "name": "  main ",
+   "ok": "main"
+  },
+  {
+   "name": "Alt_2.backup-x",
+   "ok": "Alt_2.backup-x"
+  },
+  {
+   "name": "a",
+   "ok": "a"
+  },
+  {
+   "name": "9lives",
+   "ok": "9lives"
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "ok": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "  ",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "../x",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "a/b",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "-x",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "_x",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": ".x",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "a b",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "a\\b",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "Nhà",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "main\n",
+   "ok": "main"
+  },
+  {
+   "name": "　main　",
+   "ok": "main"
+  },
+  {
+   "name": "\u001cmain\u001f",
+   "ok": "main"
+  },
+  {
+   "name": "main​",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "ｍａｉｎ",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  },
+  {
+   "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaé",
+   "error": "account name must be 1-40 letters, digits, '.', '_' or '-' and start with a letter or digit"
+  }
+ ],
+ "video_ids": [
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?feature=share&v=pqUB-DF_9yA&t=60",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://youtube.com/live/pqUB-DF_9yA?si=x",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://youtu.be/pqUB-DF_9yA?t=10",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://m.youtube.com/watch?v=pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://m.youtu.be/pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "  https://youtu.be/pqUB-DF_9yA\n",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yA&x=1&v=short",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?a=1&v=AAAAAAAAAAA&b=2&v=pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?a=1&v=AAAAAAAAAAA&b=2&v=pqUB-DF_9yAx",
+   "ok": "AAAAAAAAAAA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yAx",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?v=pqUB-DF_9yAx'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yA-",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?v=pqUB-DF_9yA-'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yAé",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?v=pqUB-DF_9yAé'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yÁ",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yAे",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=pqUB-DF_9yA½",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?v=pqUB-DF_9yA½'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?x=\n&v=pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?x=\\n&v=pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?x=&\nv=pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch?x=&\\nv=pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Việt_Nam_ơi",
+   "ok": "Việt_Nam_ơi"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=½½½½½½½½½½½",
+   "ok": "½½½½½½½½½½½"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=éééééééééée",
+   "ok": "éééééééééée"
+  },
+  {
+   "url": "http://www.youtube.com/watch?v=pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'http://www.youtube.com/watch?v=pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://WWW.youtube.com/watch?v=pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'https://WWW.youtube.com/watch?v=pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://www.youtube.com/watch/?v=pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/watch/?v=pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://www.youtube.com/live/pqUB-DF_9yA",
+   "ok": "pqUB-DF_9yA"
+  },
+  {
+   "url": "https://youtube.com/embed/pqUB-DF_9yA",
+   "error": "not a link to a YouTube video: 'https://youtube.com/embed/pqUB-DF_9yA'"
+  },
+  {
+   "url": "https://www.youtube.com/@AnhBaGaming",
+   "error": "not a link to a YouTube video: 'https://www.youtube.com/@AnhBaGaming'"
+  },
+  {
+   "url": "https://youtu.be/",
+   "error": "not a link to a YouTube video: 'https://youtu.be/'"
+  },
+  {
+   "url": "https://x.com/v=1",
+   "error": "not a link to a YouTube video: 'https://x.com/v=1'"
+  },
+  {
+   "url": "https://youtu.be/it's-bad",
+   "error": "not a link to a YouTube video: \"https://youtu.be/it's-bad\""
+  },
+  {
+   "url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "error": "not a link to a YouTube video: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'"
+  },
+  {
+   "url": "",
+   "error": "not a link to a YouTube video: ''"
+  }
+ ],
+ "clips_for": [
+  {
+   "duration_s": 3600.0,
+   "per_hour": 5,
+   "ok": 5
+  },
+  {
+   "duration_s": 10800.0,
+   "per_hour": 5,
+   "ok": 15
+  },
+  {
+   "duration_s": 1800.0,
+   "per_hour": 5,
+   "ok": 3
+  },
+  {
+   "duration_s": 4680.0,
+   "per_hour": 5,
+   "ok": 7
+  },
+  {
+   "duration_s": 180.0,
+   "per_hour": 5,
+   "ok": 1
+  },
+  {
+   "duration_s": 7560.0,
+   "per_hour": 5,
+   "ok": 11
+  },
+  {
+   "duration_s": 0.0,
+   "per_hour": 5,
+   "ok": 1
+  },
+  {
+   "duration_s": 72000.0,
+   "per_hour": 5,
+   "ok": 40
+  },
+  {
+   "duration_s": 360.0,
+   "per_hour": 5,
+   "ok": 1
+  },
+  {
+   "duration_s": 359.9,
+   "per_hour": 5,
+   "ok": 1
+  },
+  {
+   "duration_s": 1.5,
+   "per_hour": 1,
+   "ok": 1
+  },
+  {
+   "duration_s": 5400.0,
+   "per_hour": 1,
+   "ok": 2
+  },
+  {
+   "duration_s": 5399.9,
+   "per_hour": 1,
+   "ok": 1
+  },
+  {
+   "duration_s": 3600.0,
+   "per_hour": 40,
+   "ok": 40
+  },
+  {
+   "duration_s": -1.0,
+   "per_hour": 5,
+   "error": "cannot budget 5 clip(s) an hour for -1.0 s"
+  },
+  {
+   "duration_s": 3600.0,
+   "per_hour": 0,
+   "error": "cannot budget 0 clip(s) an hour for 3600.0 s"
+  },
+  {
+   "duration_s": -0.0,
+   "per_hour": 5,
+   "ok": 1
+  },
+  {
+   "duration_s": 1e-05,
+   "per_hour": 3,
+   "ok": 1
+  },
+  {
+   "duration_s": -3600.5,
+   "per_hour": -2,
+   "error": "cannot budget -2 clip(s) an hour for -3600.5 s"
+  },
+  {
+   "duration_s": 1e+16,
+   "per_hour": 5,
+   "ok": 40
+  }
+ ],
+ "clip_appeal": [
+  {
+   "score": -1,
+   "action": null,
+   "error": "score -1 or action None is off the 0-10 scale"
+  },
+  {
+   "score": -1,
+   "action": -1,
+   "error": "score -1 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": -1,
+   "action": 0,
+   "error": "score -1 or action 0 is off the 0-10 scale"
+  },
+  {
+   "score": -1,
+   "action": 2,
+   "error": "score -1 or action 2 is off the 0-10 scale"
+  },
+  {
+   "score": -1,
+   "action": 10,
+   "error": "score -1 or action 10 is off the 0-10 scale"
+  },
+  {
+   "score": -1,
+   "action": 11,
+   "error": "score -1 or action 11 is off the 0-10 scale"
+  },
+  {
+   "score": 0,
+   "action": null,
+   "ok": 0.0
+  },
+  {
+   "score": 0,
+   "action": -1,
+   "error": "score 0 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": 0,
+   "action": 0,
+   "ok": 0.0
+  },
+  {
+   "score": 0,
+   "action": 2,
+   "ok": 0.8
+  },
+  {
+   "score": 0,
+   "action": 10,
+   "ok": 4.0
+  },
+  {
+   "score": 0,
+   "action": 11,
+   "error": "score 0 or action 11 is off the 0-10 scale"
+  },
+  {
+   "score": 3,
+   "action": null,
+   "ok": 3.0
+  },
+  {
+   "score": 3,
+   "action": -1,
+   "error": "score 3 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": 3,
+   "action": 0,
+   "ok": 1.7999999999999998
+  },
+  {
+   "score": 3,
+   "action": 2,
+   "ok": 2.5999999999999996
+  },
+  {
+   "score": 3,
+   "action": 10,
+   "ok": 5.8
+  },
+  {
+   "score": 3,
+   "action": 11,
+   "error": "score 3 or action 11 is off the 0-10 scale"
+  },
+  {
+   "score": 7,
+   "action": null,
+   "ok": 7.0
+  },
+  {
+   "score": 7,
+   "action": -1,
+   "error": "score 7 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": 7,
+   "action": 0,
+   "ok": 4.2
+  },
+  {
+   "score": 7,
+   "action": 2,
+   "ok": 5.0
+  },
+  {
+   "score": 7,
+   "action": 10,
+   "ok": 8.2
+  },
+  {
+   "score": 7,
+   "action": 11,
+   "error": "score 7 or action 11 is off the 0-10 scale"
+  },
+  {
+   "score": 10,
+   "action": null,
+   "ok": 10.0
+  },
+  {
+   "score": 10,
+   "action": -1,
+   "error": "score 10 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": 10,
+   "action": 0,
+   "ok": 6.0
+  },
+  {
+   "score": 10,
+   "action": 2,
+   "ok": 6.8
+  },
+  {
+   "score": 10,
+   "action": 10,
+   "ok": 10.0
+  },
+  {
+   "score": 10,
+   "action": 11,
+   "error": "score 10 or action 11 is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": null,
+   "error": "score 11 or action None is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": -1,
+   "error": "score 11 or action -1 is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": 0,
+   "error": "score 11 or action 0 is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": 2,
+   "error": "score 11 or action 2 is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": 10,
+   "error": "score 11 or action 10 is off the 0-10 scale"
+  },
+  {
+   "score": 11,
+   "action": 11,
+   "error": "score 11 or action 11 is off the 0-10 scale"
+  }
+ ]
+}

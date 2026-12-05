@@ -2,10 +2,15 @@
 //!
 //! Pure code only: no I/O, no async runtime, no clock and no logging. Times come in as arguments.
 
+pub mod accounts;
 pub mod cadence;
+pub mod clip_appeal;
+pub mod clip_budget;
+pub mod engine;
 pub mod errors;
 pub mod eta;
 pub mod language;
 pub mod python_text;
+pub mod scanned_videos;
 pub mod settings_schema;
 pub mod topics;
