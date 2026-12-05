@@ -1,6 +1,6 @@
 """Make docs/brand/social-preview.png, the 1280x640 picture GitHub shows when the repo is shared.
 
-    python scripts/make_social_preview.py
+    python python/scripts/make_social_preview.py
 
 The card shows the product itself: the Studio dashboard (docs/images/dashboard.png, from
 `make_screenshots.py`) and a phone playing a demo clip with its hook and subtitles. Everything comes
@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 from vicecut.bootstrap.factories.demo_media import make_demo_clip
 from vicecut.bootstrap.factories.demo_samples import SAMPLES
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # <repo>/python/scripts/x.py -> <repo>
 OUT = ROOT / "docs" / "brand" / "social-preview.png"
 MODULES = ROOT / "web" / "node_modules"
 FRAME_AT = "0.6"  # seconds into the clip: the hook and the first subtitle are both on screen

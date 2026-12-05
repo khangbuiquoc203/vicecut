@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   verify:
-    # The tag, pyproject.toml, web/package.json and CHANGELOG.md must agree before anything is published.
+    # The tag, python/pyproject.toml, web/package.json and CHANGELOG.md must agree before anything is published.
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -28,16 +28,16 @@ jobs:
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, tomllib
-          py = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          py = tomllib.load(open("python/pyproject.toml", "rb"))["project"]["version"]
           web = json.load(open("web/package.json"))["version"]
-          assert py == web, f"pyproject.toml ({py}) and web/package.json ({web}) differ"
+          assert py == web, f"python/pyproject.toml ({py}) and web/package.json ({web}) differ"
           print(f"version={py}")
           PY
       - name: The tag matches the version
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v${{ steps.version.outputs.version }}" = "${GITHUB_REF_NAME}"
       - name: The changelog has notes for it
-        run: python scripts/changelog_notes.py "${{ steps.version.outputs.version }}" > /dev/null
+        run: python python/scripts/changelog_notes.py "${{ steps.version.outputs.version }}" > /dev/null
 
   build:
     needs: verify
@@ -51,8 +51,8 @@ jobs:
         with:
           node-version: 22
       - run: pip install build
-      - run: python scripts/build_release.py
-      - run: python -m build --sdist --outdir dist
+      - run: python python/scripts/build_release.py
+      - run: python -m build --sdist --outdir dist python
       - name: The wheel ships the web UI
         run: python -c "import glob, zipfile; assert 'vicecut/_spa/index.html' in zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist()"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -119,7 +119,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python scripts/changelog_notes.py "${{ needs.verify.outputs.version }}" > release-notes.md
+      - run: python python/scripts/changelog_notes.py "${{ needs.verify.outputs.version }}" > release-notes.md
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: dist

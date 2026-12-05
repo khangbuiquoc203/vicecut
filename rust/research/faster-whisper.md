@@ -4,7 +4,7 @@ Researched 2026-12-04. Installed in `.venv`: faster-whisper 1.2.1, ctranslate2 4
 
 ## 1. How ViceCut uses it today
 
-All in `src/vicecut/adapters/media/transcriber.py` unless noted.
+All in `python/src/vicecut/adapters/media/transcriber.py` unless noted.
 
 - Model: `faster_whisper.WhisperModel(model, device=, compute_type=)` (transcriber.py:120-124), loaded
   lazily once per settings key, under a lock; `release()` drops it and runs `gc.collect()` (:110-114).

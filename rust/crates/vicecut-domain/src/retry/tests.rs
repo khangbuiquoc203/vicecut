@@ -1,4 +1,4 @@
-//! Translated from `tests/unit/engine/test_retry.py`. The hypothesis properties become loops
+//! Translated from `python/tests/unit/engine/test_retry.py`. The hypothesis properties become loops
 //! over a dense grid of inputs.
 
 use super::*;

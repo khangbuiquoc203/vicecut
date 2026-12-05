@@ -2,7 +2,7 @@
 # Smoke test for the Docker image: `vicecut serve` starts, answers /healthz, serves the web UI,
 # refuses anonymous API calls, runs as a non-root user and reports itself healthy.
 #
-#   scripts/docker_smoke.sh vicecut:test
+#   python/scripts/docker_smoke.sh vicecut:test
 set -euo pipefail
 
 IMAGE="${1:?usage: docker_smoke.sh IMAGE}"

@@ -1,4 +1,4 @@
-//! Translated from `tests/unit/domain/test_screen.py`.
+//! Translated from `python/tests/unit/domain/test_screen.py`.
 
 use super::*;
 

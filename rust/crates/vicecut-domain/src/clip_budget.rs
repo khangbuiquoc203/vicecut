@@ -39,7 +39,7 @@ pub fn clips_for(duration_s: f64, per_hour: i64) -> Result<u32, DomainError> {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/domain/test_clip_budget.py`.
+    //! Translated from `python/tests/unit/domain/test_clip_budget.py`.
     use super::*;
 
     #[test]

@@ -1,0 +1,2 @@
+# The fixture recorder is Python: it follows the Python project's rules.
+extend = "../../python/pyproject.toml"

@@ -119,7 +119,7 @@ The image is also published ready-made for amd64 and arm64: `docker pull ghcr.io
 ### Try it without installing anything real
 
 ```bash
-pip install -e .
+pip install -e ./python
 vicecut serve --demo           # http://127.0.0.1:8080, simulated data, calls no real service
 ```
 
@@ -134,12 +134,12 @@ Vietnamese diacritics.
 ```bash
 git clone https://github.com/khangbuiquoc203/vicecut.git && cd vicecut
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
+pip install -e ./python
 cd web && npm ci && npm run build && cd ..               # build the web UI once
 vicecut serve                                           # → http://127.0.0.1:8080
 ```
 
-A wheel with the UI built in (no Node.js needed to install it) comes from `python scripts/build_release.py`
+A wheel with the UI built in (no Node.js needed to install it) comes from `python python/scripts/build_release.py`
 or from the [GitHub Release](https://github.com/khangbuiquoc203/vicecut/releases/latest). Everything after that happens in the setup wizard. The full walkthrough is in
 [docs/getting-started.md](docs/getting-started.md).
 
@@ -153,9 +153,9 @@ vicecut serve
 pipx installs only ViceCut itself: ffmpeg, deno and (recommended) Ollama still come from your system; the
 setup wizard tells you what is missing and how to install it.
 
-**Windows + NVIDIA GPU:** `uv pip install -e ".[gpu]"` adds the cuBLAS/cuDNN runtime Whisper needs;
+**Windows + NVIDIA GPU:** `uv pip install -e "./python[gpu]"` adds the cuBLAS/cuDNN runtime Whisper needs;
 `winget install Gyan.FFmpeg`, `winget install DenoLand.Deno`, `winget install Ollama.Ollama`;
-`. .\scripts\env.ps1` sets up a terminal.
+`. .\python\scripts\env.ps1` sets up a terminal.
 
 ## What hardware do I need?
 
@@ -240,7 +240,8 @@ Everything also runs headless: `vicecut run` (find → scan → cut → score �
 ## Development
 
 ```bash
-ruff check . && ruff format --check . && mypy && lint-imports && pytest
+(cd python && ruff check . && ruff format --check . && mypy && lint-imports && pytest)
+(cd rust && cargo fmt --all --check && cargo clippy --workspace --all-targets && cargo test --workspace)
 cd web && npm run typecheck && npm run lint && npm run depcruise && npm run test:coverage && npm run build
 cd web && npm run build-storybook && npm run test:e2e
 ```

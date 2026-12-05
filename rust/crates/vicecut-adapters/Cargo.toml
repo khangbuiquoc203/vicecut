@@ -1,6 +1,6 @@
 [package]
 name = "vicecut-adapters"
-description = "ViceCut's adapters: the web API and the outside world (ported from src/vicecut/adapters)"
+description = "ViceCut's adapters: the web API and the outside world (ported from python/src/vicecut/adapters)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

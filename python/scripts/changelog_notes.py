@@ -1,6 +1,6 @@
 """Print the CHANGELOG.md section of one version (used for the GitHub Release body).
 
-python scripts/changelog_notes.py 0.1.0
+python python/scripts/changelog_notes.py 0.1.0
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-CHANGELOG = Path(__file__).resolve().parents[1] / "CHANGELOG.md"
+CHANGELOG = Path(__file__).resolve().parents[2] / "CHANGELOG.md"  # <repo>/python/scripts -> <repo>
 
 
 def notes_for(version: str, text: str) -> str:

@@ -63,7 +63,7 @@ impl CadencePolicy {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/test_domain.py::TestCadence`.
+    //! Translated from `python/tests/unit/test_domain.py::TestCadence`.
     use super::*;
 
     fn now() -> Timestamp {

@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-EMBEDDED = Path(__file__).resolve().parents[1] / "_spa"  # copied in by scripts/build_release.py
-SOURCE_TREE = Path(__file__).resolve().parents[3] / "web" / "dist"  # `npm run build` in a checkout
+# Copied in by python/scripts/build_release.py (wheel) or the Dockerfile.
+EMBEDDED = Path(__file__).resolve().parents[1] / "_spa"
+# `npm run build` in a checkout: <repo>/python/src/vicecut/bootstrap/spa.py -> <repo>/web/dist
+SOURCE_TREE = Path(__file__).resolve().parents[4] / "web" / "dist"
 
 
 def spa_directory(embedded: Path = EMBEDDED, source_tree: Path = SOURCE_TREE) -> Path:

@@ -34,7 +34,7 @@ fn on_scale(value: i64) -> Option<u8> {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/domain/test_clip_appeal.py`.
+    //! Translated from `python/tests/unit/domain/test_clip_appeal.py`.
     use super::*;
 
     #[test]

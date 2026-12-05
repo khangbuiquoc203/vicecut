@@ -48,7 +48,7 @@ The font is missing. Put Be Vietnam Pro (OFL, in `assets/fonts/`) or Noto Sans i
 
 ## It is slow
 
-Transcription dominates. On an NVIDIA GPU install `pip install -e ".[gpu]"` and set Whisper to `cuda` /
+Transcription dominates. On an NVIDIA GPU install `pip install -e "./python[gpu]"` and set Whisper to `cuda` /
 `float16` (the wizard recommends this). On CPU use a smaller Whisper model (`small` or `base`) and lower
 **Settings > Live > Streams recorded at once**.
 

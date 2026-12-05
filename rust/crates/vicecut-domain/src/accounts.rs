@@ -128,7 +128,7 @@ impl Account {
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/studio/test_accounts.py` (the domain part).
+    //! Translated from `python/tests/unit/studio/test_accounts.py` (the domain part).
     use super::*;
 
     fn fields(name: &str) -> AccountFields {

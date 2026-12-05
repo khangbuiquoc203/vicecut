@@ -24,8 +24,8 @@ RUN apt-get update \
 COPY --from=denoland/deno:bin-2.6.0@sha256:e76562c56fbcbda664e9ca7dce0a934496401fe78c0f64d03f76b9b62b3064b8 /deno /usr/local/bin/deno
 
 WORKDIR /app
-COPY pyproject.toml README.md LICENSE ./
-COPY src ./src
+COPY python/pyproject.toml python/README.md python/LICENSE ./
+COPY python/src ./src
 COPY --from=web /web/dist ./src/vicecut/_spa
 RUN pip install --no-cache-dir . \
  && playwright install --with-deps chromium

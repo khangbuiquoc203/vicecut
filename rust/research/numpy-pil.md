@@ -4,7 +4,7 @@ Researched 2026-12-04. Installed: numpy 2.5.5. Pillow is **not** a ViceCut depen
 
 ## 1. How ViceCut uses it today
 
-**PIL**: not used by the app. Only `scripts/make_brand_assets.py:3-16` (run with
+**PIL**: not used by the app. Only `python/scripts/make_brand_assets.py:3-16` (run with
 `uv run --with pillow --with numpy`), a maintainer script that stays in Python (ADR-001). Nothing to port.
 
 **numpy** (three adapters, no domain/application use):

@@ -175,7 +175,7 @@ pub fn overall_state<'a>(results: impl IntoIterator<Item = &'a CheckResult>) -> 
 
 #[cfg(test)]
 mod tests {
-    //! Translated from `tests/unit/health/test_health_checks.py` (the domain part).
+    //! Translated from `python/tests/unit/health/test_health_checks.py` (the domain part).
     use super::*;
 
     fn result(severity: Severity, passed: bool) -> CheckResult {

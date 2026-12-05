@@ -17,7 +17,7 @@ planned, who works on it, and where to read more.
 | 3. Record the app (`app record --http` on `vicecut serve --demo --replayable`), `app replay` 100 % | 408/408; jobs, SSE and media still to record |
 | 4. Front door (`app front-door`) | done: 408/408, fallback 100 % |
 | 5. Units by wave | in progress: fallback 99.8 % (407/408) |
-| 6. Lift, shadow, cutover (ADR-009) | open |
+| 6. Lift and shadow (ADR-009); no cutover, both kept (ADR-025) | open |
 
 ## Units
 

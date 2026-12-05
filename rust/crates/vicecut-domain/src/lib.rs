@@ -1,4 +1,4 @@
-//! ViceCut's business rules, ported from `src/vicecut/domain`.
+//! ViceCut's business rules, ported from `python/src/vicecut/domain`.
 //!
 //! Pure code only: no I/O, no async runtime, no clock and no logging. Times come in as arguments.
 

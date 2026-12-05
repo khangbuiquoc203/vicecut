@@ -24,4 +24,4 @@ redirecting to a name outside the allowlist showed the redirect being followed.
 
 - A service that moves to a new host fails with a clear error until the host is added, instead of
   being reached silently.
-- Tests in `tests/unit/test_http_redirects.py` cover `send` and `stream_lines`.
+- Tests in `python/tests/unit/test_http_redirects.py` cover `send` and `stream_lines`.

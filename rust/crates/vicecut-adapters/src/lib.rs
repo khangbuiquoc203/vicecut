@@ -1,3 +1,3 @@
-//! ViceCut's adapters, ported from `src/vicecut/adapters`.
+//! ViceCut's adapters, ported from `python/src/vicecut/adapters`.
 
 pub mod web;

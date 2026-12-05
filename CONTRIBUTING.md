@@ -24,7 +24,7 @@ Please read first:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e "./python[dev]"
 cd web && npm ci && npx playwright install chromium && cd ..
 vicecut serve --demo                                    # http://127.0.0.1:8080, simulated data
 cd web && npm run dev                                   # Vite on :5173, proxies /api to :8080
@@ -33,7 +33,8 @@ cd web && npm run dev                                   # Vite on :5173, proxies
 Before opening a pull request, everything CI runs must be green:
 
 ```bash
-ruff check . && ruff format --check . && mypy && lint-imports && pytest
+(cd python && ruff check . && ruff format --check . && mypy && lint-imports && pytest)
+(cd rust && cargo fmt --all --check && cargo clippy --workspace --all-targets && cargo test --workspace)
 cd web && npm run typecheck && npm run lint && npm run depcruise && npm run test:coverage && npm run build
 cd web && npm run build-storybook && npm run test:e2e      # needs `vicecut` on PATH (or VICECUT_BIN)
 ```
@@ -43,9 +44,9 @@ cd web && npm run build-storybook && npm run test:e2e      # needs `vicecut` on 
 - **Changing the API?** Edit the Pydantic schema, then `vicecut openapi` and `cd web && npm run gen:api`.
 - **New UI?** It needs a Storybook story (light and dark, every state) and no serious accessibility violation
   (`npm run test:e2e` runs axe on every page and story).
-- **Changing a setting or adding one?** `python scripts/generate_config_docs.py` regenerates
+- **Changing a setting or adding one?** `python python/scripts/generate_config_docs.py` regenerates
   `docs/configuration.md`.
-- **Adding a dependency?** `python scripts/third_party_notices.py` regenerates `THIRD_PARTY_NOTICES.md`; GPL and
+- **Adding a dependency?** `python python/scripts/third_party_notices.py` regenerates `THIRD_PARTY_NOTICES.md`; GPL and
   AGPL dependencies are not accepted.
 - **Hooks:** `pip install pre-commit && pre-commit install` runs gitleaks and ruff before each commit.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` ...) and

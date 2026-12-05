@@ -22,7 +22,9 @@ WIDTH, HEIGHT = 360, 640
 SECONDS = 4
 ROAD_Y = 602
 _TIMEOUT_S = 60
-_FONT = Path(__file__).resolve().parents[4] / "assets" / "fonts" / "BeVietnamPro-ExtraBold.ttf"
+# <repo>/python/src/vicecut/bootstrap/factories/demo_media.py -> <repo>/assets
+_REPO = Path(__file__).resolve().parents[5]
+_FONT = _REPO / "assets" / "fonts" / "BeVietnamPro-ExtraBold.ttf"
 
 # Sky colours, top to horizon: dusk purples into the logo's pinks, oranges and yellows.
 PALETTES = (

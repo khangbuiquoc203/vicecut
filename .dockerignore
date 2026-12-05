@@ -29,7 +29,7 @@ cookies.txt
 .hypothesis
 .import_linter_cache
 .coverage
-tests
+python/tests
 docs
 web/node_modules
 web/dist

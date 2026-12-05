@@ -189,7 +189,9 @@ def build_parser() -> argparse.ArgumentParser:
     rehook.add_argument("clip_id", nargs="?")
     rehook.add_argument("--all-pending", action="store_true", help="mọi clip chưa đăng")
     hooks_eval = _add(sub, "hooks-eval", cmd_hooks_eval, "đánh giá hook, xuất báo cáo HTML")
-    hooks_eval.add_argument("--fixtures", default="tests/fixtures/hooks", help="'' để bỏ qua")
+    hooks_eval.add_argument(
+        "--fixtures", default="python/tests/fixtures/hooks", help="'' để bỏ qua"
+    )
     hooks_eval.add_argument("--clips", type=int, default=5, help="số clip gần nhất trong data/")
     hooks_eval.add_argument("--out", default="out/hook_eval.html")
     login = _add(sub, "tiktok-login", cmd_tiktok_login, "đăng nhập TikTok bằng trình duyệt")
