@@ -7,6 +7,7 @@
 use jiff::{SignedDuration, Timestamp};
 
 use crate::errors::DomainError;
+use crate::python_math::py_min;
 use crate::python_text::py_float_repr;
 
 /// What a [`RetryPolicy`] is made from; the default is Python's.
@@ -117,11 +118,6 @@ impl RetryPolicy {
         }
         Ok(base * grown)
     }
-}
-
-/// Python's `min(a, b)`: `b` only when `b < a`, so a NaN `b` gives `a`.
-fn py_min(a: f64, b: f64) -> f64 {
-    if b < a { b } else { a }
 }
 
 fn invariant(message: &str) -> DomainError {

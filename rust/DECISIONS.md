@@ -250,3 +250,5 @@ library maths that may differ by an ulp). Where Python crashes with `ValueError`
 comment and pinned by a fixture case.
 Consequences: Replacing `powf` with `powi` is not caught by the fixtures on every machine (it
 gives the same bits for a run-time exponent here); review keeps it out.
+serde_json parses floats with its `float_roundtrip` feature: without it, a decimal from the
+fixture may land one ulp off (`380 / 1920` did), and a bit-for-bit test would blame the port.

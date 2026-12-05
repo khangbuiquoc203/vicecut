@@ -1,6 +1,7 @@
 """Fixtures for the Python text rules the Rust port copies: which characters ``re`` counts as
-``\\w``, which ``str.isprintable`` and ``str.isspace`` accept, and what ``repr`` prints for strings
-and floats (error messages quote values with ``!r``, and the API returns those messages).
+``\\w``, which ``str.isprintable`` and ``str.isspace`` accept, and what ``repr`` and ``{x:g}``
+print for strings and floats (error messages quote values with ``!r``, and the API returns
+those messages).
 
 The character tables cover every code point except the surrogates, which a Rust ``char`` cannot
 hold. ``unassigned`` lists the code points this Python's Unicode table does not know yet: the Rust
@@ -66,6 +67,13 @@ def _runs(points: Iterator[int]) -> Iterator[tuple[int, int]]:
         yield start, end
 
 
+G_FORMAT = [
+    0.0, -0.0, 1.0, 0.1, 0.5, 1.2, 3650.0, 1e6, 0.00001234, 1234567.0, 999999.5, 999999.4, 0.0001,
+    0.00009999995, 0.000099999949, 123456.5, 123457.5, 1e-5, 12345678.0, 2.5e-5, 100000.0, 1e100,
+    -7.25, float("nan"), float("inf"), float("-inf"),
+]  # fmt: skip
+
+
 def _random_floats(count: int) -> list[float]:
     """Any 64-bit pattern, so the shortest digits are compared far beyond the hand-picked list."""
     rng = random.Random(2026)  # noqa: S311 - test data, not a secret
@@ -85,4 +93,5 @@ def python_text() -> dict[str, object]:
         "unassigned": _ranges(lambda c: unicodedata.category(c) == "Cn"),
         "repr": [{"text": s, "repr": repr(s)} for s in STRINGS],
         "float_repr": [{"bits": _bits(x), "repr": repr(x)} for x in FLOATS + _random_floats(500)],
+        "format_g": [{"bits": _bits(x), "g": f"{x:g}"} for x in G_FORMAT + _random_floats(300)],
     }

@@ -4,6 +4,8 @@
 //! Not enough data (fewer than `MIN_SAMPLES` samples or less than `MIN_SECONDS` of history)
 //! means `None`: better no number than an invented one.
 
+use crate::python_math::py_max;
+
 pub const MIN_SAMPLES: u32 = 3;
 pub const MIN_SECONDS: f64 = 5.0;
 /// Less than 1 % done is too little to extrapolate from.
@@ -21,11 +23,6 @@ pub struct SpeedEstimate {
     last_fraction: f64,
     speed: Option<f64>,
     first_fraction: f64,
-}
-
-/// Python's `max(a, b)`: `a` unless `b` compares greater, so a NaN `a` stays NaN.
-fn py_max(a: f64, b: f64) -> f64 {
-    if b > a { b } else { a }
 }
 
 impl SpeedEstimate {

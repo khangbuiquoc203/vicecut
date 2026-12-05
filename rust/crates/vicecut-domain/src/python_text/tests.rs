@@ -13,6 +13,13 @@ struct Fixture {
     unassigned: Vec<[u32; 2]>,
     repr: Vec<ReprCase>,
     float_repr: Vec<FloatCase>,
+    format_g: Vec<FormatGCase>,
+}
+
+#[derive(Deserialize)]
+struct FormatGCase {
+    bits: String,
+    g: String,
 }
 
 #[derive(Deserialize)]
@@ -100,4 +107,33 @@ fn floats_print_as_python_repr() {
 fn strip_removes_python_spaces_at_both_ends_only() {
     assert_eq!(py_strip("\x1c\u{3000} a b \u{85}\n"), "a b");
     assert_eq!(py_strip(" \u{200b}x"), "\u{200b}x");
+}
+
+#[test]
+fn floats_format_as_python_g() {
+    for case in fixture().format_g {
+        let bits = u64::from_str_radix(&case.bits, 16).expect("hex bits");
+        assert_eq!(py_format_g(f64::from_bits(bits)), case.g, "bits {bits:#x}");
+    }
+}
+
+#[test]
+fn python_classes_keep_their_python_meaning_in_a_pattern() {
+    let word = py_fullmatch_regex(r"@\w+").expect("compiles");
+    assert!(word.is_match("@vi\u{1ec7}t_2") && word.is_match("@\u{bd}"));
+    assert!(!word.is_match("@a\u{301}") && !word.is_match("@a-b"));
+    let url = py_fullmatch_regex(r"https?://[^\s/]+(/\S*)?").expect("compiles");
+    assert!(url.is_match("https://api.example.com/v1"));
+    assert!(!url.is_match("https://\x1cx") && !url.is_match("https://x/\x1c"));
+    assert!(
+        !url.is_match("https://x/ok\nmore"),
+        "fullmatch spans the whole text"
+    );
+}
+
+#[test]
+fn word_boundaries_are_refused() {
+    assert!(py_fullmatch_regex(r"\bgta\b").is_err());
+    let backslash_b = py_fullmatch_regex(r"a\\b").expect("an escaped backslash, then b");
+    assert!(backslash_b.is_match("a\\b"));
 }
