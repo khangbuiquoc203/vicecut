@@ -23,7 +23,8 @@
   <a href="#xem-demo">Xem demo</a> ·
   <a href="#cài-đặt-máy-local">Cài đặt</a> ·
   <a href="docs/getting-started.md">Hướng dẫn (tiếng Anh)</a> ·
-  <a href="README.md">English</a>
+  <a href="README.md">English</a> ·
+  <a href="README.zh.md">中文</a>
 </p>
 
 ---
