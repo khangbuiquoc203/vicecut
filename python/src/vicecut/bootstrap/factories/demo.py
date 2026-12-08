@@ -36,6 +36,7 @@ from vicecut.application.publish import PublishService
 from vicecut.application.publish_router import UniformPublishers
 from vicecut.application.settings_runtime import SettingsHolder
 from vicecut.application.use_cases.job_handlers import REHOOK_CLIP, SCAN_VOD
+from vicecut.application.use_cases.job_pools import JobPools, JobScheduler
 from vicecut.application.use_cases.jobs import JobHandler
 from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings_tools import SettingsTools
@@ -223,6 +224,9 @@ class DemoStudioAdapters:
             DemoScanJob(SCAN_VOD, self._step_s),
             DemoRehookJob(REHOOK_CLIP, self._step_s),
         )
+
+    def job_scheduler(self) -> JobScheduler:
+        return JobPools(workers=2)
 
 
 class _DemoReadiness:

@@ -28,6 +28,7 @@ from vicecut.application.ports.videos import FoundVideoStore, VideoSearch
 from vicecut.application.publish import PublishService
 from vicecut.application.queries import StudioQueries
 from vicecut.application.settings_runtime import SettingsHolder
+from vicecut.application.use_cases.job_pools import JobScheduler
 from vicecut.application.use_cases.jobs import JobHandler
 from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings_tools import SettingsTools
@@ -124,6 +125,8 @@ class StudioAdapters(Protocol):
     def setup_parts(self) -> SetupParts: ...
 
     def job_handlers(self) -> tuple[JobHandler, ...]: ...
+
+    def job_scheduler(self) -> JobScheduler: ...
 
     @property
     def found_videos(self) -> FoundVideoStore: ...

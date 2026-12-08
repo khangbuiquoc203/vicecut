@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import threading
 
-from vicecut.application.use_cases.job_pools import JobPools
+from vicecut.application.use_cases.job_pools import InlineJobs, JobPools
+
+
+def test_inline_jobs_have_finished_when_submit_returns() -> None:
+    jobs, ran = InlineJobs(), []
+    jobs.submit("scan_vod", lambda: ran.append("scan"))
+    jobs.submit("find_videos", lambda: ran.append("search"))
+    assert ran == ["scan", "search"]
+    jobs.shutdown()
 
 
 def test_a_search_runs_at_once_while_every_scan_worker_is_busy() -> None:

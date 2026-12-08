@@ -130,7 +130,8 @@ def _jobs(adapters: StudioAdapters, search: JobHandler) -> tuple[JobRunner, JobR
             adapters.clock,
             adapters.ids,
             adapters.job_log,
-        )
+        ),
+        scheduler=adapters.job_scheduler(),
     )
     interrupted = jobs.recover()
     if interrupted:
