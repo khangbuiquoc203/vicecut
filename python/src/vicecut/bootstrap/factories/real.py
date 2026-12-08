@@ -39,6 +39,7 @@ from vicecut.application.publish import PublishService
 from vicecut.application.queries import ClipFilter
 from vicecut.application.settings_runtime import SettingsHolder
 from vicecut.application.use_cases.job_handlers import RehookClipJob, ScanVodJob
+from vicecut.application.use_cases.job_pools import JobPools, JobScheduler
 from vicecut.application.use_cases.jobs import JobHandler
 from vicecut.application.use_cases.secrets import SecretService
 from vicecut.application.use_cases.settings_tools import SettingsTools, SettingsToolsDeps
@@ -230,3 +231,6 @@ class RealStudioAdapters:
             container.vod_scanner(None), SqliteScanLog(self.database), self.found_videos, self.clock
         )
         return (scan, RehookClipJob(container.pipeline))
+
+    def job_scheduler(self) -> JobScheduler:
+        return JobPools(workers=2)

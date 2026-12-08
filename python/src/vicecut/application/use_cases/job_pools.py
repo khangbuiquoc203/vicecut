@@ -8,8 +8,26 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from typing import Protocol
 
 HEAVY_KINDS = frozenset({"scan_vod"})  # ``job_requests.SCAN_VOD``: GPU-heavy and long
+
+
+class JobScheduler(Protocol):
+    def submit(self, kind: str, task: Callable[[], None]) -> None: ...
+
+    def shutdown(self) -> None: ...
+
+
+class InlineJobs:
+    """Runs each job before ``submit`` returns. The replayable demo uses it: an answer recorded
+    after a request must not depend on how soon a worker thread got to the job."""
+
+    def submit(self, kind: str, task: Callable[[], None]) -> None:
+        task()
+
+    def shutdown(self) -> None:
+        return None
 
 
 class JobPools:

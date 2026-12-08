@@ -7,8 +7,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **`vicecut serve --demo --replayable`**: the demo with a stopped clock and counting IDs, so it answers
-  the same way on every start. The Rust port records the API against it.
+- **`vicecut serve --demo --replayable`**: the demo with a stopped clock, counting IDs and jobs that
+  finish before their request returns, so it answers the same way on every start and on any machine.
+  The Rust port records the API against it.
 
 ### Changed
 

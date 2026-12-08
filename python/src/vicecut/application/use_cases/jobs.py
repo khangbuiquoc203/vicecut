@@ -23,7 +23,7 @@ from vicecut.application.ports import (
 from vicecut.application.progress import use_progress
 from vicecut.application.progress_throttle import ThrottledProgressReporter
 from vicecut.application.progress_tracker import ProgressTracker
-from vicecut.application.use_cases.job_pools import JobPools
+from vicecut.application.use_cases.job_pools import JobPools, JobScheduler
 from vicecut.domain.errors import DomainError, ViceCutError
 from vicecut.domain.jobs import INTERRUPTED, Job
 from vicecut.domain.progress import ItemStatus, JobLogLine, JobProgress, Metrics, StagePlan
@@ -98,9 +98,11 @@ class JobRunnerDeps:
 
 
 class JobRunner:
-    def __init__(self, deps: JobRunnerDeps, max_workers: int = 2) -> None:
+    def __init__(
+        self, deps: JobRunnerDeps, max_workers: int = 2, scheduler: JobScheduler | None = None
+    ) -> None:
         self._deps = deps
-        self._pools = JobPools(max_workers)
+        self._pools = scheduler or JobPools(max_workers)
         self._tokens: dict[str, CancelToken] = {}
         self._lock = threading.Lock()
 

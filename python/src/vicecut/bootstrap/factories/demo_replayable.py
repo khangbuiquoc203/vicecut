@@ -1,5 +1,5 @@
-"""The demo with a stopped clock, counting IDs and a fixed preview picture, so every start on every
-machine answers the same way.
+"""The demo with a stopped clock, counting IDs, a fixed preview picture and jobs that finish before
+their request returns, so every start on every machine answers the same way.
 
 ``vicecut serve --demo --replayable`` runs it: the Rust port records the API against it and replays
 the recording against the Rust binary, which needs the same IDs in the URLs and the same times in
@@ -16,6 +16,7 @@ from pathlib import Path
 
 from vicecut.adapters.system import CountingIds, FixedClock
 from vicecut.application.ports import FramePreviewer
+from vicecut.application.use_cases.job_pools import InlineJobs, JobScheduler
 from vicecut.bootstrap.factories.demo import DemoStudioAdapters
 from vicecut.domain.app_settings import AppSettings
 
@@ -64,3 +65,6 @@ class ReplayableDemoAdapters(DemoStudioAdapters):
 
     def frame_previewer(self) -> FramePreviewer:
         return FixedFramePreviewer()
+
+    def job_scheduler(self) -> JobScheduler:
+        return InlineJobs()

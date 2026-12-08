@@ -38,6 +38,18 @@ def test_two_starts_give_the_same_answers(tmp_path: Path) -> None:
     assert answers(tmp_path / "a") == answers(tmp_path / "b")
 
 
+def test_a_job_has_finished_when_its_request_returns(tmp_path: Path) -> None:
+    """A recording must not depend on how fast the machine runs the job's thread."""
+    studio = build_studio(ReplayableDemoAdapters(tmp_path), demo=True, spa_dir=tmp_path)
+    api = TestClient(studio.app)
+    try:
+        scan = {"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "max_clips": 2}
+        assert api.post("/api/v1/scans", json=scan).status_code == 202
+        assert [job["status"] for job in api.get("/api/v1/jobs").json()] == ["succeeded"]
+    finally:
+        studio.shutdown()
+
+
 def test_serve_replayable_picks_the_replayable_demo() -> None:
     parser = argparse.ArgumentParser()
     add_commands(parser.add_subparsers())
